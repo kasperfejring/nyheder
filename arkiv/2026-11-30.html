@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · mandag 30. november 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">mandag 30. november 2026</div></header>
+<div class="layout">
+<p class="intro">Spanien har fået et højreflertal, og det yderste højre kommer for første gang siden Franco i nærheden af regeringsmagten. SpaceX og Tesla er ifølge Wall Street Journal tæt på den største fusion nogensinde, 21 topkryptografer har dannet en gruppe midt i rygter om AI-gennembrud mod kryptering, og i Hormuzstrædet er en tredje tanker ifølge Iran ramt af en mine. Asiens børser stiger kraftigt mandag morgen før en vigtig uge for Fed og Nvidia. Derudover Zelenskyjs tilbud om våbenhvile ved fronten, den nye danske finanslov, Kim Jong Uns Kina-tur, en AI-sang på toppen af en koreansk hitliste, en vibe-coding-startup der lukker, og et kraftigt jordskælv ved Alaska. Til sidst: tre amatører, der fandt en mulig dværgplanet med hjælp fra Claude.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 13 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Højrefløjen vinder i Spanien: Sánchez er færdig efter otte år – og Vox får sit bedste valg nogensinde</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">WSJ: SpaceX og Tesla er tæt på fusion – den største handel i erhvervslivets historie</span><span class="t">Investering</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Rygter om AI-gennembrud mod kryptering: 21 topkryptografer danner beredskabsgruppe</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Iran: Tredje tankskib ramt af mine i Hormuzstrædet – USA skød en minelæggende drone i stykker</span><span class="t">Verden</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Asiens børser stiger kraftigt mandag – Kospi op over 4 procent før en afgørende uge for Fed og Nvidia</span><span class="t">Investering</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Zelenskyj tilbyder våbenhvile ved den nuværende front – Trump kalder det »fremskridt«</span><span class="t">Verden</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Ny finanslov: 1.000 kroner mere om måneden til de fattigste pensionister og gratis transport til unge</span><span class="t">Danmark</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Kim Jong Un skal på statsbesøg i Kina – uger før Xi mødes med Trump</span><span class="t">Verden</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">For første gang har en AI-sang vundet et koreansk tv-hitlisteprogram – K-popstjerne raser</span><span class="t">Musik</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Vibe-coding-startuppen Rocket lukker – trods 400.000 brugere og 15 millioner dollar fra Salesforce</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">Google stopper »ulovligt« byggeri af AI-datacenter i Belgien</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">Jordskælv på 7,5 ved Aleuterne – tsunamivarsel for dele af Alaska</span><span class="t">Verden</span></span></a></li>
+<li><a href="#13"><span class="n">13</span><span><span class="h">Tre amatører gav Claude et kodejob – og fandt måske en ny dværgplanet bag Neptun</span><span class="t">Spændende</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-11-30" data-total="13" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Højrefløjen vinder i Spanien: Sánchez er færdig efter otte år – og Vox får sit bedste valg nogensinde</h2><p class="sum">Partido Popular og Vox har tilsammen 184 af 350 pladser og kan danne flertalsregering.</p>
+<figure class="fig"><img src="../img/2026-11-30/spanien-valg.jpg" alt="Alberto Núñez Feijóo fejrer valgsejren for Partido Popular i Madrid" loading="lazy" decoding="async" width="1200" height="800"><figcaption>PP-leder Alberto Núñez Feijóo på valgnatten i Madrid. · Billede: EFE-EPA/Chema Moya</figcaption></figure>
+<div class="body"><p>Det konservative Partido Popular (PP) under Alberto Núñez Feijóo vandt søndagens parlamentsvalg med 32,5 procent af stemmerne og 132 pladser – fem færre end i 2023. Sammen med det højrenationale Vox&#x27; 52 pladser og to fra allierede UPN har højrefløjen 186 pladser, ti flere end de 176, der kræves for flertal.</p><p>Vox gik frem fra 33 til 52 pladser og fik 16,1 procent – partiets største stemmeandel nogensinde. Ifølge Reuters kan det bringe det yderste højre ind i den spanske regering for første gang siden diktatoren Francos tid. Pedro Sánchez&#x27; Socialister fik 116 pladser og går i opposition.</p><p>Valgdeltagelsen var historisk høj med næsten 80 procent. Marine Le Pen kalder resultatet en »patriotisk bølge« i Europa – og valget er det første af flere i Europa det kommende år, hvor Frankrig følger i april.</p></div>
+<p class="src">Kilde: EFE · <a href="https://efe.com/english/latest-news/2026-11-30/spain-election-pp-wins-majority-vox/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/spain-election-sanchez-abascal-feijoo-vox-pp-d441ffe5114eb065d18a2a90a4b3a19c" rel="noopener">AP: Conservative and far-right parties win Spain&#x27;s national election</a></li><li><a href="https://www.reuters.com/3fec1b0a85a0/world/europe/spain-heads-polls-with-far-right-sight-power-2026-11-29/" rel="noopener">Reuters: Spain&#x27;s conservatives win election, expected to rule with far right</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-inv">Investering</span></div><h2>WSJ: SpaceX og Tesla er tæt på fusion – den største handel i erhvervslivets historie</h2><p class="sum">En aftale udelukkende i aktier kan ifølge avisen komme før nytår eller kort efter.</p>
+<div class="body"><p>SpaceX og Tesla forhandler om en fusion, hvor betalingen sker i aktier, og en aftale kan falde på plads inden årets udgang eller kort efter, skriver The Wall Street Journal med henvisning til kilder. Forhandlingerne kan dog også trække ud.</p><p>SpaceX er på børsen værd omkring 1.800 milliarder dollar og Tesla omkring 1.600 milliarder. Det store stridspunkt er <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">bytteforholdet<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>bytteforholdet</strong> Hvor mange aktier i det købende selskab man får for hver aktie, man har i det andet. Her afgør det, hvor mange SpaceX-aktier en Tesla-aktionær får for hver Tesla-aktie.</span></span> – hvor mange SpaceX-aktier Tesla-aktionærerne skal have pr. aktie. Ifølge investorer og rådgivere kan det kræve en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-2" aria-describedby="term-2-2">præmie<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-2" role="tooltip"><strong>præmie</strong> Det ekstra, en køber betaler oven i den aktuelle markedsværdi for at få aktionærerne til at sige ja. En præmie på 20 procent betyder, at Tesla-aktionærerne får aktier for 20 procent mere, end deres aktier er værd på børsen.</span></span> på omkring 20 procent eller mere at få dem med.</p><p>Handlen kræver ja fra over halvdelen af alle Tesla-aktier, ikke kun dem der stemmer – en forhindring, som Musk selv har kaldt »ret høj«. Tesla-aktien lukkede fredag på 400,00 dollar efter den forkortede handelsdag, op 5,2 procent. Tesla holder generalforsamling torsdag 3. december.</p></div>
+<p class="src">Kilde: Investing.com (om The Wall Street Journal) · <a href="https://www.investing.com/news/stock-market-news/spacex-and-tesla-near-allstock-merger-deal-wsj-reports-5054864" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://cointelegraph.com/news/spacex-tesla-merger-could-come-as-early-as-year-end-wsj" rel="noopener">Cointelegraph: SpaceX, Tesla merger could come as early as year-end</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-ai">AI &amp; tech</span><span class="unc">Ubekræftet</span></div><h2>Rygter om AI-gennembrud mod kryptering: 21 topkryptografer danner beredskabsgruppe</h2><p class="sum">Gruppen vil rådgive om, hvordan man offentliggør et brud – men ingen har vist, at AI kan knække <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">RSA<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>RSA</strong> En af de mest udbredte krypteringsmetoder på internettet. Den bygger på, at det er ekstremt svært at finde de to primtal, et kæmpe tal er ganget sammen af. Kunne AI gøre det hurtigt, ville meget af nettets sikkerhed skulle udskiftes.</span></span>.</p>
+<div class="body"><p>21 fremtrædende kryptografer, blandt andre Dan Boneh fra Stanford og Matthew Green fra Johns Hopkins, har dannet Cryptography Incident Review Group (CIRG). Gruppen vil rådgive om, hvordan man offentliggør et brud på kryptering, kommunikerer med de ramte og planlægger reserveløsninger. Siden lover en »kommende udtalelse« uden dato eller indhold.</p><p>Gruppen fik stor opmærksomhed søndag, da Anthropic-ingeniøren Steve Weis delte den på X. Han præciserede senere, at det er en uafhængig gruppe, ikke en Anthropic-gruppe, og at opslaget ikke var en annoncering. MIT-professor og medlem Vinod Vaikuntanathan skriver, at nogle af rygterne om AI-laboratorier, der knækker kryptografi, er »pustet op, andre direkte forkerte«.</p><p>Ingen har offentligt vist et praktisk brud på RSA eller på de <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-2" aria-describedby="term-3-2">signaturer<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-2" role="tooltip"><strong>signaturer</strong> Digitale underskrifter, der beviser, at en besked eller transaktion kommer fra ejeren af en bestemt nøgle. Bitcoin bruger en anden matematik (elliptiske kurver) end RSA, så et brud på RSA alene rammer ikke bitcoin.</span></span>, der beskytter bitcoin og andre blockchains. Rygterne kommer oven på en række AI-hjulpne matematiske gennembrud de seneste uger.</p></div>
+<p class="src">Kilde: CoinDesk · <a href="https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/" rel="noopener">CyberScoop: Cryptographers form review group amid rumors</a></li><li><a href="https://cirg.org/" rel="noopener">CIRG&#x27;s egen side</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-verden">Verden</span></div><h2>Iran: Tredje tankskib ramt af mine i Hormuzstrædet – USA skød en minelæggende drone i stykker</h2><p class="sum">De iranske revolutionsgarder siger, at tankeren blev forladt efter eksplosion og brand; USA siger, at hovedruterne stadig er fri for miner.</p>
+<div class="body"><p>Irans Revolutionsgarde (IRGC) siger, at endnu et tankskib natten til mandag ramte en sømine ud for øen Umm al-Ghanam ved Oman – det tredje på kort tid. Ifølge IRGC blev skibet forladt efter »en eksplosion og en voldsom brand«. Der er ikke oplyst navn eller noget om besætningen.</p><p>Tankeren sejlede ad den »sydlige rute« tæt på omansk farvand, som den amerikanske flåde overvåger. Iran kalder ruten ulovlig og har erklæret strædet lukket siden 12. juli.</p><p>Søndag oplyste USA&#x27;s Centralkommando (CENTCOM), at et amerikansk fly ødelagde en ubemandet iransk båd, der var sendt ud for at lægge miner, før den nåede at lægge nogen. Ifølge CENTCOM har over 4.000 handelsskibe passeret strædet under amerikansk beskyttelse de seneste måneder, og hovedruterne er fri for miner.</p></div>
+<div class="xembed"><blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true"><a href="https://x.com/CENTCOM/status/2127225056077988254">Video på X</a></blockquote></div><p class="vcap">Video: U.S. Central Command</p>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.dvidshub.net/news/580363/us-forces-destroy-irgc-sea-drone-disrupt-mine-laying-attempt-strait-hormuz" rel="noopener">CENTCOM via DVIDS: U.S. Forces Destroy IRGC Sea Drone</a></li><li><a href="https://aa.com.tr/en/middle-east/iran-says-third-oil-tanker-caught-fire-after-hitting-mine-in-strait-of-hormuz/4142383" rel="noopener">Anadolu: Iran says third oil tanker caught fire</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-inv">Investering</span></div><h2>Asiens børser stiger kraftigt mandag – Kospi op over 4 procent før en afgørende uge for Fed og Nvidia</h2><p class="sum">Markedet regner næsten sikkert med en amerikansk renteforhøjelse i næste uge, og Jensen Huang skal i Kongressen.</p>
+<div class="body"><p>Ved 04.40-tiden dansk tid var Sydkoreas Kospi-indeks steget 4,4 procent og Japans Nikkei 1,6 procent. <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">Futures<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>Futures</strong> Kontrakter, der handles døgnet rundt og viser, hvor markedet forventer, at et indeks åbner. Her peger de på, at S&amp;P 500 åbner omkring 0,7 procent højere mandag.</span></span> på S&amp;P 500 var op 0,7 procent og på Nasdaq 1,0 procent. Sydkorea forbereder ifølge Financial Times en støttefond på 15 milliarder dollar til aktiemarkedet.</p><p>Ugen slutter fredag med det amerikanske jobtal for november, hvor analytikerne venter 90.000 nye job. Markedet <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">prissætter<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>prissætter</strong> At kurserne på finansielle kontrakter afspejler en bestemt forventning. Her er handlen indrettet efter, at der er 99 procent chance for en renteforhøjelse.</span></span> en sandsynlighed på 99 procent for, at Fed hæver renten med 0,25 procentpoint på mødet i næste uge.</p><p>Nvidia-chef Jensen Huang mødes tirsdag med politikere bag lukkede døre og afhøres torsdag offentligt af Senatets bankudvalg. Nvidia steg 20 procent i sidste uge, men er stadig ned 26 procent i november. S&amp;P 500 lukkede fredag på 7.297,49 efter en forkortet handelsdag.</p></div>
+<p class="src">Kilde: CNA (Reuters) · <a href="https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.ft.com/content/b6501c1e-5296-4214-925a-55032304816a" rel="noopener">FT: Tech stocks climb as South Korea readies $15bn backstop fund</a></li></ul>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-verden">Verden</span></div><h2>Zelenskyj tilbyder våbenhvile ved den nuværende front – Trump kalder det »fremskridt«</h2><p class="sum">Ukraine vil stoppe kampene, hvor de står, og gå til forhandlinger – men vil ikke opgive krav på besat land.</p>
+<div class="body"><p>Ukraine er klar til en våbenhvile langs den nuværende frontlinje for at bane vejen for forhandlinger med Rusland, sagde præsident Volodymyr Zelenskyj søndag i et interview med Al Jazeera. Han kaldte det »et meget stort kompromis« og sagde, at Putin ikke har tænkt sig at trække sig ud af Ukraine.</p><p>På spørgsmålet, om det er et fremskridt, svarede Donald Trump: »Ja, det tror jeg.« Om Zelenskyj bliver inviteret til G20-topmødet i Miami, sagde Trump: »Vi får se.«</p><p>Rusland kræver fortsat, at Ukraine afstår resten af Donbas. Kritikere påpeger, at Kyiv længe har sagt »stop skyderiet, så taler vi«, og at en våbenhvile uden kontrol og garantier kan give Rusland tid til at genopruste.</p></div>
+<p class="src">Kilde: Radio Free Europe/Radio Liberty · <a href="https://www.rferl.org/a/trump-russia-zelenskyy-ceasefire-putin-frontline/33908215.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://kyivindependent.com/ukraine-ready-for-ceasefire-along-current-front-line-zelensky-says/" rel="noopener">Kyiv Independent: Ukraine ready for ceasefire along current front line</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-dk">Danmark</span></div><h2>Ny finanslov: 1.000 kroner mere om måneden til de fattigste pensionister og gratis transport til unge</h2><p class="sum">Regeringen, Enhedslisten og Alternativet betaler blandt andet med et loft over <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">rentefradraget<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>rentefradraget</strong> Fradrag i skatten for de renter, man betaler på lån, fx boliglån. Med loftet kan en enlig højst trække renter for 150.000 kroner om året fra, et par 300.000 kroner.</span></span> og højere afgift på store arve.</p>
+<div class="body"><p>Regeringen har indgået sin første finanslovsaftale med Enhedslisten og Alternativet. Folkepensionister med de laveste indkomster får et varigt løft på 1.000 kroner om måneden, som koster 2,1 milliarder kroner om året – men præcis hvem der får det, er endnu ikke afgjort. Arnepensionen hæves med 3.162 kroner om måneden før skat fra 1. januar 2027.</p><p>Kollektiv transport bliver gratis for 17–21-årige fra 1. september 2027 og for alle under 22 år fra 2029, dog fortsat med betaling på bestemte tidspunkter i Københavns metro og over Storebælt på grund af kapacitetsproblemer. Udsatte grupper får gratis tandpleje fra januar og førtidspensionister fra juli.</p><p>På finansieringssiden indføres fra 2028 et loft over rentefradraget på 150.000 kroner for enlige og 300.000 for par, og et ekstra afgiftstrin på 15 procent for arv over ti millioner kroner. Ifølge Berlingske kritiserer flere avisledere aftalen for at være et økonomisk gavebod.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/politik/finanslov-giver-penge-til-pensionister-og-gratis-transport-til-unge" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.berlingske.dk/politik/avisledere-kritiserer-oekonomisk-gavebod-i-finansloven" rel="noopener">Berlingske: Avisledere kritiserer økonomisk gavebod i finansloven</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-verden">Verden</span></div><h2>Kim Jong Un skal på statsbesøg i Kina – uger før Xi mødes med Trump</h2><p class="sum">Besøget sker på Xi Jinpings invitation og bliver Kims andet i Kina i år.</p>
+<div class="body"><p>Nordkoreas leder Kim Jong Un skal på statsbesøg i Kina efter invitation fra præsident Xi Jinping, melder begge landes statsmedier. Datoerne er ikke offentliggjort.</p><p>Besøget kommer få uger før Xi flyver til G20-topmødet i Florida for at mødes med Donald Trump, som flere gange har sagt, at han gerne vil mødes med Kim igen. Ifølge BBC blev der forsøgt arrangeret et møde mellem Trump og Kim i forbindelse med Apec-topmødet i Shenzhen, men det blev ikke til noget.</p><p>Sidste uge viste nordkoreanske statsmedier billeder af Kim, der inspicerede atomsprænghoveder, og han kaldte landets status som atommagt »en uigenkaldelig realitet«.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-egne">Musik</span></div><h2>For første gang har en AI-sang vundet et koreansk tv-hitlisteprogram – K-popstjerne raser</h2><p class="sum">Melodi og vokal er lavet med Suno; sangen slog både TXT og ILLIT på SBS&#x27; »Inkigayo«.</p>
+<div class="body"><p>Sangen »Have You Become the Adult You Dreamed Of?« af den AI-skabte artist Meomureu vandt søndag SBS&#x27; musikprogram »Inkigayo« foran TOMORROW X TOGETHER og ILLIT. Det er første gang, en sang lavet med AI vinder et af de store koreanske tv-hitlisteprogrammer.</p><p>Bag sangen står produktionsholdet Glorywave, to komponister, der har skrevet tekst og produceret – men melodien og vokalen er lavet med AI-musiktjenesten Suno.</p><p>Sangeren Kim Jaejoong skrev mandag: »Er jeg den eneste, der har ondt af de kunstnere, som faktisk har knoklet?« Han efterlyser love og etiske regler, der skelner mellem menneskers og AI&#x27;s rettigheder.</p></div>
+<p class="src">Kilde: Chosun Biz · <a href="https://biz.chosun.com/en/en-entertainment/2026/11/30/PVDCENBM2NC6PPTPEOIIWRGJME/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008869703" rel="noopener">SBS News: First win for AI-utilized song</a></li></ul>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Vibe-coding-startuppen Rocket lukker – trods 400.000 brugere og 15 millioner dollar fra Salesforce</h2><p class="sum">Den indiske konkurrent til Lovable og Replit stopper 31. december, efter at en planlagt investeringsrunde faldt til jorden.</p>
+<div class="body"><p>Rocket, der lader brugere bygge apps ved at beskrive dem i almindeligt sprog, har bedt brugerne hente deres kode og data inden 31. december, hvor tjenesten lukker. Firmaet sælger ikke længere abonnementer.</p><p>Ifølge en talsperson aflyste investorerne en planlagt runde, efter at medstifter og direktør Vishal Virani blev alvorligt syg i slutningen af september. Firmaet havde da kun »et par måneders <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-10-1" aria-describedby="term-10-1">runway<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-10-1" role="tooltip"><strong>runway</strong> Hvor længe et firma kan klare sig for de penge, det har i banken, før det løber tør. Rocket havde kun penge til et par måneder.</span></span>« tilbage. Det indiske medie Moneycontrol har skrevet, at investorernes gennemgang skulle have fundet uoverensstemmelser i omsætningstallene.</p><p>Rocket blev grundlagt i 2021 som DhiWise og hentede sidste år 15 millioner dollar i en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-10-2" aria-describedby="term-10-2">seed-runde<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-10-2" role="tooltip"><strong>seed-runde</strong> En af de første investeringsrunder i en ung virksomhed. Rocket hentede 15 millioner dollar i sin.</span></span> ledet af Salesforce Ventures. Dengang oplyste firmaet 400.000 brugere og 4,5 millioner dollar i <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-10-3" aria-describedby="term-10-3">ARR<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-10-3" role="tooltip"><strong>ARR</strong> Annual recurring revenue – den faste årlige omsætning fra abonnementer. Rocket oplyste 4,5 millioner dollar om året ved seed-runden.</span></span> og sigtede mod 60–70 millioner inden for et år.</p></div>
+<p class="src">Kilde: TechCrunch · <a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Google stopper »ulovligt« byggeri af AI-datacenter i Belgien</h2><p class="sum">Myndighederne i Vallonien siger, at Google byggede videre uden den rette tilladelse til nyt kølesystem.</p>
+<div class="body"><p>Google har sat byggeriet af et AI-datacenter i Farciennes i Belgien på pause, efter at regionen Vallonien kaldte det »ulovligt byggeri« og en »alvorlig overtrædelse«. Google siger, at det afventer »yderligere vejledning«.</p><p>Ifølge lokale medier ville Google ændre kølingen fra luft til vand fra den nærliggende flod Sambre. Regionen afviste ansøgningen, men arbejdet fortsatte. Sagen skal for retten i det nye år.</p><p>Modstanden mod datacentre vokser på grund af deres store energi- og vandforbrug. Der er omkring 13.500 datacentre i verden, heraf 54 i Belgien og over 5.200 i USA.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/c9m2jz4vnmreo" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-verden">Verden</span></div><h2>Jordskælv på 7,5 ved Aleuterne – tsunamivarsel for dele af Alaska</h2><p class="sum">Skælvet ramte kl. 04.08 dansk tid i et tyndt befolket område vest for Adak.</p>
+<div class="body"><p>Et jordskælv med en foreløbig styrke på 7,5 ramte mandag kl. 04.08 dansk tid ved Rat Islands i Aleuterne, cirka 430 kilometer vest for øen Adak og i en dybde af omkring 30 kilometer.</p><p>USA&#x27;s tsunamivarslingscenter udsendte et tsunamivarsel for Aleuterne fra Samalga Pass til Attu, inklusive Pribilof-øerne. Faren for resten af USA&#x27;s og Canadas stillehavskyst blev undersøgt. Ved første melding var der endnu ikke målt tsunamibølger.</p><p>Området omkring epicentret er meget tyndt befolket. Følg tsunami.gov for de seneste meldinger.</p></div>
+<p class="src">Kilde: U.S. Tsunami Warning Centers (NOAA) · <a href="https://www.tsunami.gov/events/PAAQ/2026/11/30/tpaoox/1/WEAK51/WEAK51.txt" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.hindustantimes.com/world-news/us-news/us-issues-tsunami-warning-after-powerful-7-5-magnitude-earthquake-near-alaska-101796009558271.html" rel="noopener">Hindustan Times: Tsunami warning issued after 7.5-magnitude earthquake near Alaska</a></li></ul>
+</article>
+<article id="13"><div class="kick"><span class="num">13</span><span class="tag t-godt">Spændende</span></div><h2>Tre amatører gav Claude et kodejob – og fandt måske en ny dværgplanet bag Neptun</h2><p class="sum">Objektet er cirka 590 kilometer bredt, og en ledende Rubin-astronom siger, at det »sandsynligvis er ægte«.</p>
+<div class="body"><p>Softwareudviklerne Joshua Wolk og Luke Farritor og AI-forskeren Will DePue brugte Claude til at skrive kode, der gennemsøgte offentlige billeder fra det nye Vera C. Rubin-observatorium i Chile. De kiggede bevidst i et område tæt på Mælkevejens plan, som andre havde undgået, fordi det er fyldt med baggrundsstjerner.</p><p>Koden fandt et langsomt bevægende objekt, og holdet bekræftede det ved at afprøve omkring 50 milliarder mulige baner mod ældre arkivbilleder. Ud fra lysstyrken er det cirka 590 kilometer bredt – muligvis stort nok til at være rundt og dermed en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-13-1" aria-describedby="term-13-1">dværgplanet<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-13-1" role="tooltip"><strong>dværgplanet</strong> Et himmellegeme, der kredser om Solen og er stort nok til, at tyngdekraften har gjort det rundt, men ikke har ryddet sin bane for andre objekter – som Pluto. Med cirka 590 kilometer kan det nye objekt være stort nok.</span></span>.</p><p>Mario Jurić, der leder Rubins solsystemhold, har kørt fundet gennem observatoriets egne kontroller: »Det viser, at der er folk derude, som kan finde ting, vi overser – og det er fænomenalt.« Fundet er indsendt til Minor Planet Center, men endnu ikke officielt godkendt.</p></div>
+<p class="src">Kilde: Scientific American · <a href="https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate" rel="noopener">Joshua Wolk: Claude and I Found a Dwarf Planet Candidate</a></li></ul>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://efe.com/english/" rel="noopener">EFE English</a> – Spaniens nyhedsbureau på engelsk med hurtige, faktatunge opdateringer fra Spanien og Latinamerika.</li>
+<li><a href="https://cirg.org/" rel="noopener">Cryptography Incident Review Group (CIRG)</a> – Ny gruppe af 21 kryptografer, der vil offentliggøre vurderinger, hvis kendt kryptering bliver brudt.</li>
+<li><a href="https://rubinobservatory.org/news" rel="noopener">Rubin Observatory – nyheder</a> – Nyheder fra det nye kæmpeteleskop i Chile, hvis data er åbne for alle – også amatører.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 34</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
