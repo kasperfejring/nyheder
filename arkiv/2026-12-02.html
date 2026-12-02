@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · onsdag 2. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">onsdag 2. december 2026</div></header>
+<div class="layout">
+<p class="intro">Warren Buffett er død, 96 år gammel. Nvidias Jensen Huang blev afhørt i næsten 12 timer i Kongressen og mødes nu også af stævninger om chipsmugling, mens Nvidia og SpaceX viste computeren til datacentre i rummet. Derudover en stærk børsdag med Tesla på femmåneders-top, Character.AI&#x27;s salg af brugerdata, Claude på Apple Watch, Estlands lukkede grænse, Kims statsbesøg i Beijing, Tysklands forslag om AI-betaling for hvert output og Marc Lous indrømmelse om ShipFast. Til sidst: to nye kæmpeulvehvalpe.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 11 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Warren Buffett er død – »Oraklet fra Omaha« blev 96 år</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Jensen Huang afhørt i næsten 12 timer – »Jeg husker det ikke«, lød svaret igen og igen</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Nvidia og SpaceX viser computeren til datacentre i rummet – chips for 19 milliarder dollar om året</span><span class="t">Fremtid</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Chipaktier gav Wall Street en stærk decemberstart – Tesla lukkede på femmåneders-top</span><span class="t">Investering</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Konkursramte Character.AI vil sælge 21 millioner brugeres samtaler for 10 millioner dollar</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Claude kan nu bruges direkte fra Apple Watch – også gratis</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Estland har lukket grænsen til Rusland – »indtil truslen er væk«</span><span class="t">Verden</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Xi gav Kim Jong Un den fulde røde løber – første nordkoreanske statsbesøg i 44 år</span><span class="t">Verden</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Tyskland vil have AI-firmaer til at betale for hver eneste sang og tekst, de genererer</span><span class="t">Musik</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Marc Lou: »Jeg sagde, at AI dræbte ShipFast – jeg tog fejl«</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">To nye »dire wolf«-hvalpe er født – fra en helt ny genlinje</span><span class="t">Spændende</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-02" data-total="11" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Warren Buffett er død – »Oraklet fra Omaha« blev 96 år</h2><p class="sum">Han gjorde en skrantende tekstilfabrik til Berkshire Hathaway, et imperium til over 1.000 milliarder dollar.</p>
+<figure class="fig"><img src="../img/2026-12-02/buffett.jpg" alt="Warren Buffett, Berkshire Hathaways mangeårige leder" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Billede: Saul Loeb, AFP/Ritzau Scanpix via DR</figcaption></figure>
+<div class="body"><p>Warren Buffett døde fredeligt i Omaha tirsdag, oplyser Berkshire Hathaway. Han blev 96 år. Han overtog i 1965 den kriseramte tekstilfabrik Berkshire Hathaway og byggede den om til et investeringsimperium med en værdi på mere end 1.000 milliarder dollar og store ejerandele i nogle af verdens største børsnoterede selskaber.</p><p>Buffett blev kendt for at købe undervurderede virksomheder og holde på dem i årtier, for sine enkle årlige <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">aktionærbreve<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>aktionærbreve</strong> Det årlige brev, som et selskabs leder skriver til ejerne om året, der gik. Buffetts breve til Berkshires aktionærer blev læst af investorer over hele verden for deres enkle forklaringer.</span></span> og for at bo i det samme beskedne hus i Omaha, som han købte i 1958. I 2006 lovede han at give langt størstedelen af sin formue væk. Hans makker gennem mere end 60 år var Charlie Munger.</p><p>I september trådte han tilbage som bestyrelsesformand og blev æresformand; sønnen Howard Buffett overtog formandsposten, mens Greg Abel er topchef. Abel kalder ham i en hyldest »den største investor nogensinde«. Berkshire og familien vil mindes ham ved næste generalforsamling.</p></div>
+<p class="src">Kilde: Berkshire Hathaway (pressemeddelelse) · <a href="https://www.berkshirehathaway.com/dec0126.pdf" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.dr.dk/nyheder/udland/den-amerikanske-milliardaer-warren-buffett-er-doed" rel="noopener">DR: Den amerikanske milliardær Warren Buffett er død</a></li><li><a href="https://apnews.com/article/warren-buffett-dies-philanthropy-berkshire-hathaway-omaha-eb3d24dc3a4446eb853d72a21edd84e0" rel="noopener">AP: Warren Buffett dies at 96</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Jensen Huang afhørt i næsten 12 timer – »Jeg husker det ikke«, lød svaret igen og igen</h2><p class="sum">Republikanske udvalgsformænd anklager Nvidia-chefen for »bevidst blindhed«, og justitsministeriet har sendt Nvidia <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">stævninger<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>stævninger</strong> Et juridisk krav om at udlevere dokumenter eller vidne. Her kræver det amerikanske justitsministerium oplysninger fra Nvidia til efterforskninger af, om AI-chips er smuglet til Kina.</span></span> i sager om chipsmugling.</p>
+<div class="body"><p>Nvidias topchef Jensen Huang blev tirsdag afhørt bag lukkede døre af to udvalg i Repræsentanternes Hus i næsten 12 timer. Han fastholdt, at han ikke tror, han gav fortrolige oplysninger til Alice Huang, som han havde en affære med, og som amerikansk efterretningstjeneste mener har spioneret for Kina.</p><p>Udenrigsudvalgets formand, republikaneren Brian Mast, siger, at Huang viste »bevidst blindhed« over for national sikkerhed og gentagne gange svarede »I do not recall« – bl.a. om Alice Huangs Singapore-firma Megaspeed blev brugt til at sende AI-chips til Kina. Demokraten Gregory Meeks siger, at Huang fortalte, at regeringen bad Nvidia om donationer til Det Hvide Hus&#x27; balsal kort før salget af H200-chips til Kina blev tilladt. Trump støtter fortsat Huang.</p><p>Ifølge Bloomberg har det amerikanske justitsministerium i de seneste uger sendt Nvidia stævninger for at få hjælp i strafferetlige efterforskninger af chipsmugling til Kina. Torsdag skal Huang vidne offentligt for Senatets bankudvalg. Nvidia-aktien steg alligevel 2,7 procent tirsdag til 156,67 dollar.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/technology/2026/dec/01/jensen-huang-house-questioning-over-chinese-spy-affair" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes" rel="noopener">Bloomberg: DOJ sent Nvidia subpoenas for help in chip smuggling probes</a></li><li><a href="https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/" rel="noopener">TechCrunch: The unfolding Jensen Huang scandal – a timeline</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-frem">Fremtid</span></div><h2>Nvidia og SpaceX viser computeren til datacentre i rummet – chips for 19 milliarder dollar om året</h2><p class="sum">Nvidia Kyber Galaxy har 72 Vera Rubin-grafikchips og er bygget til SpaceX&#x27; Starmind-satellitter; de første skal op i tredje kvartal 2027.</p>
+<div class="body"><p>Nvidia har præsenteret Kyber Galaxy, et computersystem designet sammen med SpaceX til datacentre i kredsløb. Det har 72 Vera Rubin-<span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">GPU&#x27;er<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>GPU&#x27;er</strong> Grafikchips, som er de chips AI-modeller trænes og køres på. Kyber Galaxy har 72 af Nvidias nyeste Vera Rubin-GPU&#x27;er.</span></span> og 36 Vera-CPU&#x27;er – svarende til Nvidias NVL72-racks på jorden – men er mindre, strålingsbeskyttet og bruger omkring 220 kW, tæt på hvad SpaceX&#x27; Starmind-satellitter er designet til at levere.</p><p>TechCrunch anslår, at chipsene i én computer koster omkring 4 millioner dollar. Hvis SpaceX når Musks mål om 1 <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-2" aria-describedby="term-3-2">GW<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-2" role="tooltip"><strong>GW</strong> Gigawatt – en milliard watt. Musks mål er at sende 1 GW regnekraft op om året, hvilket ifølge TechCrunch svarer til omkring 4.500 satellitter.</span></span> regnekraft om året ved udgangen af 2027 – omkring 4.500 satellitter om året – bliver regningen for chips alene cirka 19 milliarder dollar årligt. Musk venter de første opsendelser i tredje kvartal 2027.</p><p>FCC gav i sidste uge SpaceX lov til op til en million datacenter-satellitter, men afviste at fritage dem fra kravet om at blive styret ned og brændt op i atmosfæren efter endt levetid. Samtidig steg brændselscellefirmaet Bloom Energy kraftigt på en aftale om at levere strøm til et SpaceX-projekt. SpaceX-aktien lukkede tirsdag på 137,50 dollar, ned 0,3 procent.</p></div>
+<p class="src">Kilde: TechCrunch · <a href="https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-inv">Investering</span></div><h2>Chipaktier gav Wall Street en stærk decemberstart – Tesla lukkede på femmåneders-top</h2><p class="sum">Nasdaq steg 1,31 procent tirsdag, Anthropic 4,1 procent og C25 2,1 procent til over 2.000.</p>
+<div class="body"><p>Tirsdag 1. december lukkede Nasdaq 1,31 procent højere i 24.800,05, S&amp;P 500 steg 0,81 procent til 7.404,20, og Dow Jones steg 0,22 procent til 50.935,33. Chipaktierne med Nvidia i spidsen trak op, mens Apple og Microsoft faldt. I november faldt de amerikanske aktier samlet 3,1 procent.</p><p>Tesla steg 2,59 procent til 424,46 dollar – den højeste <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">lukkekurs<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>lukkekurs</strong> Prisen på en aktie, når børsen lukker for dagen. Teslas lukkekurs tirsdag på 424,46 dollar er den højeste i fem måneder.</span></span> i fem måneder – drevet af snakken om en fusion med SpaceX. Anthropic (ANT) steg 4,05 procent til 110,76 dollar, mens SpaceX lukkede på 137,50 dollar, ned 0,3 procent.</p><p>I København steg C25 tirsdag 2,13 procent til 2.010,53, efter et fald på 0,31 procent mandag.</p></div>
+<p class="src">Kilde: Børsen · <a href="https://borsen.dk/nyheder/markedsberetninger/aktieluk-i-usa-nvidia-og-ai-gav-staerk-decemberstart" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://finance.yahoo.com/quote/TSLA/history/" rel="noopener">Yahoo Finance: Tesla (TSLA) kurshistorik</a></li><li><a href="https://finance.yahoo.com/quote/%5EOMXC25/" rel="noopener">Yahoo Finance: OMX C25 (^OMXC25)</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Konkursramte Character.AI vil sælge 21 millioner brugeres samtaler for 10 millioner dollar</h2><p class="sum">42 delstatsanklagere forsøger at stoppe salget til en anonym køber, der blev stiftet dagen før buddet blev valgt.</p>
+<div class="body"><p>Chatbotfirmaet Character.AI, der engang var værdisat til over en milliard dollar, er gået konkurs og vil sælge data fra 21 millioner amerikanske konti på auktion. Det omfatter brugernes samtaler, IP-adresser, lokationsdata og interne <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">risikoscorer<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>risikoscorer</strong> Interne vurderinger, som en tjeneste giver brugere – fx af hvor stor risiko de er for misbrug. Hos Character.AI følger de med i de data, der nu skal sælges.</span></span>, som firmaet har givet nogle konti. Blandt brugerne var 2,1 millioner teenagere.</p><p>Den eneste kendte byder er det anonyme Smirks and Pangs Acquisition LLC, som blev registreret i Delaware dagen før Character.AI valgte buddet. Det byder 10 millioner dollar og får 350.000 dollar i kompensation, hvis der sælges til en anden.</p><p>North Carolinas statsadvokat Jeff Jackson og 41 andre delstatsanklagere har gjort indsigelse, fordi køberen ikke vil være bundet af Character.AI&#x27;s privatlivspolitik. Mange brugte chatbotterne som terapeut, kæreste eller fortrolig. Ifølge anklagerne har tjenesten stadig 12 millioner brugere, der i snit bruger to timer om dagen på den.</p></div>
+<p class="src">Kilde: TechCrunch · <a href="https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Claude kan nu bruges direkte fra Apple Watch – også gratis</h2><p class="sum">Anthropics nye watch-app lader dig tale med Claude, som også kan få adgang til påmindelser, lokation og kalender.</p>
+<div class="body"><p>Anthropic har lanceret en egen Claude-app til Apple Watch, hvor man taler med chatbotten med stemmen. Den virker på alle abonnementer, også det gratis, men er slået fra som standard for Enterprise-kunder.</p><p>Skærmen viser, om Claude lytter, tænker eller taler, og man kan vælge sprog, stemme og talehastighed. Claude kan få adgang til brugerens påmindelser, lokation og kalender, hvilket kan slås til og fra i urets indstillinger. Det kræver watchOS 26 og en parret iPhone med den nyeste Claude-app.</p><p>Samme dag kom Claude Managed Agents i beta på Amazon Bedrock, hvor virksomheder kan køre langvarige Claude-agenter inde i deres egen AWS-konto uden ekstra gebyr ud over modelforbruget.</p></div>
+<p class="src">Kilde: TechCrunch · <a href="https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/" rel="noopener">AWS: Claude Managed Agents for Amazon Bedrock (preview)</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-verden">Verden</span></div><h2>Estland har lukket grænsen til Rusland – »indtil truslen er væk«</h2><p class="sum">Alle fem vejovergange er lukket i mindst seks måneder efter russisk-styrede brandattentater mod estiske forsvarsfirmaer.</p>
+<div class="body"><p>Estland lukkede tirsdag alle landgrænseovergange til Rusland, herunder Narva, Koidula, Saatse og Luhamaa, i mindst seks måneder. Hverken mennesker eller køretøjer kan længere krydse grænsen der. »Grænsen er lukket nu. Indtil truslen er væk«, skrev udenrigsminister Margus Tsahkna på X.</p><p>Beslutningen kom efter et forsøg den 14. november på at sætte ild til og sprænge droneproducenten Threod Systems nord for Tallinn. Den estiske efterretningstjeneste KAPO siger, at angrebet var koordineret af den russiske militære efterretningstjeneste GRU. Otte personer bosat i Letland blev anholdt. I august brændte det hos forsvarsfirmaet Milrem i Tallinn, hvilket også blev tilskrevet Rusland.</p><p>Flere europæiske lande advarer om, at Moskva i stigende grad går efter forsvarsfirmaer og virksomheder, der støtter Ukraine.</p></div>
+<p class="src">Kilde: ERR News · <a href="https://news.err.ee/1610211952/estonia-closes-land-border-crossing-points-with-russia" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/estonia-russia-border-close-sabotage-arson-intelligence-0430199bc31cda1476285ac0622d419b" rel="noopener">AP: Estonia closes border with Russia as fears of sabotage grow</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-verden">Verden</span></div><h2>Xi gav Kim Jong Un den fulde røde løber – første nordkoreanske statsbesøg i 44 år</h2><p class="sum">Med 21 kanonskud og æresgarde lovede Xi Nordkoreas leder »urokkelig støtte« og mere handel.</p>
+<div class="body"><p>Kinas præsident Xi Jinping tog tirsdag imod Kim Jong Un i Folkets Store Hal i Beijing med æresgarde, militærorkester og 21 kanonskud på Den Himmelske Freds Plads. Det er Kims syvende besøg i Kina, men det første, der er et officielt statsbesøg – ifølge sydkoreanske Chosun det første statsbesøg af en nordkoreansk leder i 44 år.</p><p>Xi lovede »urokkelig støtte« til Kim og opfordrede til mere grænseoverskridende infrastruktur, handel og udveksling. Kim kaldte forholdet til Kina sit »mest standhaftige strategiske valg« og bekræftede sin støtte til Kinas krav på Taiwan. Søsteren Kim Yo Jong var med i delegationen.</p><p>Eksperter vurderer, at Kim vil styrke økonomien med Kina inden en afslutning på krigen i Ukraine, hvor Nordkorea har støttet Rusland, mens Xi kan bruge Kim som løftestang over for Trump, der vil genoptage samtalerne med Nordkorea. Omkring 98 procent af Nordkoreas officielle udenrigshandel er med Kina.</p></div>
+<p class="src">Kilde: AP via NPR · <a href="https://www.npr.org/2026/11/30/g-s1-156285/north-koreas-kim-jong-un-heads-to-china-for-first-state-visit" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.chosun.com/english/world-en/2026/12/01/ZACJABM4UNDF7PMN3UPUS3J5CY/" rel="noopener">Chosun: China gives top diplomatic protocol to Kim Jong-un&#x27;s state visit</a></li><li><a href="https://www.afp.com/en/xi-tells-north-koreas-kim-he-has-chinas-steadfast-support" rel="noopener">AFP: Xi tells North Korea&#x27;s Kim he has China&#x27;s &#x27;steadfast support&#x27;</a></li></ul>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-egne">Musik</span></div><h2>Tyskland vil have AI-firmaer til at betale for hver eneste sang og tekst, de genererer</h2><p class="sum">Berlin foreslår en ny EU-ret til betaling, når AI laver indhold, der konkurrerer med menneskeskabte værker.</p>
+<div class="body"><p>Den tyske regering foreslår i et høringssvar til EU-Kommissionen en ny EU-dækkende ret til vederlag, så AI-tjenester skal betale rettighedshavere, når de genererer tekst, musik eller video, der konkurrerer med menneskers værker. Pengene skal gå gennem <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-1" aria-describedby="term-9-1">kollektive forvaltningsorganisationer<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-1" role="tooltip"><strong>kollektive forvaltningsorganisationer</strong> Foreninger, der opkræver og fordeler penge for brugen af musik på vegne af mange kunstnere og forlag, fx GEMA i Tyskland og Koda i Danmark. I det tyske forslag skal AI-betalingerne gå gennem dem.</span></span> som GEMA, og kun rettighedshavere, der gratis stiller deres værker til rådighed for træning, får del i dem.</p><p>Hidtil har striden mest handlet om betingelserne for at træne modeller. Tyskland vil desuden have, at AI-firmaer i EU skal bevise, at de overholder EU&#x27;s ophavsret, uanset hvor modellen er trænet. Regeringen advarer selv om, at reglerne kan gøre AI-modeller dyrere. 14 EU-lande har bedt Kommissionen om lovgivning hurtigst muligt; en lovpakke ventes i andet kvartal 2027.</p><p>I en anden sag har en amerikansk dommer pålagt Udio at udlevere »prompt- og outputlogs« senest 18. december i Sony Musics søgsmål mod AI-musiktjenesten.</p></div>
+<p class="src">Kilde: Music Business Worldwide · <a href="https://www.musicbusinessworldwide.com/germany-calls-on-eu-to-make-ai-companies-like-suno-pay-rightsholders-for-ai-generated-music-report/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.digitalmusicnews.com/2026/12/01/judge-orders-udio-produce-prompt-output-logs/" rel="noopener">Digital Music News: Judge orders Udio to produce prompt and output logs</a></li></ul>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Marc Lou: »Jeg sagde, at AI dræbte ShipFast – jeg tog fejl«</h2><p class="sum">En konkurrent tjener nu fem gange mere på sin kodeskabelon, fordi han satsede på AI-agenter først.</p>
+<div class="body"><p>Den franske solo-iværksætter Marc Lou skriver på X, at han tog fejl, da han erklærede, at AI havde dræbt hans kodeskabelon ShipFast. En anden udvikler, Jonathan, tjener nu ifølge Lou fem gange mere på sin <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-10-1" aria-describedby="term-10-1">boilerplate<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-10-1" role="tooltip"><strong>boilerplate</strong> En færdig kodeskabelon med det grundlæggende (login, betaling, database), så man ikke skal starte fra nul. ShipFast er Marc Lous boilerplate.</span></span> end Lou selv, fordi han lagde produktet om til at være »AI-agent first«. Lou spørger, om det er grunden til, at mange <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-10-2" aria-describedby="term-10-2">SaaS<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-10-2" role="tooltip"><strong>SaaS</strong> Software as a Service – software man betaler abonnement for og bruger over nettet i stedet for at installere den.</span></span>-produkter dør: Kunderne skiftede til AI, men stifterne fulgte ikke med.</p><p>Samme dag skrev han, at rekordmange 10 startups blev solgt via hans markedsplads TrustMRR i sidste uge, og at han arbejder på en ny funktion, der skal tredoble tallet inden 2027 – »nok min mest ambitiøse startup til dato«.</p></div>
+<p class="src">Kilde: X / @marclou · <a href="https://x.com/marclou/status/2127716325938049532" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://x.com/marclou/status/2127753339056332861" rel="noopener">Marc Lou på X om TrustMRR-rekorden</a></li></ul>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-godt">Spændende</span></div><h2>To nye »dire wolf«-hvalpe er født – fra en helt ny genlinje</h2><p class="sum">Colossal Biosciences&#x27; flok af genskabte kæmpeulve vokser med Ghost og Baer, og den ene blev for første gang født naturligt.</p>
+<div class="body"><p>Biotekfirmaet Colossal Biosciences har præsenteret to nye hvalpe af den uddøde kæmpeulv (dire wolf), Ghost og Baer, på et hegnet naturområde i Rocky Mountains. De kommer fra en anden genetisk linje end de tre første, Romulus, Remus og Khaleesi, der blev født for to år siden – et vigtigt skridt mod en bæredygtig bestand.</p><p>Forskerne redigerer gener i grå ulve, kæmpeulvens nærmeste nulevende slægtning, med træk fundet i oldtids-DNA, så dyrene bliver større, mere muskuløse og får længere, tykkere og lysere pels. Hvalpene bæres af store tamhunde. Baer blev født 17. september, mens Ghost kom en dag før planlagt 30. oktober som den første, der blev født naturligt.</p><p>Mange evolutionsbiologer mener ikke, at dyrene er rigtige kæmpeulve. Colossal vil aldrig sætte dem ud i naturen, men vil på sigt klone hunulve, så flokken kan få hvalpe selv.</p></div>
+<p class="src">Kilde: Forbes · <a href="https://www.forbes.com/sites/dbloom/2026/12/01/colossal-introduces-two-more-dire-wolf-pups-in-second-gene-line/" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://news.err.ee/" rel="noopener">ERR News</a> – Estlands public service-medie på engelsk – tæt på Baltikum, Rusland og sabotagesagerne.</li>
+<li><a href="https://www.berkshirehathaway.com/news/2026news.html" rel="noopener">Berkshire Hathaway – nyheder og aktionærbreve</a> – Selskabets egne pressemeddelelser og Buffetts årlige breve siden 1977.</li>
+<li><a href="https://swfound.org/" rel="noopener">Secure World Foundation</a> – Nonprofit om bæredygtighed i rummet, der følger megakonstellationer og rumaffald.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 36</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
