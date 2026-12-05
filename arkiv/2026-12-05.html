@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · lørdag 5. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">lørdag 5. december 2026</div></header>
+<div class="layout">
+<p class="intro">Nvidia faldt 7,8 procent efter at have udskudt sit kvartalsregnskab med en indrømmelse af »væsentlige svagheder« i ledelsen, og bitcoin styrtdykkede under 42.000 dollar efter et falsk rygte om OpenAI. Anthropic gik mod strømmen og lukkede på rekord. Et amerikansk F-16 styrtede ned ved Hormuzstrædet. OpenAI siger, at en AI har modbevist en berømt matematisk formodning, Anthropic afslører, hvor lidt computerkraft Claude er trænet med, og FT skriver, at AI-firmaerne er sårbare over for statshackere. Derudover: YouTube stopper abonnementspenge til ren AI-musik, John Bolton får fængsel, Californien giver ret til et menneske i kundeservice, Podimo henter 230 millioner og Twitch får ny chef. Til sidst: et maraton i rummet.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 15 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Nvidia faldt 7,8 procent: Udsætter sit kvartalsregnskab og indrømmer »væsentlige svagheder« i ledelsen</span><span class="t">Investering</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Bitcoin under 42.000 dollar i et lynfald – falsk rygte om OpenAI fik kursen til at styrtdykke</span><span class="t">Investering</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Chipaktier trak Wall Street ned fredag – men Anthropic lukkede på ny rekord</span><span class="t">Investering</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Amerikansk F-16 styrtede ned ved Hormuzstrædet – Pentagon undersøger, om Iran skød den ned</span><span class="t">Verden</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">OpenAI: Vores AI har modbevist den glatte Poincaré-formodning i fire dimensioner</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Anthropic: De fleste af årets Claude-modeller er trænet med langt mindre computerkraft, end folk tror</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">FT: Anthropic og OpenAI er for dårligt sikret mod kinesiske statshackere – og AI-hackerværktøj ramte FBI og CIA</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">YouTube stopper abonnementspenge til ren AI-musik – og kan nu finde AI-kopier af sangeres stemmer</span><span class="t">Musik</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Trumps tidligere sikkerhedsrådgiver John Bolton idømt seks måneders fængsel</span><span class="t">Verden</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Fem dræbt ved eksplosion på Ruslands hemmelige atomvåbencenter i Sarov</span><span class="t">Verden</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">Californien: Fra nyår kan du kræve et rigtigt menneske i stedet for en chatbot</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">Betalende Claude-bruger: Udelukket dagen efter at have brugt Anthropics egne gratis nulstillinger</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#13"><span class="n">13</span><span><span class="h">Danske Podimo henter 230 millioner kroner og køber berlinsk startup – nu i plus på driften</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#14"><span class="n">14</span><span><span class="h">Twitch har allerede fundet ny topchef – han kommer fra Google og er formand for Discord</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#15"><span class="n">15</span><span><span class="h">I dag løber en astronaut maraton – 400 kilometer over Jorden</span><span class="t">Spændende</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-05" data-total="15" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-inv">Investering</span></div><h2>Nvidia faldt 7,8 procent: Udsætter sit kvartalsregnskab og indrømmer »væsentlige svagheder« i ledelsen</h2><p class="sum">Chipgiganten mistede omkring 330 milliarder dollar i børsværdi fredag og skriver selv, at topledelsen »ikke satte den rette tone«.</p>
+<div class="body"><p>Nvidia lukkede fredag på 138,81 dollar, et fald på 7,8 procent, efter at Semafor rapporterede, at selskabet ville udskyde sin <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">10-Q<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>10-Q</strong> Den lovpligtige kvartalsrapport, som børsnoterede selskaber i USA skal sende til finanstilsynet SEC. Nvidia plejer at indsende den samme dag som regnskabet, men har nu bedt om op til fem dages ekstra tid.</span></span>-rapport til det amerikanske finanstilsyn SEC. Om aftenen bekræftede Nvidia udsættelsen med henvisning til <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-2" aria-describedby="term-1-2">væsentlige svagheder<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-2" role="tooltip"><strong>væsentlige svagheder</strong> Et formelt regnskabsbegreb (»material weaknesses«): fejl i virksomhedens interne kontrol, der er så alvorlige, at der er en reel risiko for, at fejl i regnskabet ikke bliver opdaget. Her skyldes det især ledelsens manglende indberetning af personlige forhold.</span></span> i den interne kontrol, og aktien faldt yderligere efter lukketid.</p><p>I meddelelsen skriver Nvidia, at bestyrelsens revisionsudvalg ikke længere mener, at man kan stole på ledelsens vurdering af den interne kontrol med regnskabet, og at revisoren PwC&#x27;s erklæring heller ikke kan bruges. Senior-ledelsen har ikke indberettet personlige forhold, som virksomhedens regler kræver. Bestyrelsen undersøger både Jensen Huang og den tidligere salgschef Ajay Puri og gennemgår leverancer af eksportkontrollerede chips i Taiwan.</p><p>Nvidia understreger, at svaghederne ikke har ført til fejl i tidligere regnskaber, og at rapporten kommer inden for den normale forlængelse på fem dage. Huang skal til lukket høring i Repræsentanternes Hus&#x27; efterretningsudvalg 10. december.</p></div>
+<p class="src">Kilde: MarketWatch (via Morningstar) · <a href="https://www.morningstar.com/news/marketwatch/20261204460/nvidias-stock-falls-further-as-10-q-filing-is-delayed-due-to-material-weaknesses-in-its-protocols" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539" rel="noopener">Reuters: Nvidia delays 10-Q, admits management failings</a></li><li><a href="https://finance.yahoo.com/quote/NVDA/" rel="noopener">Yahoo Finance: NVDA</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-inv">Investering</span></div><h2>Bitcoin under 42.000 dollar i et lynfald – falsk rygte om OpenAI fik kursen til at styrtdykke</h2><p class="sum">Bitcoin faldt op mod 22 procent på 12 timer og har haft sin værste uge siden FTX-krakket i 2022.</p>
+<div class="body"><p>Fredag aften amerikansk tid faldt bitcoin fra omkring 47.500 til under 42.000 dollar på cirka en halv time, før kursen rettede sig. Lørdag morgen dansk tid koster en bitcoin omkring 44.200 dollar ifølge Yahoo Finance – mod knap 60.000 dollar søndag.</p><p>Faldet tog fart, efter at investoren Martin Shkreli uden beviser skrev på X, at OpenAI havde orienteret amerikanske efterretningstjenester om et matematisk gennembrud, der kan knække kryptering. OpenAI-forskeren Dan Roberts afviste det: »Kan bekræfte, at vi ikke har det resultat.« Over 3,6 milliarder dollar i <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">gearede positioner<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>gearede positioner</strong> Handler, hvor investoren har lånt penge for at satse større beløb. Når kursen falder nok, lukker børsen dem automatisk – her blev over 3,6 milliarder dollar lukket på et døgn, hvilket pressede kursen endnu længere ned.</span></span> blev tvangslukket på et døgn ifølge CoinGlass.</p><p>Torsdag var ifølge Glassnode den største kapitulationsdag i bitcoins historie med realiserede tab for omkring 4 milliarder dollar. Trump Media fik et <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-2" aria-describedby="term-2-2">margin call<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-2" role="tooltip"><strong>margin call</strong> Et krav fra långiveren om mere sikkerhed, når værdien af det, man har stillet som pant, falder. Her faldt bitcoin så meget, at Trump Media skal stille mere sikkerhed for sit lån på 200 millioner dollar.</span></span> på sit lån på 200 millioner dollar med bitcoin som sikkerhed.</p></div>
+<p class="src">Kilde: CoinDesk · <a href="https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.fxstreet.com/cryptocurrencies/news/bitcoin-drops-to-45k-as-openai-rumor-sparks-36b-liquidations-202612050111" rel="noopener">FXStreet: OpenAI-rygte udløste likvideringer</a></li><li><a href="https://cryptocompass.com/articles/bitcoin-crashes-below-44-000-in-worst-week-since-ftx" rel="noopener">CryptoCompass: Worst week since FTX</a></li><li><a href="https://finance.yahoo.com/quote/BTC-USD/" rel="noopener">Yahoo Finance: BTC-USD</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-inv">Investering</span></div><h2>Chipaktier trak Wall Street ned fredag – men Anthropic lukkede på ny rekord</h2><p class="sum">Nasdaq faldt 2,4 procent, og teknologisektoren tabte 3,8 procent, mens Anthropic steg 4,1 procent til 126 dollar.</p>
+<div class="body"><p>S&amp;P 500 lukkede fredag på 7.297,07 (−1,5 procent), Nasdaq på 24.186,78 (−2,4 procent) og Dow Jones på 50.760,79 (−0,8 procent). Teknologisektoren faldt 3,8 procent, AMD tabte omkring 7 procent og CoreWeave 9 procent. Over hele ugen endte S&amp;P 500 og Dow omtrent uændret.</p><p>Anthropic (ANT) gik mod strømmen og lukkede på 126,00 dollar, op 4,1 procent og ny lukkerekord. Tesla faldt 3,3 procent til 410,65 dollar. Samtidig viste jobtallene et overraskende fald på 6.000 job i november mod ventet fremgang, mens ledigheden faldt til 4,0 procent, fordi 178.000 forlod <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">arbejdsstyrken<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>arbejdsstyrken</strong> Alle, der enten har et job eller aktivt søger et. Når 178.000 forlader den – fx ved pension – falder ledigheden, selvom der ikke er kommet flere job.</span></span>.</p><p>I København steg C25 fredag 0,26 procent til 2.045,69 med Ambu i top. Mærsk B steg 1,1 procent til 21.390 kroner, mens Novo Nordisk B faldt 0,7 procent til 286,20 kroner.</p></div>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/stocks-dow-nasdaq-wall-street-3bc4ddd96bd53fd0f3b81dafae86ad06" rel="noopener">AP: How major US stock indexes fared Friday</a></li><li><a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" rel="noopener">CNBC: Jobs report November 2026</a></li><li><a href="https://npinvestor.dk/nyheder/saadan-gik-c25-fredag-op-026-pct-med-ambu-a-s-oeverst/" rel="noopener">NPinvestor: Sådan gik C25 fredag</a></li><li><a href="https://finance.yahoo.com/quote/ANT/" rel="noopener">Yahoo Finance: ANT</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-verden">Verden</span></div><h2>Amerikansk F-16 styrtede ned ved Hormuzstrædet – Pentagon undersøger, om Iran skød den ned</h2><p class="sum">Piloten blev reddet af en ubemandet dronebåd; Trump siger, han er »i fin form«.</p>
+<div class="body"><p>Et amerikansk F-16-kampfly gik ned fredag nær Hormuzstrædet. Piloten skød sig ud og blev samlet op af et ubemandet fartøj, en Saronic Corsair-dronebåd, sammen med et redningshold fra luftvåbnet, skriver Axios og AP.</p><p>CENTCOM siger, at årsagen undersøges, men ifølge en amerikansk embedsmand ser militæret på, om flyet blev ramt af et iransk jord-til-luft-missil, sådan som de første indikationer tyder på ifølge Washington Post og CNN. Trump sagde til Fox News: »Ingen ved præcis, hvad der skete med flyet.«</p><p>USA har ifølge Kongressens forskningstjeneste mistet over 81 fly i krigen med Iran, der nu har varet over ni måneder. Iran har stillet syv betingelser for at genåbne strædet, og Trump siger, at flere angreb på Iran »giver mening«.</p></div>
+<p class="src">Kilde: Axios · <a href="https://www.axios.com/2026/12/05/f-16-downed-iran-hormuz-usv" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/f16-pilot-rescued-strait-hormuz-96ed1f4b390d5e3e8be845d7e1181b46" rel="noopener">AP: F-16 fighter jet goes down over the Strait of Hormuz</a></li><li><a href="https://www.investing.com/news/world-news/f16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsjreports-5068286" rel="noopener">Reuters: US F-16 goes down near Iran</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-ai">AI &amp; tech</span><span class="unc">Ubekræftet</span></div><h2>OpenAI: Vores AI har modbevist den glatte Poincaré-formodning i fire dimensioner</h2><p class="sum">En ikke-udgivet OpenAI-model står bag en 177 sider lang artikel, der vil løse et af topologiens store åbne spørgsmål – ingen uafhængige matematikere har endnu tjekket den.</p>
+<div class="body"><p>Natten til lørdag lagde OpenAI seks nye matematiske manuskripter i sit offentlige math-arkiv på GitHub. Hovedartiklen på 177 sider, kun underskrevet »OpenAI«, siger, at den konstruerer firedimensionale kugler, der topologisk er en kugle, men har en anden glat struktur – og dermed at den glatte <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">Poincaré-formodning<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>Poincaré-formodning</strong> Et matematisk spørgsmål om, hvorvidt alle rum, der ligner en kugle, også er en kugle. I de fleste dimensioner er det bevist; den »glatte« udgave i fire dimensioner har været åben i årtier, og det er den, OpenAI siger er falsk.</span></span> i fire dimensioner er falsk.</p><p>Beviset bruger Khovanov-homologi fra knudeteori. OpenAI har også lagt et formelt bevis i <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">Lean<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>Lean</strong> Et programmeringssprog til matematiske beviser, hvor en computer tjekker hvert eneste logiske skridt. Et bestået Lean-tjek ville bekræfte OpenAI&#x27;s konklusion maskinelt, men det er ifølge OpenAI ikke kørt endnu.</span></span> ud for selve konklusionen, men det bruger en anden argumentation, og ifølge pull requesten er det ikke kørt igennem endnu. Resultaterne kommer fra en ikke-udgivet intern model.</p><p>Artiklerne er ikke <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-3" aria-describedby="term-5-3">fagfællebedømt<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-3" role="tooltip"><strong>fagfællebedømt</strong> Gennemgået og godkendt af uafhængige eksperter inden for faget, før det udgives i et tidsskrift. Det er ikke sket med de seks manuskripter.</span></span>, og OpenAI skriver selv, at uformaliserede resultater »kan have fejl«. Ingen navngivne topologer havde vurderet dem lørdag morgen. Arkivet rummer nu 736 manuskripter, og OpenAI har tidligere trukket tre tilbage.</p></div>
+<p class="src">Kilde: MLQ.ai · <a href="https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" rel="noopener">OpenAI på GitHub: Exotic four-spheres detected by Khovanov homology (pdf)</a></li></ul>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Anthropic: De fleste af årets Claude-modeller er trænet med langt mindre computerkraft, end folk tror</h2><p class="sum">Medstifter Jared Kaplan deler for første gang Anthropics træningskurve – og siger, at modellerne for det meste er trænet med under 10²⁶ beregninger.</p>
+<div class="body"><p>I et nyt forskningsindlæg fredag skriver Anthropics medstifter og forskningschef Jared Kaplan, at de fleste Claude-modeller, der er udgivet i år – også dem, der har rykket grænsen for, hvad AI kan – er trænet med under 1e26 <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-1" aria-describedby="term-6-1">FLOP<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-1" role="tooltip"><strong>FLOP</strong> Antal regneoperationer, en computer udfører. 1e26 FLOP er et 1-tal med 26 nuller – Anthropic siger, at de fleste af årets Claude-modeller er trænet med mindre end det.</span></span>, og i mange tilfælde betydeligt mindre. Medstifter Sam McCandlish skrev det samme på X.</p><p>Anthropic offentliggør samtidig sin kurve for <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-2" aria-describedby="term-6-2">pretraining loss<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-2" role="tooltip"><strong>pretraining loss</strong> Et tal for, hvor godt en sprogmodel efter første træningsfase gætter det næste ord i tekst – jo lavere, jo bedre. Anthropic og OpenAI har nu begge vist deres kurver, men skalaerne kan ikke sammenlignes direkte.</span></span> som svar på OpenAI&#x27;s chefforsker Jakub Pachocki, der foreslog loss som fælles mål for at sætte tempoet i AI-kapløbet. Kaplan mener, at det er et dårligt loft alene, fordi forstærkningslæring (RL) giver store spring uden at ændre loss.</p><p>Business Insider kalder det en »bombe«, fordi det rejser spørgsmålet om, hvor mange datacentre, chips og kraftværker AI reelt har brug for. Kaplan understreger, at computerkraft stadig er måske den vigtigste ressource, og advarer mod AI, der forbedrer sig selv uden menneskeligt tilsyn.</p></div>
+<p class="src">Kilde: Anthropic · <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.businessinsider.com/anthropic-claude-ai-training-compute-threshold-cofounder-2026-12" rel="noopener">Business Insider: An Anthropic cofounder drops an AI compute bombshell</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-ai">AI &amp; tech</span></div><h2>FT: Anthropic og OpenAI er for dårligt sikret mod kinesiske statshackere – og AI-hackerværktøj ramte FBI og CIA</h2><p class="sum">Sikkerhedsgennemgange placerer de to AI-firmaer på eller under niveau 3 af 5, mens NYT skriver, at Kina-forbundne hackere brugte et AI-værktøj mod amerikanske myndigheder.</p>
+<div class="body"><p>Ifølge Financial Times viser sikkerhedsgennemgange, at Anthropic og OpenAI ligger på eller lige under sikkerhedsniveau 3 ud af 5 på RAND Corporations skala – ikke nok til at stoppe avancerede statshackere i at stjæle modellernes <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">vægte<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>vægte</strong> De milliarder af tal, som en AI-model har lært under træningen – i praksis selve modellen. Den, der stjæler vægtene, kan køre modellen uden om firmaets sikkerhedsregler.</span></span> og følsom forskning. Der er ikke rapporteret om et faktisk indbrud, og Reuters har ikke selv kunnet bekræfte oplysningerne.</p><p>Samtidig skriver New York Times, at amerikanske embedsmænd er »mere sikre« på, at personer med forbindelse til Kina stod bag de seneste angreb på systemer hos bl.a. CIA, FBI og landbrugsministeriet – med det open source AI-hackerværktøj Artex, der automatiserer rekognoscering og indbrud. Hvor alvorlige indbruddene var, er uklart, og ingen myndighed har officielt peget på Kina.</p><p>Nyhederne kommer i samme uge, som NSA og otte techgiganter opfordrede til hurtigt skifte til ny kryptering.</p></div>
+<p class="src">Kilde: CNA (Reuters) · <a href="https://www.channelnewsasia.com/business/anthropic-and-openai-systems-vulnerable-chinese-state-hackers-ft-reports-6605986" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.theverge.com/ai-artificial-intelligence/1050787/china-linked-hackers-may-have-used-ai-to-attack-fbi-and-cia-nyt-reports" rel="noopener">The Verge: China-linked hackers may have used AI to attack FBI and CIA</a></li><li><a href="https://qz.com/china-linked-hackers-likely-breached-us-agencies-ai-tool-120426" rel="noopener">Quartz: China-linked hackers likely breached U.S. agencies using AI tool</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-egne">Musik</span></div><h2>YouTube stopper abonnementspenge til ren AI-musik – og kan nu finde AI-kopier af sangeres stemmer</h2><p class="sum">Helt AI-genererede numre får ikke længere del i pengene fra YouTube Premium og YouTube Music, og artister kan få AI-kloner af deres stemme fjernet.</p>
+<div class="body"><p>YouTube annoncerede fredag tre ændringer for musik. Numre, der er helt AI-genererede, udelukkes fra den pulje af abonnementspenge, der deles ud til musikere – YouTube har over 150 millioner Premium- og Music-abonnenter. AI-musik kan stadig tjene på reklamer, og musik, hvor AI kun har hjulpet, kan fortsat tjene penge og blive anbefalet.</p><p>YouTubes værktøj til at finde AI-kopier af ansigter udvides til sangstemmer: Det scanner automatisk YouTube for AI-indhold, der efterligner en tilmeldt artists stemme, og artisten vælger, om det skal fjernes. Indtil videre kan artisterne ikke tjene penge på det fundne indhold, sådan som de kan med <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">Content ID<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>Content ID</strong> YouTubes system, der automatisk genkender ophavsretsbeskyttet musik og video i uploads, så rettighedshaveren kan blokere eller tjene penge på dem. Det nye stemmeværktøj bygger på samme idé, men giver endnu ikke penge.</span></span>.</p><p>YouTube nedprioriterer også AI-musik af lav kvalitet i anbefalingerne og mærker sange, hvor AI har spillet en væsentlig rolle. Universal Music kalder det »et meget betydningsfuldt skridt«. »Vi er ikke anti-AI, men vi er pro-artist,« siger YouTubes musikchef Waleed Diab.</p></div>
+<p class="src">Kilde: YouTube Blog · <a href="https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections" rel="noopener">Axios: YouTube cuts AI-generated music payouts</a></li><li><a href="https://www.hollywoodreporter.com/music/music-industry-news/youtube-to-add-voice-likeness-detection-tool-1236769616/" rel="noopener">The Hollywood Reporter: Voice likeness detection</a></li></ul>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-verden">Verden</span></div><h2>Trumps tidligere sikkerhedsrådgiver John Bolton idømt seks måneders fængsel</h2><p class="sum">Bolton sendte dagbogsnoter med tophemmelige oplysninger til to familiemedlemmer via privat mail og beskedtjenester.</p>
+<div class="body"><p>John Bolton, der var nationale sikkerhedsrådgiver under Donald Trump, blev fredag idømt seks måneders fængsel og en bøde på 2,25 millioner dollar for at have overtrådt spionageloven, oplyser det amerikanske justitsministerium.</p><p>Bolton havde erkendt sig skyldig i ulovligt at have opbevaret oplysninger om nationalt forsvar. Han sendte dagbogsagtige noter med klassificeret materiale – også tophemmeligt – til to familiemedlemmer uden sikkerhedsgodkendelse via private mail- og beskedkonti.</p><p>Bolton skal møde i fængsel senest 8. februar 2027. Han blev en af Trumps skarpeste kritikere efter at han forlod posten i 2019.</p></div>
+<p class="src">Kilde: AP · <a href="https://apnews.com/article/bolton-trump-classified-information-sentence-3651cef49f0a7c6d6ea4a0cec0a59842" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act" rel="noopener">U.S. Department of Justice: Bolton sentenced</a></li></ul>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-verden">Verden</span></div><h2>Fem dræbt ved eksplosion på Ruslands hemmelige atomvåbencenter i Sarov</h2><p class="sum">En krudtladning selvantændte på et ammunitionsværksted; ifølge Rusland slap der ingen stråling ud.</p>
+<div class="body"><p>Fem medarbejdere blev dræbt fredag, da en krudtladning selvantændte og udløste en brand i en ammunitionsafdeling på det russiske atomforskningscenter VNIIEF i Sarov. Rusland har orienteret Det Internationale Atomenergiagentur.</p><p>Ifølge centret var afdelingen fuldstændig isoleret, branden blev hurtigt slukket, og der var ingen fare for befolkning eller miljø. Afdelingen arbejder ikke med nukleart materiale.</p><p>Sarov er en af Ruslands mest lukkede byer, fødestedet for den sovjetiske atombombe og stadig et centrum for udvikling og vedligeholdelse af landets atomvåben.</p></div>
+<p class="src">Kilde: Axios · <a href="https://www.axios.com/world/2026/12/05" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://english.news.cn/20261205/8ea3364f78e142f986a99d25006bcd49/c.html" rel="noopener">Xinhua: 5 die in fire at Russian nuclear research center</a></li></ul>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Californien: Fra nyår kan du kræve et rigtigt menneske i stedet for en chatbot</h2><p class="sum">Store virksomheder skal stille en menneskelig medarbejder til rådighed inden for 15 minutter – eller booke et opkald næste hverdag.</p>
+<div class="body"><p>Fra 1. januar 2027 har borgere i Californien ret til at tale med en menneskelig kundeservicemedarbejder. Kravet skal opfyldes inden for 15 minutter, eller samtalen skal bookes inden for én arbejdsdag, skriver Ars Technica.</p><p>Loven gælder kun store virksomheder med mindst 500 millioner dollar i årlig omsætning. Chatbots må ikke udgive sig for at være mennesker og skal tydeligt oplyse, at de er kunstigt genereret. Bøden er op til 5.000 dollar for første overtrædelse og 10.000 dollar for hver efterfølgende.</p><p>Techbranchen, biludlejningsfirmaer og banker lobbyede imod, og Californiens erhvervskammer bad guvernør Gavin Newsom om at nedlægge veto. »Det her er nok det mest populære lovforslag, jeg havde,« siger forslagsstilleren Rick Chavez Zbur.</p></div>
+<p class="src">Kilde: Ars Technica · <a href="https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-ai">AI &amp; tech</span><span class="unc">Ubekræftet</span></div><h2>Betalende Claude-bruger: Udelukket dagen efter at have brugt Anthropics egne gratis nulstillinger</h2><p class="sum">En Max-abonnent beskriver på GitHub, hvordan kontoen blev lukket uden begrundelse efter tung brug af Claude Code – og klagen blev afvist på få timer.</p>
+<div class="body"><p>I en fejlrapport i Claude Codes officielle GitHub-arkiv fortæller en bruger, at hans betalte konto (først Pro, senere Max, i omkring seks måneder) blev udelukket dagen efter en intens session med agenter, hvor han brugte flere fem-timers grænser og de gratis nulstillinger af ugegrænsen, som Anthropic selv tilbyder i appen frem til 10. december.</p><p>Dagen efter fik han en anmodning om identitetsbekræftelse, gennemførte den – og blev kort efter udelukket uden forklaring. Klagen blev ifølge ham afvist inden for et par timer som en »endelig afgørelse«. Han skriver, at en ven med samme forløb også blev udelukket, og henviser til lignende sager.</p><p>Anthropic har ikke svaret offentligt på sagen, og der er tale om brugerens egen beretning. Rapporten efterlyser, at brugere får at vide, hvilken regel de har brudt, og en rigtig menneskelig gennemgang af klager.</p></div>
+<p class="src">Kilde: GitHub: anthropics/claude-code #113757 · <a href="https://github.com/anthropics/claude-code/issues/113757" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://support.claude.com/en/articles/17007452-what-is-a-limit-reset" rel="noopener">Claude Help Center: What is a limit reset?</a></li></ul>
+</article>
+<article id="13"><div class="kick"><span class="num">13</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Danske Podimo henter 230 millioner kroner og køber berlinsk startup – nu i plus på driften</h2><p class="sum">Podcastplatformen fra København køber CampfireFM, der lader podcastere tale direkte med deres fans, og venter at tjene penge på hele koncernen i 2027.</p>
+<div class="body"><p>Podimo, grundlagt i København i 2019 af Morten Strunge, Eva Lægdsgaard, Nikolaj Koppel og Andreas Sachse, får 31 millioner euro (omkring 230 millioner kroner) fra sine eksisterende ejere til flere opkøb og vækst. Samtidig køber selskabet berlinske CampfireFM – dets femte opkøb og andet i Tyskland i år.</p><p>CampfireFM blev startet i maj 2024 og giver podcastere værktøjer til at bygge et fællesskab, tale direkte med fans via talebeskeder og sælge abonnementer på enkelte programmer uden om algoritmer og sociale medier. Næsten halvdelen af Podimos abonnenter bruger allerede fællesskabsfunktionerne.</p><p>Podimo har over 1,2 millioner abonnenter i seks europæiske lande, havde i år sit første år med positiv <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-13-1" aria-describedby="term-13-1">EBITDA<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-13-1" role="tooltip"><strong>EBITDA</strong> Indtjening før renter, skat og afskrivninger – et mål for, om den daglige drift giver overskud. Podimo havde i år sit første år med positiv EBITDA, men venter først at have positiv pengestrøm for hele koncernen i 2027.</span></span> og 27 procent vækst i omsætningen og er kommet på Børsens liste over Danmarks 1.000 største virksomheder.</p></div>
+<p class="src">Kilde: Podnews (pressemeddelelse fra Podimo) · <a href="https://podnews.net/press-release/podimo-campfirefm" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://borsen.dk/nyheder/virksomheder/podimo-far-230-mio-kr-til-nye-opkob" rel="noopener">Børsen: Podimo får 230 mio. kr. til nye opkøb</a></li></ul>
+</article>
+<article id="14"><div class="kick"><span class="num">14</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>Twitch har allerede fundet ny topchef – han kommer fra Google og er formand for Discord</h2><p class="sum">Stephen Gillett overtager i januar efter Dan Clancy, der annoncerede sin afgang for kun to dage siden.</p>
+<div class="body"><p>Amazon-ejede Twitch har udnævnt Stephen Gillett som ny topchef, to dage efter at Dan Clancy meddelte, at han stopper. Gillett har været 11 år i Google-systemet, bl.a. hos Google X, Google Ventures og som rådgiver for topchefen, og var senest topchef og formand for Alphabets life science-selskab Verily.</p><p>Han har været bestyrelsesformand for Discord siden 2020, men træder ud af den rolle i 2027. »Mit første job i januar er at lytte,« skriver Gillett, der vil være med i streams, chats og servere for at høre fra streamere og seere.</p><p>Modtagelsen har været lunken, skriver Tubefilter: Brugere på sociale medier har gravet hans gamle X-opslag om Donald Trump, JD Vance og andre højreorienterede profiler frem.</p></div>
+<p class="src">Kilde: Tubefilter · <a href="https://www.tubefilter.com/2026/12/04/twitch-new-ceo-stephen-gillett/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="15"><div class="kick"><span class="num">15</span><span class="tag t-godt">Spændende</span></div><h2>I dag løber en astronaut maraton – 400 kilometer over Jorden</h2><p class="sum">NASA-astronauten Anil Menon løber St. Jude Memphis Marathon på rumstationens løbebånd, fastspændt med elastikker.</p>
+<div class="body"><p>Mens løberne stiller sig op ved startlinjen i Memphis lørdag, hopper NASA-astronauten Anil Menon på løbebåndet på Den Internationale Rumstation og løber de samme 42 kilometer, mens stationen suser rundt om Jorden med 28.000 km/t.</p><p>For ikke at svæve væk bærer den 50-årige oberst i USA&#x27;s rumstyrke en rygsele med elastikker, der trækker ham ned mod båndet. Han har trænet på stationen, siden han ankom i juli, og har løbet samme maraton to gange før – på jorden. »Når tingene er svære, lærer jeg altid noget på den anden side,« siger han til AP.</p><p>Han bliver den tredje astronaut, der løber maraton i rummet: Sunita Williams løb Boston Marathon i 2007 på 4:23:10, og briten Tim Peake løb London Marathon i 2016 på 3:35:21, mens en iPad viste Londons gader foran ham.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/science/2026/dec/04/nasa-astronaut-marathon-space" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/space-station-nasa-astronaut-marathon-b1a88e4c9d6f17a5cb85cbb4e5266a2a" rel="noopener">AP: NASA astronaut gears up to run a marathon on the space station</a></li></ul>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://mlq.ai/news/" rel="noopener">MLQ.ai – AI-nyheder</a> – Nøgternt nyhedsrum, der følger AI-firmaernes matematik- og forskningspåstande og holder styr på, hvilke der er uafhængigt tjekket.</li>
+<li><a href="https://www.coinglass.com/" rel="noopener">CoinGlass</a> – Data om gearede kryptopositioner, tvangslukninger og futures i realtid – kilden bag de fleste tal om likvideringer.</li>
+<li><a href="https://insights.glassnode.com/" rel="noopener">Glassnode Insights</a> – On-chain-analyser af bitcoin, fx realiserede tab, realiseret pris og hvem der sælger.</li>
+<li><a href="https://podnews.net/" rel="noopener">Podnews</a> – Daglig nyhedsbrev og nyhedsside om podcastbranchen: platforme, opkøb, monetisering og creators.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 39</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
