@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · søndag 6. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">søndag 6. december 2026</div></header>
+<div class="layout">
+<p class="intro">Fem tankskibe står i brand ved Hormuzstrædet, og Iran siger, at det nedstyrtede F-16 blev ramt af amerikansk ild. Anthropic og OpenAI forklarer i en fælles udmelding, hvad de har fundet i internettets kryptering, Kina har som de første affyret et våben fra rummet, og MI6-chefen advarer om AI. Derudover: SpaceX lejer AI-chips for 51 milliarder dollar, bitcoin har været halveret på en måned, 19 millioner så Drake i Fortnite, USA henrettede Fort Hood-drabsmanden, og et nyt alkoholstudie bliver pillet fra hinanden. Til sidst: et månehjul til salg på Facebook.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 10 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Fem tankskibe i brand ved Hormuzstrædet – og Iran siger, at det amerikanske F-16 blev skudt ned af sine egne</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Anthropic og OpenAI i fælles udmelding: Vi har fundet svagheder i internettets kryptering – men de er ikke en akut fare</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Kina har som det første land affyret et våben fra rummet – en satellit skød mod et missil i luften</span><span class="t">Verden</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">MI6-chefen advarer om AI&#x27;s »potentielt katastrofale risici« – og vil have AI testet uafhængigt før lancering</span><span class="t">Verden</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">SpaceX lejer AI-chips for op til 51,3 milliarder dollar – Apollo køber dem og udlejer dem til 8,3 procents rente</span><span class="t">Investering</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Bitcoin rørte 40.900 dollar lørdag – halveret på en måned – og Standard Chartered halverer sin kursprognose</span><span class="t">Investering</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">19,4 millioner spillede samtidig: Drake-koncert i Fortnite slog verdensrekorden for digitale koncerter</span><span class="t">Samfund</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">USA henrettede Fort Hood-drabsmanden ved skydning – første militære henrettelse siden 1961</span><span class="t">Verden</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Nyt svensk studie: Moderate drikkere lever længere end meget lette drikkere – Peter Attia køber det ikke</span><span class="t">Sundhed</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Månebilens hjul var forsvundet – så dukkede det op på Facebook Marketplace til 2.000 dollar</span><span class="t">Sjovt</span></span></a></li>
+<li class="sec"><a href="#radar"><span class="n">◆</span><span><span class="h">Iværksætter-radar</span><span class="t">SEOforAgent</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-06" data-total="10" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Fem tankskibe i brand ved Hormuzstrædet – og Iran siger, at det amerikanske F-16 blev skudt ned af sine egne</h2><p class="sum">Revolutionsgarden siger, at skibene blev ramt, fordi de sejlede uden om Irans blokade; USA undersøger nu selv, om kampflyet blev ramt af <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">egen ild<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>egen ild</strong> Når soldater eller fly ved en fejl rammer deres egne (på engelsk »friendly fire«). Iran påstår, at F-16&#x27;eren blev skudt ned af et andet amerikansk fly.</span></span>.</p>
+<div class="body"><p>Lørdag aften meddelte Irans Revolutionsgarde, at fem olietankskibe var ramt af eksplosioner og kraftige brande i den østlige del af Hormuzstrædet. Ifølge garden havde skibene slukket deres positionssystemer, brugt en »uautoriseret« rute og var i gang med at flytte råolie over i supertankskibe. Skibene er ikke navngivet, og oplysningerne er ikke uafhængigt bekræftet.</p><p>Den britiske maritime myndighed <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-2" aria-describedby="term-1-2">UKMTO<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-2" role="tooltip"><strong>UKMTO</strong> UK Maritime Trade Operations, en britisk flådeenhed, der overvåger skibsfarten i Mellemøsten og udsender advarsler. Det er herfra de uafhængige meldinger om de fire angreb ud for Emiraterne kommer.</span></span> har samtidig meldt om fire angreb fredag og lørdag på tankskibe ud for De Forenede Arabiske Emirater, bl.a. et indisk-flaget skib, der blev ramt af et ukendt projektil 18 sømil øst for havnebyen Fujairah. Flere besætningsmedlemmer er såret.</p><p>Irans militær siger desuden, at det F-16, der styrtede ned fredag, blev ramt af et missil fra et andet amerikansk F-16. Ifølge New York Times undersøger det amerikanske militær nu selv muligheden for egen ild. Iran har holdt strædet stort set lukket i omkring ti måneder.</p></div>
+<p class="src">Kilde: Al Jazeera · <a href="https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.dw.com/en/iran-says-5-tankers-struck-by-explosions-in-strait-of-hormuz/a-80151330" rel="noopener">DW: Iran says 5 tankers struck in Strait of Hormuz</a></li><li><a href="https://apnews.com/article/saudi-houthis-f16-doha-forum-gaza-december-5-2026-9e75a295d3fb01036a73ab0c8fd96e6c" rel="noopener">AP: Iran claims 5 oil tankers have exploded</a></li><li><a href="https://english.news.cn/20261206/bf0a4d5980594aa7b8fa2273a9700ff7/c.html" rel="noopener">Xinhua: Iran says U.S. fighter jet downed by friendly fire</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Anthropic og OpenAI i fælles udmelding: Vi har fundet svagheder i internettets kryptering – men de er ikke en akut fare</h2><p class="sum">De to rivaler siger, at fejlene altid har ligget i matematikken, og at de nu rykker deres egne systemer over på ny kryptering allerede i første halvår 2027.</p>
+<div class="body"><p>I en sjælden fælles erklæring lørdag skriver Anthropic og OpenAI, at deres forskere hver for sig har fundet svagheder i noget af den kryptografi, der beskytter internettet, mens de testede endnu ikke udgivne modeller. Svaghederne ligger i den underliggende matematik, rammer ikke de nye <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">post-kvante-standarder<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>post-kvante-standarder</strong> Nye krypteringsmetoder, som den amerikanske standardiseringsmyndighed NIST har godkendt, og som bygger på anden matematik end i dag. Ifølge Anthropic og OpenAI er de ikke ramt af de svagheder, som modellerne har fundet.</span></span> fra <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-2" aria-describedby="term-2-2">NIST<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-2" role="tooltip"><strong>NIST</strong> USA&#x27;s nationale institut for standarder og teknologi, der bl.a. fastlægger, hvilke krypteringsmetoder myndigheder og virksomheder bør bruge.</span></span> og er »ikke en umiddelbar trussel mod offentligheden«.</p><p>Firmaerne meldte fundene til den amerikanske regering, som henviste til dem i NSA&#x27;s advarsel 2. december. De har begrænset adgangen til resultaterne, strammet sikkerheden om deres stærkeste modeller og vil ikke offentliggøre metoder eller tidslinjer. Begge flytter deres egne systemer til ny kryptering i første halvår 2027 i stedet for om flere år.</p><p>Ifølge Reuters vil Google og Mozilla nu udfase en udbredt kryptografisk standard efter NSA&#x27;s advarsel. Sociologen Zeynep Tufekci kalder panikken »et måske af et måske«, men efterlyser standarder og ansvar.</p></div>
+<p class="src">Kilde: Anthropic · <a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" rel="noopener">TechCrunch: Vulnerabilities ‘aren’t an immediate threat’</a></li><li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography" rel="noopener">OpenAI: Joint statement</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-verden">Verden</span></div><h2>Kina har som det første land affyret et våben fra rummet – en satellit skød mod et missil i luften</h2><p class="sum">USA&#x27;s øverste admiral i Stillehavet kalder testen »fræk«; den placerer Kina foran USA i kapløbet om rumbaseret missilforsvar.</p>
+<figure class="fig"><img src="../img/2026-12-06/shiyan33.jpg" alt="Den kinesiske satellit Shiyan-33 fotograferet fra en kommerciel satellit i kredsløb" loading="lazy" decoding="async" width="1152" height="648"><figcaption>Shiyan-33 fotograferet 10. november fra en kommerciel satellit omkring 51 kilometer væk. · Billede: Vantor via Ars Technica</figcaption></figure>
+<div class="body"><p>Ifølge Reuters affyrede den kinesiske satellit Shiyan-33 i oktober et våben fra lavt kredsløb for at ramme et missil, der var sendt op fra jorden, midt i dets flugt. Lørdag bekræftede admiral Samuel Paparo, chef for USA&#x27;s Stillehavskommando, testen på Reagan National Defense Forum: »Jeg blev overrasket over frækheden i Kinas brug af et våben fra rummet, det første nogensinde.«</p><p>USA har ikke sagt, om forsøget lykkedes, men det er den første kendte test af missilforsvar fra rummet. Det amerikanske <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">Golden Dome<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>Golden Dome</strong> Trump-regeringens planlagte missilskjold over USA med sensorer og forsvarsvåben på land, til søs og i rummet. Det er i sit andet udviklingsår.</span></span>-skjold skal også have <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-2" aria-describedby="term-3-2">interceptorer<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-2" role="tooltip"><strong>interceptorer</strong> Våben, der skal ramme og ødelægge et fjendtligt missil, mens det er i luften. Kinas satellit skulle angiveligt gøre det fra rummet.</span></span> i rummet, men er kun i sit andet udviklingsår. Luftvåbenminister Troy Meink siger, at det overraskende er tempoet: »De bevæger sig meget hurtigt.«</p><p>Kinas udenrigsministerium siger, at landet er imod militarisering af rummet.</p></div>
+<p class="src">Kilde: Ars Technica · <a href="https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-verden">Verden</span></div><h2>MI6-chefen advarer om AI&#x27;s »potentielt katastrofale risici« – og vil have AI testet uafhængigt før lancering</h2><p class="sum">Blaise Metreweli siger, at Rusland skruer kraftigt op for misinformation, og at AI gør hver eneste trussel hurtigere og større.</p>
+<div class="body"><p>I en tale ved Doha Forum lørdag sagde chefen for Storbritanniens udenrigsefterretningstjeneste, Blaise Metreweli, at krigen breder sig til »nye dimensioner« – rummet, undergrunden og vores hoveder – og at Rusland øger sit budget til misinformation, mens AI skalerer personlig manipulation. Hun nævnte et »fuldstændig falsk« udskrift af en samtale mellem Storbritanniens og Frankrigs ledere.</p><p>Hun opfordrede Silicon Valley til at give <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">uafhængige evaluatorer<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>uafhængige evaluatorer</strong> Eksterne eksperter, der ikke arbejder for AI-firmaet, og som tester en model for farlige evner, før den udgives. Metreweli vil gøre det til normen, som med fly og medicin.</span></span> adgang til AI-systemer før lancering, »som vi gør med luftfart og ny medicin«, og ville have et menneske ved hver vigtig beslutning. Verden bruger over 2.000 milliarder pund om året på AI, mens Storbritanniens AI Security Institute får 80 millioner.</p><p>Bagefter sagde Skype-medstifteren og Anthropic-investoren Jaan Tallinn, at menneskeheden risikerer at uddø inden for få år, hvis intet gøres.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-inv">Investering</span></div><h2>SpaceX lejer AI-chips for op til 51,3 milliarder dollar – Apollo køber dem og udlejer dem til 8,3 procents rente</h2><p class="sum">Det er en af de største finansieringer af computerkraft nogensinde; de første leverancer ventes i første halvår 2027.</p>
+<div class="body"><p>Ifølge en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">børsmeddelelse<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>børsmeddelelse</strong> Her en såkaldt 8-K: en lovpligtig indberetning til det amerikanske finanstilsyn SEC om vigtige begivenheder, fx store aftaler som denne.</span></span> fredag har SpaceX 1. december skrevet under på en lejeaftale med et selskab styret af kapitalfonden Apollo Global Management. Apollo køber <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">GPU<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>GPU</strong> Grafikprocessorer – de chips, AI-modeller trænes og køres på. SpaceX lejer GPU-udstyr for op til 51,3 milliarder dollar i stedet for at købe det kontant.</span></span>-enheder og tilhørende udstyr for op til 51,3 milliarder dollar og lejer dem ud til SpaceX&#x27;s datacentre i portioner med en løbetid på omkring fem år.</p><p>SpaceX skal betale 15 procent af hver portion på forhånd – i alt omkring 7,7 milliarder dollar – og resten afdrages kvartalsvis med en gennemsnitlig rente på cirka 8,28 procent. Når en aftale er betalt, kan SpaceX overtage udstyret for et symbolsk beløb.</p><p>Apollo og Goldman Sachs har allerede prissat 44 milliarder dollar i lån til at betale for chipsene.</p></div>
+<p class="src">Kilde: SEC (SpaceX 8-K) · <a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://ir.apollo.com/news-events/press-releases/detail/662/apollo-and-goldman-sachs-announce-pricing-of-44-billion" rel="noopener">Apollo: Pricing of $44 Billion SpaceX GPU Financing</a></li><li><a href="https://247wallst.com/investing/2026/12/05/spacex-signs-a-gpu-lease-for-up-to-51-3-billion-in-ai-chips/" rel="noopener">24/7 Wall St.: SpaceX Signs a GPU Lease for Up to $51.3 Billion</a></li></ul>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-inv">Investering</span></div><h2>Bitcoin rørte 40.900 dollar lørdag – halveret på en måned – og Standard Chartered halverer sin kursprognose</h2><p class="sum">Kursen var nede på det laveste siden januar 2024, før den rettede sig til omkring 44.300 dollar natten til søndag.</p>
+<div class="body"><p>Bitcoin faldt lørdag morgen til omkring 40.900 dollar, det laveste niveau siden januar 2024 og cirka 50 procent under niveauet 4. november, skriver CNBC. Natten til søndag kl. 04.46 dansk tid kostede en bitcoin 44.272 dollar ifølge Yahoo Finance.</p><p>Faldet skyldes frygten for, at AI kan knække den kryptering, bitcoin bygger på. Standard Chartered skriver, at bitcoins <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-1" aria-describedby="term-6-1">decentrale styring<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-1" role="tooltip"><strong>decentrale styring</strong> Ingen enkelt virksomhed bestemmer over bitcoin; ændringer kræver, at tusindvis af uafhængige brugere og minearbejdere bliver enige. Derfor tog den seneste opgradering tre år.</span></span> gør en sikkerhedsopgradering sværere at koordinere – den seneste opgradering tog tre år – og har halveret sin prognose for 2027 fra 200.000 til 100.000 dollar.</p><p>Michael Saylors Strategy, der ejer bitcoin for lånte penge, er faldet 50 procent på en måned.</p></div>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://finance.yahoo.com/quote/BTC-USD/" rel="noopener">Yahoo Finance: BTC-USD</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-samf">Samfund</span></div><h2>19,4 millioner spillede samtidig: Drake-koncert i Fortnite slog verdensrekorden for digitale koncerter</h2><p class="sum">Epics finale-event lørdag slog spillets tidligere rekord fra 2024 med omkring 5 millioner samtidige spillere.</p>
+<div class="body"><p>Fortnite-sæsonens finale »Out of Time« afslørede, at figuren Captain X var rapperen Drake, som derefter gav koncert i spillet. Ifølge statistiksiden Fortnite.gg var 19.436.387 spillere online på samme tid, da eventet toppede – rekord for en digital koncert og omkring 5 millioner over Fortnites tidligere rekord fra 2024.</p><p>Dermed slog Epic tidligere Fortnite-koncerter med Travis Scott, Ariana Grande og Eminem samt koncerter i Roblox og PUBG. Drake har ifølge sig selv arbejdet på det i et par måneder, bl.a. fordi hans søn spiller meget Fortnite.</p><p>Efter koncerten gik spillet offline for at lancere »Fortnite Infinite«, der ændrer reglerne for selve <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">battle royale<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>battle royale</strong> Spilformat, hvor op til 100 spillere kæmper på et kort, der bliver mindre og mindre, indtil kun én er tilbage. Det er Fortnites kernespil, som Epic nu ændrer med »Infinite«.</span></span>-formatet og tilføjer en ny førstepersons-tilstand.</p></div>
+<p class="src">Kilde: IGN · <a href="https://sea.ign.com/fortnite/252860/fortnite-breaks-world-record-after-more-than-18-million-players-tune-in-to-drakes-out-of-time-concer" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.polygon.com/fortnite-all-time-player-peak-chapter-7-finale-drake-event/" rel="noopener">Polygon: Fortnite officially beats all-time player peak</a></li><li><a href="https://fortnite.gg/player-count" rel="noopener">Fortnite.gg: Live player count</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-verden">Verden</span></div><h2>USA henrettede Fort Hood-drabsmanden ved skydning – første militære henrettelse siden 1961</h2><p class="sum">Nidal Hasan, der dræbte 13 på militærbasen i 2009, blev skudt af et frivilligt skydehold på samme base lørdag.</p>
+<div class="body"><p>Den tidligere hærmajor Nidal Hasan blev lørdag henrettet af et skydehold på 13 frivillige på Fort Hood i Texas og erklæret død kl. 13.17 lokal tid. Det er den første henrettelse i det amerikanske militær siden 1961 og den første ved skydning siden Anden Verdenskrig. Højesteret afviste at stoppe henrettelsen.</p><p>Hasan dræbte 13 mennesker og sårede over 30 på basen i 2009 som hævn for USA&#x27;s krige i Irak og Afghanistan. Omkring 55 personer overværede henrettelsen, bl.a. pårørende og overlevende, som ifølge AP reagerede med både sorg og lettelse.</p><p>En kommentar i The Guardian kalder henrettelsen et brutalt skuespil iscenesat af Pete Hegseth.</p></div>
+<p class="src">Kilde: AP · <a href="https://apnews.com/article/nidal-hasan-firing-squad-execution-fort-hood-b51d6938e90e97eff319af229f0a2487" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/firing-squad-military-execution-victims-survivors-witness-81fd0ce2e250eebc79a34be98aaab486" rel="noopener">AP: Families and survivors meet execution with anguish and relief</a></li><li><a href="https://www.thehindu.com/news/the-hindu-morning-digest-december-6-2026/article71782119.ece" rel="noopener">The Hindu: Morning Digest 6. december</a></li></ul>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-sund">Sundhed</span></div><h2>Nyt svensk studie: Moderate drikkere lever længere end meget lette drikkere – Peter Attia køber det ikke</h2><p class="sum">80.000 svenskere fulgt i 28 år viste 21 procent lavere dødelighed ved 2–7 genstande om ugen, men studiet har klassiske skævheder.</p>
+<div class="body"><p>Studiet i Annals of Internal Medicine fulgte over 80.000 svenske voksne i op til 28 år. Sammenlignet med meget lette drikkere (under to amerikanske genstande om ugen) havde dem, der drak 2–7 genstande om ugen, 21 procent lavere dødelighed – og næsten det samme gjaldt ved 7–14 genstande. Det giver en såkaldt <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-1" aria-describedby="term-9-1">J-kurve<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-1" role="tooltip"><strong>J-kurve</strong> Mønstret, hvor dødeligheden ser ud til at falde lidt ved lidt alkohol og så stige ved mere – tegnet som et J. Attia mener, at mønstret især skyldes skævheder i data.</span></span>, og overskrifter konkluderede hurtigt, at mere alkohol forlænger livet.</p><p>Lægen Peter Attia peger på, at livslange afholdende faktisk havde lavere dødelighed end de meget lette drikkere, at deltagerne i snit var 61 år ved start – en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-2" aria-describedby="term-9-2">overlevelsesbias<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-2" role="tooltip"><strong>overlevelsesbias</strong> En skævhed, der opstår, når man kun ser på dem, der har klaret sig. Her var deltagerne i snit 61 år ved start, så de drikkere, alkohol skadede mest, kan allerede være døde og indgår ikke.</span></span>, fordi de mest alkoholsårbare kan allerede være døde – og at fordelen forsvandt over 14 genstande om ugen, hvor der var 58 ekstra dødsfald pr. 1.000 personer.</p><p>Hans konklusion: ingen mængde alkohol er »sikker«, og drikker man, så hold det moderat og med et par timer til sengetid.</p></div>
+<p class="src">Kilde: Peter Attia MD · <a href="https://peterattiamd.com/does-moderate-drinking-help-you-live-longer/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-godt">Sjovt</span></div><h2>Månebilens hjul var forsvundet – så dukkede det op på Facebook Marketplace til 2.000 dollar</h2><p class="sum">En tidligere NASA-kontraktansat har erkendt at have stjålet et hjul til månerobotten VIPER og sat det til salg online.</p>
+<div class="body"><p>Hjulet, der er vurderet til omkring 40.000 dollar, forsvandt fra NASA&#x27;s Johnson Space Center i Houston, mens månerobotten VIPER skulle stresstestes. I juni 2025 dukkede det op på Facebook Marketplace til 2.000 dollar.</p><p>Uheldigvis for sælgeren så en NASA-ansat annoncen og meldte den. Den 28-årige Christopher Garcia, tidligere kontraktansat og reservist i luftvåbnet, har nu erkendt tyveri af statens ejendom. Han får sin dom 25. februar og risikerer op til ti års fængsel.</p><p>VIPER skal lede efter is ved Månens sydpol og ventes opsendt i august 2027. Ifølge Politiken er det langt fra første gang, NASA-udstyr er forsvundet.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.com/news/articles/c6rmgld3l4p1o" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://oig.nasa.gov/news/former-nasa-contractor-admits-to-stealing-lunar-rover-wheel/" rel="noopener">NASA OIG: Former NASA contractor admits to stealing lunar rover wheel</a></li><li><a href="https://politiken.dk/internationalt/art11087535/Pludselig-var-hjulet-til-m%C3%A5nebilen-forsvundet.-S%C3%A5-dukkede-det-op-p%C3%A5-Facebook-Marketplace" rel="noopener">Politiken: Pludselig var hjulet til månebilen forsvundet</a></li></ul>
+</article>
+<section class="radar" id="radar"><h2>Iværksætter-radar</h2><p class="lede">Nye projekter fra iværksættere, du følger – når de har kørt et par dage.</p>
+<div class="rcard" id="radar1"><div class="kick"><span class="tag t-ivk">Tibo</span></div><h3><a href="https://seoforagent.com" rel="noopener">SEOforAgent</a></h3><dl>
+<dt>Hvad er det?</dt><dd>Et SEO-værktøj bygget til AI-agenter: Man kobler det på Claude Code, Codex, Cursor, ChatGPT eller andre agenter via MCP eller et REST-API, og så kan agenten selv lave søgeordsanalyse, læse Google Search Console, tjekke om ChatGPT, Perplexity, Gemini og Claude anbefaler ens produkt – og købe backlinks.</dd>
+<dt>Hvorfor?</dt><dd>Tibo skrev 2. december, at han var begyndt på SEOforAgent, »så din agent bliver x10 bedre« til SEO – optimering, backlinks og long-tail-søgeord.</dd>
+<dt>Hvordan virker og bygges det?</dt><dd>Data om søgeord, Google-resultater og backlinks kommer fra DataForSEO, mens AI-synlighed måles ved at spørge de rigtige assistenter. Hvert kald fortæller agenten, hvad det kostede. Backlinks og pladser på »bedste X«-lister placeres via Tibos SEO-platform Outrank. Klienten er open source under MIT.</dd>
+<dt>Forretningsmodel og pris</dt><dd>Abonnement med indbygget forbrug: 9 dollar/md. (1 site) op til 899 dollar/md. (200 sites), eller forudbetalt kredit fra 10 dollar. Datakald koster udbyderens pris plus 28 procent; et backlink i en artikel koster 64 dollar ved DR 40.</dd>
+</dl>
+<p class="src">Kilde: <a href="https://seoforagent.com" rel="noopener">seoforagent.com</a></p>
+</div>
+</section>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://fortnite.gg/player-count" rel="noopener">Fortnite.gg – spillertal</a> – Live- og historiske spillertal for Fortnite og dets brugerskabte øer.</li>
+<li><a href="http://www.collectspace.com/" rel="noopener">collectSPACE</a> – Nyheder om rumfartshistorie, artefakter og samlere – også de skøre sager.</li>
+<li><a href="https://www.reaganfoundation.org/reagan-institute/reagan-national-defense-forum/" rel="noopener">Reagan National Defense Forum</a> – Årlig konference, hvor USA&#x27;s militærledere ofte kommer med nye udmeldinger om Kina, rummet og forsvar.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 40</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
