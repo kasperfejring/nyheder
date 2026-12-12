@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · lørdag 12. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">lørdag 12. december 2026</div></header>
+<div class="layout">
+<p class="intro">Rusland og Ukraine siger ja til våbenhviler hen over jul og nytår – samme dag som 29 blev dræbt i russiske angreb. OpenAI halter langt efter sine egne salgsmål, en bølge af AI-drevne hackerangreb får Maryland til at erklære undtagelsestilstand, og Anthropic kommer i Nasdaq-100. Derudover Trumps nye magt over ophavsretten, et skifte i toppen af Novo Nordisk Fonden og Netflix&#x27; kæmpebud på VM – og til sidst Voyager 1, der blev genstartet fra 24 lystimers afstand, og børn, der må beholde en skat af guld.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 10 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Putin og Zelenskyj siger ja til våbenhviler over jul og nytår – samme dag dræbte russiske angreb 29 i Ukraine</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">WSJ: OpenAI er 42 procent bagud på sit salgsmål til virksomheder – omsætningen voksede kun 3 procent i november</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Bølgen af AI-drevne hackerangreb: Maryland erklærer undtagelsestilstand – og 575.000 flypassagerers data er lækket</span><span class="t">Verden</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Anthropic kommer i Nasdaq-100 om ni dage – aktien steg 4,7 procent fredag</span><span class="t">Investering</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Kongressen giver Trump magten over det amerikanske ophavsretskontor – kan blive en gave til AI-firmaerne</span><span class="t">Musik</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Lars Rebien Sørensen forlader Novo Nordisk Fonden – Mads Krogsgaard Thomsen bliver ny formand</span><span class="t">Investering</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Netflix vinder VM i fodbold i USA – byder omkring 3,8 milliarder dollar og slår Fox og Amazon</span><span class="t">Samfund</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">At lave mad fra bunden én gang om ugen hænger sammen med op til 67 procent lavere risiko for demens</span><span class="t">Sundhed</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Voyager 1 tav i en måned – så prøvede NASA at slukke og tænde den igen</span><span class="t">Spændende</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Børn fandt 60 guldringe i en syltetøjskrukke i skoven – nu må de beholde skatten til 210.000 kroner</span><span class="t">Godt nyt</span></span></a></li>
+<li class="sec"><a href="#radar"><span class="n">◆</span><span><span class="h">Iværksætter-radar</span><span class="t">Foil</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-12" data-total="10" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Putin og Zelenskyj siger ja til våbenhviler over jul og nytår – samme dag dræbte russiske angreb 29 i Ukraine</h2><p class="sum">Trump melder om to våbenhviler fra 31. december og 6. januar, mens en bus i Zaporizjzja blev ramt, og en general blev dræbt af en bilbombe i Kyiv.</p>
+<figure class="fig"><img src="../img/2026-12-12/zaporizjzja.jpg" alt="Ødelagt passagerbus efter russisk angreb i Zaporizjzja" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Bussen, der blev ramt i Zaporizjzja fredag · Billede: DSNS / Zaporizjzja-regionen via BBC</figcaption></figure>
+<div class="body"><p>Efter telefonsamtaler med Donald Trump fredag har både Rusland og Ukraine bakket op om våbenhviler i juleperioden. Ifølge Trump har Putin sagt ja til en våbenhvile fra 31. december til 2. januar og igen fra 6. til 8. januar, når Rusland fejrer ortodoks jul. Kreml siger, at de skal gælde langs hele den 1.000–1.200 km lange front. Zelenskyj siger, at der også tales om 24.–26. december.</p><p>Samme dag blev 29 dræbt i russiske angreb. En bus på en bro over Dnipro i Zaporizjzja blev ramt, og 20 blev dræbt og 11 såret – Zelenskyj kaldte det »fuldstændig vanvittigt«. Tidligere samme dag blev fem dræbt i en minibus i byen, ifølge et øjenvidne ramt af en fjernstyret <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">FPV-drone<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>FPV-drone</strong> FPV står for »first person view«: en lille drone, som piloten styrer via et kamera, så han ser det, dronen ser. Her blev den ifølge et øjenvidne fløjet direkte ind i en minibus i Zaporizjzja, hvor fem blev dræbt.</span></span>.</p><p>I Kyiv dræbte en bilbombe fire, heriblandt brigadegeneral Serhij Sirtjenko, der er dekoreret som »Ukraines helt«. Det er den første ukrainske general, der er dræbt siden 2014. Ifølge Zelenskyj er den formodede bagmand en pensioneret soldat med tætte bånd til Rusland, som nåede at flygte via Polen og Belarus.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.com/news/articles/cm782y0v445do" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-ai">AI &amp; tech</span></div><h2>WSJ: OpenAI er 42 procent bagud på sit salgsmål til virksomheder – omsætningen voksede kun 3 procent i november</h2><p class="sum">Den lunkne modtagelse af GPT-6.2 Astra fik store kunder som GitHub og Jane Street til at skrue ned – nu skal den nye GPT-6.3 Astra vende udviklingen.</p>
+<div class="body"><p>Ifølge interne tal, som Wall Street Journal har set, var OpenAI i november bagud på sine mål for <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">fjerde kvartal<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>fjerde kvartal</strong> Årets sidste tre måneder, oktober–december. OpenAI havde sat interne salgsmål for perioden, og i november var salget til virksomheder 42 procent under det mål.</span></span> i næsten alle dele af forretningen. Salget af virksomhedsproduktet lå 42 procent under målet, og annonceindtægterne næsten 20 procent under.</p><p>Den samlede omsætning steg kun 3 procent fra oktober til november: 1 procent fra virksomheder og 6 procent fra forbrugere. To uger efter lanceringen brugte GitHub, Jane Street og OpenRouter tilsammen 95 procent mindre på den dyreste udgave af GPT-6.2 Astra end på forgængeren. Ifølge data fra OpenRouter har OpenAI samtidig tabt markedsandele til Googles Gemini 4 Neon.</p><p>Fredag lancerede OpenAI GPT-6.3 Astra, som Sam Altman siger, retter op på kritikken af 6.2. På Artificial Analysis&#x27; uafhængige indeks ligger den på andenpladsen, ét point efter Claude Fable 5.2, men til omkring en fjerdedel af prisen pr. opgave.</p></div>
+<p class="src">Kilde: The Wall Street Journal (via Mint) · <a href="https://www.livemint.com/companies/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-11797040641486.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.investing.com/news/company-news/openai-misses-revenue-targets-as-new-ai-model-disappoints--wsj-5082961" rel="noopener">Investing.com: OpenAI misses revenue targets</a></li><li><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" rel="noopener">Artificial Analysis: GPT-6.3 Astra er nr. 2</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-verden">Verden</span></div><h2>Bølgen af AI-drevne hackerangreb: Maryland erklærer undtagelsestilstand – og 575.000 flypassagerers data er lækket</h2><p class="sum">Delstaten har lukket sin portal for dagpenge og sat Nationalgarden ind, mens Ryanair, Jet2 og Wizz Air melder om datalæk.</p>
+<div class="body"><p>Marylands guvernør Wes Moore er den første amerikanske guvernør, der erklærer <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">undtagelsestilstand<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>undtagelsestilstand</strong> En særlig nødsituation, hvor en regering eller guvernør midlertidigt får udvidede beføjelser. Her kan Maryland hurtigt ændre regler, flytte ressourcer og sætte Nationalgarden ind mod hackerangrebene.</span></span> på grund af angrebene. Han taler om »koordinerede AI-drevne cyberhændelser« mod delstaterne og sætter Nationalgardens it-eksperter ind. Portalen for arbejdsløshedsdagpenge er lukket på ubestemt tid.</p><p>Angreb mod dagpengesystemer har ramt mindst 17 delstater på seks dage, og mindst syv har lukket deres portaler. Der er bl.a. set en bølge af ansøgninger i afdøde personers navne og mange ændringer af kontonumre. Ni delstaters markedspladser for sundhedsforsikring har været nede siden torsdag.</p><p>I Europa har et brud hos betalingsfirmaet APEXX afsløret navne, kontaktoplysninger og bookingnumre for omkring 500.000 Ryanair-passagerer, dog ingen betalingsdata. Hos Jet2 er omkring 75.000 kunder ramt, og Wizz Air melder om et separat brud. I Australien mangler der nu varer på hylderne i nogle Woolworths-butikker efter angrebene i sidste uge.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bbc.com/news/articles/cwgkl47djn35o" rel="noopener">BBC: Ryanair reports data breach affecting half a million passengers</a></li><li><a href="https://www.livemint.com/news/world/european-airlines-including-ryanair-wizz-air-jet2-hit-by-data-breach-over-575-000-customers-affected-what-we-know-11797042932117.html" rel="noopener">Mint: Ryanair, Wizz Air, Jet2 hit by data breach</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-inv">Investering</span></div><h2>Anthropic kommer i Nasdaq-100 om ni dage – aktien steg 4,7 procent fredag</h2><p class="sum">Anthropic, General Motors og Hilton er blandt de fem nye selskaber i indekset, mens CoreWeave ryger ud.</p>
+<div class="body"><p>Nasdaq offentliggjorde fredag aften sin årlige udskiftning af <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">Nasdaq-100<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>Nasdaq-100</strong> Et aktieindeks med de 100 største selskaber på Nasdaq-børsen uden for finanssektoren. Fonde for over 800 milliarder dollar følger det, så når Anthropic kommer med 21. december, skal de købe aktien.</span></span>. Fra mandag 21. december kommer Anthropic (ANT), General Motors, Hilton, Kimberly-Clark og Medline ind, mens bl.a. AI-skyudbyderen CoreWeave, Alnylam, DexCom og Microchip Technology ryger ud. Anthropic kommer ind via de nye hurtigregler for nynoterede selskaber, ligesom SpaceX gjorde.</p><p>Mere end 200 investeringsprodukter med over 800 milliarder dollar følger indekset, bl.a. <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-2" aria-describedby="term-4-2">Invesco QQQ<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-2" role="tooltip"><strong>Invesco QQQ</strong> En af verdens største børshandlede fonde. Den ejer præcis aktierne i Nasdaq-100 og skal derfor købe Anthropic, når selskabet kommer med.</span></span>, så fondene skal købe Anthropic-aktier.</p><p>Anthropic-aktien lukkede fredag i 121,64 dollar, op 4,7 procent. Efter ugens uro var der ro på Wall Street fredag: Nasdaq steg 1,1 procent og S&amp;P 500 0,3 procent. SpaceX steg 4,0 procent til 144,76 dollar. Tesla lukkede i 349,17 dollar og faldt 15 procent på ugen, efter at fusionen med SpaceX blev droppet.</p></div>
+<p class="src">Kilde: Nasdaq · <a href="https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.moneycontrol.com/news/business/markets/anthropic-to-enter-nasdaq-100-coreweave-exit-in-index-reshuffle-14102141.html" rel="noopener">Moneycontrol (Bloomberg): Anthropic to enter Nasdaq 100, CoreWeave exit</a></li><li><a href="https://finance.yahoo.com/quote/ANT/" rel="noopener">Yahoo Finance: ANT</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-egne">Musik</span></div><h2>Kongressen giver Trump magten over det amerikanske ophavsretskontor – kan blive en gave til AI-firmaerne</h2><p class="sum">En paragraf i budgetloven, der afværgede nedlukningen, lader præsidenten udpege chefen for det kontor, der rådgiver om AI-træning og ophavsret.</p>
+<div class="body"><p>Senatet vedtog natten til lørdag dansk tid den midlertidige budgetlov med 82 stemmer mod 14 og undgik dermed, at den amerikanske statsadministration lukkede ned. Loven er sendt til Trump.</p><p>I loven gemmer sig en paragraf, der skiller <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">Copyright Office<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>Copyright Office</strong> USA&#x27;s ophavsretskontor. Det registrerer ophavsret og rådgiver Kongressen og domstolene. Dets vurderinger af, om AI må trænes på beskyttede sange, bøger og billeder, kan påvirke store retssager.</span></span> ud fra Library of Congress og giver præsidenten ret til at udpege kontorets chef med Senatets godkendelse. Kontoret skal også udpege de dommere, der fastsætter <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">royaltysatser<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>royaltysatser</strong> Den pris pr. afspilning eller salg, som rettighedshavere skal have for brug af f.eks. en sang. I USA fastsættes en del af dem af Copyright Royalty Judges, som kontorets chef nu skal udpege.</span></span> for bl.a. musik. Trump har i 19 måneder forsøgt at fjerne den nuværende chef, Shira Perlmutter, efter at hendes kontor i maj 2025 skrev, at AI-træning på beskyttede værker ikke altid er lovlig.</p><p>Kontorets rapporter er ikke juridisk bindende, men domstole lytter til dem. Trump har sagt, at det »ikke kan lade sig gøre« at betale for hver bog og artikel, en AI lærer af. Demokrater og forlagenes brancheorganisation advarer mod politisk indblanding.</p></div>
+<p class="src">Kilde: Reuters (via Investing.com) · <a href="https://www.investing.com/news/economy-news/in-potential-boon-for-ai-firms-funding-bill-would-give-trump-control-over-us-copyright-office-5082617" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://radionewsnow.com/senate-funding-bill-copyright-office-appointment-power/" rel="noopener">RNN: Senate passes bill to shift Copyright Office appointment power</a></li></ul>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-inv">Investering</span></div><h2>Lars Rebien Sørensen forlader Novo Nordisk Fonden – Mads Krogsgaard Thomsen bliver ny formand</h2><p class="sum">Kritikken af dobbeltrollen som formand for både fonden og Novo Nordisk har fået en løsning: Rebien træder helt ud af fondens bestyrelse 1. januar.</p>
+<div class="body"><p>Lars Rebien Sørensen stopper efter otte år som formand for Novo Nordisk Fonden og forlader fondens bestyrelse. Det er et år, siden han også blev formand for Novo Nordisk A/S og fik en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-1" aria-describedby="term-6-1">dobbeltrolle<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-1" role="tooltip"><strong>dobbeltrolle</strong> Når samme person sidder på to poster, der skal holde øje med hinanden. Her var Rebien både formand for fonden, der ejer Novo Nordisk, og for selskabet selv – det kritiseres som dårlig selskabsledelse.</span></span>, som investorer har kritiseret.</p><p>Ny formand bliver fondens CEO, Mads Krogsgaard Thomsen, der var forskningsdirektør i Novo Nordisk 2000–2021. Han afløses som CEO af Flemming Konradsen, der er tidligere professor og tidligere formand for Grundfos&#x27; ejerfond. Ændringerne træder i kraft 1. januar 2027.</p><p>Fonden ejer 28 procent af aktierne i Novo Nordisk, men har 77,3 procent af stemmerne og bestemmer dermed, hvem der sidder i selskabets bestyrelse. Rebien bliver som formand for Novo Nordisk A/S, men siger, at han også stopper dér »om få år«. Novo Nordisk-aktien lukkede fredag i 286,55 kroner, stort set uændret (+0,1 procent).</p></div>
+<p class="src">Kilde: Novo Nordisk Fonden · <a href="https://novonordiskfonden.dk/nyheder/novo-nordisk-fonden-udnaevner-ny-formand-og-ny-ceo" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.dr.dk/nyheder/penge/lars-rebien-soerensen-stopper-som-formand-novo-nordisk-fonden" rel="noopener">DR: Lars Rebien Sørensen stopper som formand for Novo Nordisk Fonden</a></li><li><a href="https://www.berlingske.dk/business/lars-rebien-soerensen-stopper-som-formand-i-novo-nordisk-fonden" rel="noopener">Berlingske</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-samf">Samfund</span><span class="unc">Ubekræftet</span></div><h2>Netflix vinder VM i fodbold i USA – byder omkring 3,8 milliarder dollar og slår Fox og Amazon</h2><p class="sum">Streamingtjenesten får de amerikanske rettigheder til herre-VM i 2030 og 2034, og Fox mister turneringen efter tre slutrunder.</p>
+<div class="body"><p>Netflix har ifølge kilder til CNBC, AP og Axios vundet de amerikanske tv-rettigheder til herre-VM i 2030 og 2034 på både engelsk og spansk med et bud på omkring 3,8 milliarder dollar. Buddet var »markant højere« end både Amazons og et fælles bud fra Fox og Univision. FIFA og Netflix har ikke bekræftet det, men Fox har oplyst, at det ikke beholder rettighederne.</p><p>Alle kampe kommer på alle Netflix&#x27; abonnementer, og der skal laves aftaler med barer og restauranter. Netflix har i forvejen kvinde-VM 2027 og 2031 i USA.</p><p>Fox havde rekordmange seere, 40 millioner, til 2026-finalen mellem Argentina og Spanien. Det kalder en betalingsmur om »det smukke spil« dyrere og mindre tilgængeligt. Netflix kan måske videresælge f.eks. USA&#x27;s kampe til gratis tv.</p></div>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2026/12/11/netflix-outbids-amazon-fox-univision-for-us-rights-to-2030-2034-world-cups.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/netflix-world-cup-a6b8a97a87f50a16f09a32ae26b90735" rel="noopener">AP: Netflix wins US broadcast rights to the 2030 and 2034 men&#x27;s World Cups</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-sund">Sundhed</span></div><h2>At lave mad fra bunden én gang om ugen hænger sammen med op til 67 procent lavere risiko for demens</h2><p class="sum">Japansk studie med knap 11.000 ældre: Effekten var størst hos dem, der ikke var særligt gode til at lave mad.</p>
+<div class="body"><p>Forskere fulgte 10.978 japanere over 65 år i seks år. Mænd, der lavede mad fra bunden mindst én gang om ugen, havde 23 procent lavere risiko for demens end dem, der gjorde det sjældnere. For kvinder var tallet 27 procent.</p><p>Størst var forskellen hos dem med få madlavningsevner: Her var risikoen 67 procent lavere. Hos dygtige kokke gav det ingen ekstra gevinst at lave mad oftere. Sammenhængen holdt, også når forskerne tog højde for indkomst, uddannelse, livsstil og andre aktiviteter som havearbejde og frivilligt arbejde.</p><p>Forskerne peger på, at madlavning træner både hjerne og krop: planlægning, opskrifter, timing og at skifte mellem opgaver. Studiet er et <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">observationsstudie<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>observationsstudie</strong> Et studie, hvor forskerne bare registrerer, hvad folk gør, i stedet for at give dem en bestemt behandling. Her viser det, at de ældre, der lavede mad, fik mindre demens, men ikke, at madlavningen var årsagen.</span></span> og kan ikke bevise, at madlavning i sig selv beskytter. Det er offentliggjort i Journal of Epidemiology &amp; Community Health.</p></div>
+<p class="src">Kilde: ScienceDaily (BMJ Group) · <a href="https://www.sciencedaily.com/releases/2026/12/261209060303.htm" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-godt">Spændende</span></div><h2>Voyager 1 tav i en måned – så prøvede NASA at slukke og tænde den igen</h2><p class="sum">Med hjælp fra dokumenter fra 1981 fik holdet bag den 49 år gamle sonde den til at sende data igen fra over 24 lystimers afstand.</p>
+<div class="body"><p>14. november holdt Voyager 1 op med at sende data. Sonden sendte stadig et radiosignal, men ingen målinger eller oplysninger om sin egen tilstand.</p><p>Torsdag meddelte NASA, at forbindelsen var tilbage. Holdet genstartede sondens computer, der pakker data, før de sendes til Jorden, og rettede en række indstillinger, der var gået i kludder. Til det brugte de bl.a. gamle papirer fra 1981, hvor det samme skete. Hver kommando tager over et døgn at nå frem, og svaret tager et døgn til.</p><p>Voyager 1 blev opsendt i september 1977, fløj forbi Jupiter og Saturn og forlod solsystemet i 2012. Den er det menneskeskabte objekt, der er længst væk fra Jorden, og den har overlevet de fleste af dem, der byggede den.</p></div>
+<p class="src">Kilde: Ars Technica · <a href="https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-godt">Godt nyt</span></div><h2>Børn fandt 60 guldringe i en syltetøjskrukke i skoven – nu må de beholde skatten til 210.000 kroner</h2><p class="sum">Ingen ejer meldte sig i løbet af seks måneder, så efter tysk lov tilhører guldet nu de børn, der fandt det.</p>
+<figure class="fig"><img src="../img/2026-12-12/guld.jpg" alt="Guldringe fra fundet i skoven ved Johannesberg" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Nogle af ringene fra krukken · Billede: Polizeipräsidium Unterfranken via BBC</figcaption></figure>
+<div class="body"><p>I maj fandt en flok børn en glaskrukke pakket ind i to plastikposer i en skov ved Johannesberg i Bayern. I den lå over 60 guldringe og desuden armbånd og halskæder til en værdi af 28.520 euro, omkring 210.000 kroner.</p><p>Familien afleverede fundet til politiet, som i et halvt år ledte efter ejeren hos guldhandlere, juvelerer, hospitaler, kirkegårde og frimurerloger. Nogle ringe havde indgraverede bryllupsdatoer, og politiet tror, at krukken blev gravet ned i 1980&#x27;erne eller 1990&#x27;erne.</p><p>»Omkring 60 guldringe i en syltekrukke i skoven – det ser vi ikke hver dag,« sagde en talsmand for politiet. Ingen ejer meldte sig, og efter tysk lov tilhører fundet derfor finderne. Familien ønsker at være anonym.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.com/news/articles/c6z745dg4q7go" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="radar" id="radar"><h2>Iværksætter-radar</h2><p class="lede">Nye projekter fra iværksættere, du følger – når de har kørt et par dage.</p>
+<div class="rcard" id="radar1"><div class="kick"><span class="tag t-ivk">Nikita Bier</span></div><h3><a href="https://usefoil.com/" rel="noopener">Foil</a></h3><dl>
+<dt>Hvad er det?</dt><dd>En startup, der skal kende forskel på mennesker, nyttige AI-agenter og svindelbots på nettet. Den har to produkter: Foil Detection, der finder svindel for virksomheder, og Foil Agent Browser, der lader godkendte AI-agenter bruge nettet uden at blive blokeret.</dd>
+<dt>Hvorfor?</dt><dd>Bier var produktchef hos X og kæmpede dér mod falske konti. »AI brød alle de antagelser, de gamle forsvar byggede på,« skriver han. Fredag tilføjede han, at det at skelne mennesker fra maskiner bliver »det afgørende problem i AI-æraen«.</dd>
+<dt>Hvordan virker og bygges det?</dt><dd>Agent Browser sender agenternes trafik gennem særlige netværksforbindelser. Selskabet er stiftet sammen med CEO Alain Meier, der stiftede Cognito og ledte svindel- og identitetsarbejdet hos Plaid, og folk fra X og Plaid. De næste måneder får tre udvalgte agent-apps eksklusiv adgang til Agent Browser.</dd>
+<dt>Tidlig trækkraft</dt><dd>Ifølge Bier blokerer Foil Detection 99,5 procent af svigagtig bottrafik, og de første kunder er fintech-firmaer. Pris og funding er ikke offentliggjort. Konkurrenterne tæller bl.a. Sam Altmans World.</dd>
+</dl>
+<p class="src">Kilde: <a href="https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/" rel="noopener">TechCrunch: Former product chief at X launches Foil</a></p>
+</div>
+</section>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://www.bbc.com/news/bbcverify" rel="noopener">BBC Verify</a> – BBC&#x27;s faktatjek-redaktion, der verificerer videoer og billeder fra krige og store begivenheder.</li>
+<li><a href="https://www.nasdaq.com/solutions/global-indexes" rel="noopener">Nasdaq – indeksnyheder</a> – Officielle meddelelser om, hvilke selskaber der kommer ind i og ryger ud af Nasdaq-100.</li>
+<li><a href="https://jech.bmj.com/" rel="noopener">Journal of Epidemiology &amp; Community Health</a> – BMJ-tidsskrift med store befolkningsstudier om livsstil og sundhed.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 46</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
