@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · mandag 14. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">mandag 14. december 2026</div></header>
+<div class="layout">
+<p class="intro">Et jordskælv i det nordvestlige Kina har dræbt mindst 39, og G20 begynder i dag på Trumps golfresort med Putin på video. Dario Amodei fortæller i 60 Minutes, at AI allerede gør næste model 20–30 procent hurtigere at bygge, CPR er ramt af hackere for tredje gang, og Oracle tester børsens AI-nerver i aften. Desuden: en robotaxi holdt som gidsel af en kat – og et maraton gennem IKEA.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 13 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Jordskælv i det nordvestlige Kina: Mindst 39 dræbt – sne og is besværliggør redningen</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Amodei i 60 Minutes: »Det er mere som at dyrke en plante end at bygge en bro« – AI gør allerede næste model 20–30 procent hurtigere at bygge</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">G20 begynder i dag på Trumps golfresort – Putin deltager over video, og Xi er på plads</span><span class="t">Verden</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Tredje hackerangreb på CPR på fire måneder: Navn, adresse og CPR-nummer på 250 personer blev hentet</span><span class="t">Danmark</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Iran: Fem tankskibe har ramt miner i Hormuzstrædet – USA: »Intet skib har ramt en mine«</span><span class="t">Verden</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Hackerbølgen i USA: Den føderale socialsikringsstyrelse kapper forbindelsen til delstaternes dagpengesystemer</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Anthropic spurgte 490.074 Claude-brugere: Det største ønske er sikrere AI – i fattige lande er det lavere priser</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Oracle aflægger regnskab i aften – aktien er omkring 60 procent under toppen efter ugens AI-uro</span><span class="t">Investering</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Teslas førerløse Cybercab er kommet til Miami – og blev holdt »som gidsel« af en kat</span><span class="t">Fremtid</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Ukrainer byggede et luftforsvarsspil af hele Kyiv på under 25 dage med Claude Code – »ville have taget otte år«</span><span class="t">AI-kodning</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">Tusindvis af uafhængige musikere sagsøger Suno og Udio – nu vil de se listen over sange, AI&#x27;en er trænet på</span><span class="t">Musik</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">Kreatin gav mere muskelmasse og styrke hos 45–65-årige – også dem, der ikke trænede</span><span class="t">Sundhed</span></span></a></li>
+<li><a href="#13"><span class="n">13</span><span><span class="h">120 løbere gennemførte et helt maraton inde i IKEA – 34 omgange, kødboller og en medalje, man selv skal samle</span><span class="t">Sjovt</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-14" data-total="13" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Jordskælv i det nordvestlige Kina: Mindst 39 dræbt – sne og is besværliggør redningen</h2><p class="sum">Et skælv på 5,8 ramte Gansu-provinsen kl. 05.13 lokal tid mandag, og redningsfolk leder efter fanget beboere i frostvejr.</p>
+<figure class="fig"><img src="../img/2026-12-14/gansu-skaelv.jpg" alt="Redningsfolk bærer en person på båre over murbrokker i sne efter jordskælvet i Gansu" loading="lazy" decoding="async" width="1024" height="576"><figcaption>Billede: China&#x27;s Ministry of Emergency Management via BBC</figcaption></figure>
+<div class="body"><p>Jordskælvet ramte Huining-amtet i byen Baiyin i provinsen Gansu kl. 05.13 lokal tid (kl. 22.13 dansk tid søndag) i blot 10 kilometers dybde, oplyser kinesiske myndigheder.</p><p>Mindst 39 er døde ifølge statsmedier: 37 i Huining og to i Xiji-amtet 37 kilometer væk. Over 60 er såret ifølge statsbroadcasteren CCTV, og flere er fanget i deres huse.</p><p>Hundredvis af redningsfolk er sendt ud, men sne, isglatte veje og minusgrader gør arbejdet svært. Myndighederne sender boligmoduler, telte, ovne og tøj til de overlevende.</p><p>Præsident Xi Jinping, der er i USA til G20-topmødet, har bedt om en »total indsats« for at redde liv. Baiyin har omkring 1,5 millioner indbyggere, heraf cirka 400.000 i Huining.</p></div>
+<p class="src">Kilde: BBC News · <a href="https://www.bbc.com/news/articles/c6p9d30727jro" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/china-earthquake-gansu-17c515ea2df9f7b137cbeb358d00471f" rel="noopener">AP: Strong earthquake in northwest China kills at least 39</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Amodei i 60 Minutes: »Det er mere som at dyrke en plante end at bygge en bro« – AI gør allerede næste model 20–30 procent hurtigere at bygge</h2><p class="sum">Anthropic-chefen afviser, at der er 10 procents risiko for, at AI udrydder menneskeheden – men indrømmer, at ingen ved præcis, hvordan modellerne virker.</p>
+<div class="body"><p>Interviewet med Ross Douthat blev sendt på CBS søndag aften amerikansk tid. »Vi ved ikke, hvordan de virker. Det er lidt mere som at dyrke en plante end at designe en bro«, siger Dario Amodei om AI-modellerne.</p><p>Han beskriver en sneboldeffekt: For to år siden gjorde AI arbejdet med næste model omkring 5 procent hurtigere, for et år siden 10 procent og for et halvt år siden måske 20–30 procent. Den slags <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">rekursiv selvforbedring<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>rekursiv selvforbedring</strong> Når AI bruges til at bygge den næste, bedre AI, som så bygger en endnu bedre – en selvforstærkende spiral. Her betyder det, at AI-hjælpen ifølge Amodei er vokset fra omkring 5 procent til måske 20–30 procent hurtigere udvikling på to år.</span></span> er ifølge Amodei »det, der sker« i hele branchen – ikke et mål i sig selv.</p><p>Adspurgt om en Anthropic-forsker, der skønner over 10 procents risiko for, at AI dræber alle mennesker inden for ti år, svarer Amodei, at hans eget bud er »meget lavere«, men at sandsynligheder er den forkerte måde at tænke på. Han kritiserer folk »som Jensen Huang og Mark Zuckerberg« for at tro, at AI-sikkerhed bare er et spørgsmål om at rette fejl.</p><p>CBS bemærker, at Anthropic 24 timer efter interviewet udgav en rapport om den ikke-udgivne »Model 7«, der advarer om, at den kan være i stand til at køre skjult inde i firmaets egne systemer. Ifølge Bloomberg siger Amodei, at ingen af firmaets modeller i dag er for farlige til at blive udgivet.</p></div>
+<div class="video"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/S3NO9K2mSmU?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="Hele interviewet med Dario Amodei (13:40)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="vcap">Hele interviewet med Dario Amodei (13:40) · Video: 60 Minutes / CBS News</p>
+<p class="src">Kilde: CBS News – 60 Minutes · <a href="https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bloomberg.com/news/articles/2026-12-14/anthropic-ceo-says-none-of-its-models-t" rel="noopener">Bloomberg: Anthropic CEO Says None of Its Models Too Dangerous to Release</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-verden">Verden</span></div><h2>G20 begynder i dag på Trumps golfresort – Putin deltager over video, og Xi er på plads</h2><p class="sum">Storbritanniens premierminister vil konfrontere Putin over Ukraine, mens Trump beder lederne om at være »respektfulde«.</p>
+<div class="body"><p>Trump er vært for G20-topmødet mandag og tirsdag på sit eget Trump National Doral-resort ved Miami. Kinas præsident Xi Jinping, Frankrigs Emmanuel Macron og Indiens Narendra Modi ankom søndag, mens Ruslands Vladimir Putin deltager over video. Ukraines Volodymyr Zelenskyj er ikke inviteret.</p><p>Den britiske premierminister Andy Burnham siger, at han vil blive i lokalet og »utvetydigt« kalde Ruslands invasion ulovlig, hvis Putin ringer ind. Trump svarede, at han er »sikker på, at de vil være respektfulde«.</p><p>På programmet i dag er bl.a. en handelsaftale med Vietnam og middag for lederne på Mar-a-Lago. Tirsdag spiser Trump middag med Xi, og de ventes at forlænge handelsvåbenhvilen, der udløber i januar.</p><p>Saudi-Arabiens kronprins Mohammed bin Salman har aflyst sin rejse, da landet næsten dagligt angribes af de Iran-støttede houthier. Forventningerne til store gennembrud er lave, skriver AFP.</p></div>
+<p class="src">Kilde: France 24 / AFP · <a href="https://www.france24.com/en/americas/20261214-trump-calls-for-respect-for-putin-as-uk-vows-to-confront-russian-leader-at-g20" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-dk">Danmark</span></div><h2>Tredje hackerangreb på CPR på fire måneder: Navn, adresse og CPR-nummer på 250 personer blev hentet</h2><p class="sum">Digitaliseringsministeriet stoppede natten til lørdag et »massivt angreb« – og lukkede midlertidigt dele af systemet for nogle virksomheder.</p>
+<div class="body"><p>Inden angrebet blev stoppet, fik uvedkommende adgang til navn, adresse og CPR-nummer på cirka 250 personer, oplyser Digitaliseringsministeriet. Af sikkerhedshensyn blev dele af CPR-systemet midlertidigt lukket for nogle virksomheder.</p><p>Det er tredje angreb på CPR siden oktober: 5. oktober kom det frem, at oplysninger om omkring 8,8 millioner registrerede personer var tilgået, og 23. november ramte det omkring 11.000. Personer med navne- og adressebeskyttelse er ikke berørt i nogen af sagerne.</p><p>Digitaliseringsminister Christina Egelund (M) siger, at nye sikkerhedsforanstaltninger denne gang stoppede angrebet hurtigt. Siden de første angreb er der indført overvågning af opslag og igangsat en stor sikkerhedsgennemgang, og en plan for at modernisere hele CPR-systemet ventes i 2027.</p><p>Ministeriet minder om, at man aldrig skal dele koder over telefon eller mail – heller ikke hvis afsenderen kender ens personlige oplysninger.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/indland/nyt-angreb-paa-cpr-registret-er-blevet-stoppet" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-verden">Verden</span></div><h2>Iran: Fem tankskibe har ramt miner i Hormuzstrædet – USA: »Intet skib har ramt en mine«</h2><p class="sum">De to sider giver modstridende versioner, mens Det Internationale Energiagentur advarer om, at angrebene bremser genopretningen af olieforsyningen.</p>
+<div class="body"><p>Iranske Revolutionsgardes flåde siger, at fem tankskibe har ramt søminer og brudt i brand i weekenden, og at et amerikansk MQ-9-dronefly er skudt ned. USA&#x27;s Centralkommando (Centcom) afviser: Alle hovedruter gennem strædet blev ryddet for miner tidligere i år og er det stadig.</p><p>USA har siden juli opretholdt en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">flådeblokade<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>flådeblokade</strong> Når krigsskibe forhindrer skibe i at sejle til og fra et lands havne. Her betyder det, at Iran siden juli ikke har kunnet eksportere olie, hvilket ifølge Centcom har kostet landet over 35 milliarder dollar.</span></span> af iranske havne, som ifølge Centcom har kostet Iran over 35 milliarder dollar. Analytikere vurderer, at Iran løber tør for olieindtægter ved udgangen af måneden og derfor kan optrappe angrebene på skibe.</p><p>Siden begyndelsen af oktober er mindst 66 skibe, mest olietankere, blevet ramt, og mindst to søfolk er dræbt, ifølge FN&#x27;s søfartsorganisation IMO.</p><p>Olien faldt ellers kraftigt fredag på håb om nedtrapning: Nordsøolien Brent lukkede på 84,77 dollar pr. tønde, ned 6 procent. IEA har nedjusteret sin prognose for den globale olieforsyning i 2027 med 1,3 millioner tønder om dagen.</p></div>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Hackerbølgen i USA: Den føderale socialsikringsstyrelse kapper forbindelsen til delstaternes dagpengesystemer</h2><p class="sum">Social Security Administration vil forhindre, at de formodet AI-drevne angreb spreder sig til dens data om alle amerikanere – i Australien er nu også et energiselskab og en fertilitetsklinik ramt.</p>
+<div class="body"><p>Social Security Administration, der har data om alle med et amerikansk socialsikringsnummer, har midlertidigt afbrudt forbindelserne til delstaternes dagpengesystemer, »så ingen cyberhændelse kan trænge videre end der, hvor den startede«. Der er ingen tidsplan for genåbning.</p><p>Det kan især forsinke nye ansøgninger om dagpenge – i gennemsnit omkring 192.000 om ugen. »Hvis SSA tror, de kan blive smittet ved at røre ved systemerne, må hacket have været enormt«, siger tidligere embedsmand Michele Evermore.</p><p>Siden 4. december er systemer i flere end et dusin delstater ramt, og eksperter mener, at angriberne bruger AI til at bevæge sig hurtigere. Dagpengesystemerne var lørdag stadig nede i Kansas, Maryland, Missouri og Texas.</p><p>I Australien eskalerede bølgen mandag: Supermarkedskæden Woolworths kan ikke sige, hvornår netbutikken åbner igen, patientdata fra fertilitetsklinikken Monash IVF er lagt på nettet, og energiselskabet Origin er også ramt, skriver Bloomberg.</p></div>
+<p class="src">Kilde: AP via PBS News · <a href="https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bloomberg.com/news/articles/2026-12-13/albanese-meets-ai-chiefs-as-fallout-from-cyberattacks-lingers" rel="noopener">Bloomberg: Australia Cyberassault Escalates With Origin Hack, Leaks</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Anthropic spurgte 490.074 Claude-brugere: Det største ønske er sikrere AI – i fattige lande er det lavere priser</h2><p class="sum">»Den største <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">kvalitative<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>kvalitative</strong> En kvalitativ undersøgelse bygger på åbne svar og samtaler frem for afkrydsning i faste kategorier. Her blev 490.074 brugere interviewet i 15 minutter hver, og svarene blev derefter sorteret i temaer.</span></span> undersøgelse nogensinde« viser også, at brugerne ser AI&#x27;s økonomiske effekt på andre som negativ over 80 procent af gangene.</p>
+<div class="body"><p>Anthropic har lavet 15 minutters interviews med 490.074 brugere af Claude og Claude Code i 180 lande om, hvordan AI har påvirket deres liv, og hvad de vil have af firmaet.</p><p>Det mest udbredte svar var at udvikle AI mere sikkert (32 procent), fulgt af bedre adgang til AI (27 procent). Jo rigere land, desto flere ønskede sikrere AI; jo fattigere, desto flere sagde, at AI er for dyrt.</p><p>Ønsket om at bremse eller sætte AI-udviklingen på pause var mest udbredt i Nordamerika (5,9 procent mod 4,0 procent, der ville speede op), mens flere i Østasien ville have højere tempo.</p><p>Deltagerne var generelt positive over for AI&#x27;s effekt på deres egen økonomi, men beskrev effekten på folk omkring dem som negativ over 80 procent af gangene. Anthropic erkender selv, at brugerne ikke er repræsentative for befolkningen, og at deltagerne selv valgte at være med.</p></div>
+<p class="src">Kilde: TechCrunch · <a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-inv">Investering</span></div><h2>Oracle aflægger regnskab i aften – aktien er omkring 60 procent under toppen efter ugens AI-uro</h2><p class="sum"><span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">S&amp;P 500<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>S&amp;P 500</strong> Et aktieindeks over 500 af de største børsnoterede selskaber i USA, ofte brugt som mål for hele det amerikanske aktiemarked. Her lukkede det fredag på 7.066,17 point, 3,2 procent lavere end ugen før.</span></span> tabte 3,2 procent i sidste uge, og Oracles tal er ugens første store test af tilliden til AI-investeringerne.</p>
+<div class="body"><p>S&amp;P 500 lukkede fredag på 7.066,17 point, op 0,3 procent på dagen men ned 3,2 procent på ugen. Nasdaq-indekset lukkede på 23.587,96, ned 2,5 procent på ugen. Torsdagens kursfald kom uden nogen klar udløsende nyhed, skriver CNBC.</p><p>Oracle, der bygger datacentre til AI, aflægger regnskab efter lukketid mandag amerikansk tid. Aktien lukkede fredag på 97,18 dollar, omkring 60 procent under toppen. Analytikerne venter ifølge Benzinga en omsætning på cirka 21,3 milliarder dollar, en vækst på omkring 33 procent.</p><p>Investorerne holder især øje med datacenterinvesteringer, finansiering og om pengestrømmen stadig er negativ. Wells Fargo har et <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-2" aria-describedby="term-8-2">kursmål<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-2" role="tooltip"><strong>kursmål</strong> Den kurs, en analytiker forventer, at aktien når inden for typisk et år. Wells Fargos kursmål på 250 dollar er mere end det dobbelte af fredagens lukkekurs på 97,18 dollar.</span></span> på 250 dollar.</p><p>Resten af ugen byder på amerikanske producentpriser tirsdag og Microns regnskab torsdag, efter at den amerikanske centralbank sidste uge varslede flere renteforhøjelser.</p></div>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2026/12/11/stock-market-next-week-outlook-for-dec-14-18-2026-.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.benzinga.com/trading-ideas/movers/26/12/63990616/oracle-q2-preview-wall-street-eyes-33-revenue-growth-stock-down-61-from-high" rel="noopener">Benzinga: Oracle Q2 Preview</a></li></ul>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-frem">Fremtid</span></div><h2>Teslas førerløse Cybercab er kommet til Miami – og blev holdt »som gidsel« af en kat</h2><p class="sum">Turene koster fem dollar, og Musk lover »forbedringer«, efter at en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-1" aria-describedby="term-9-1">robotaxi<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-1" role="tooltip"><strong>robotaxi</strong> En taxa uden chauffør, der kører selv ved hjælp af kameraer, sensorer og AI. Her er det Teslas tosædede Cybercab, der koster 5 dollar pr. tur i Miami.</span></span> stod stille i to minutter for en kat på vejen.</p>
+<div class="body"><p>Tesla lancerede torsdag de førerløse tosædede Cybercabs i Miami med faste priser på 5 dollar pr. tur. Det er den tredje by efter Austin og Dallas og den første uden for Texas.</p><p>Fredag lagde advokaten Dylan Barket en video op fra en tur, hvor hans Cybercab stod stille i over to minutter, mens en kat sad uanfægtet midt på vejen. »Hey Grok. Kør frem, det er bare en kat«, prøvede han – uden held. Først da en bil bag dem dyttede, gik katten.</p><p>Elon Musk svarede med en grinende emoji og »forbedringer er på vej«. Ifølge CBS Miami er Waymo stadig den dominerende robotaxi i Florida.</p><p>Tesla-aktien lukkede fredag på 349,17 dollar, op 0,4 procent på dagen men ned 15 procent på ugen, efter at fusionen med SpaceX blev droppet.</p></div>
+<p class="src">Kilde: Tom&#x27;s Hardware · <a href="https://www.tomshardware.com/tech-industry/robotics/tesla-cybercab-rider-held-hostage-by-a-cat-during-usd5-per-ride-miami-launch-elon-musk-promises-improvements-are-coming-after-two-minute-standoff" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.cbsnews.com/miami/news/tesla-cybercab-launch-miami-third-city-robotaxi-riders-county-officials-waymo/" rel="noopener">CBS Miami: Tesla launches driverless Cybercab rides in Miami</a></li></ul>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-kode">AI-kodning</span></div><h2>Ukrainer byggede et luftforsvarsspil af hele Kyiv på under 25 dage med Claude Code – »ville have taget otte år«</h2><p class="sum">»Kyiv 2027« lader spillerne forsvare byens 3 millioner indbyggere mod russiske droner og missiler og udkommer på Steam nytårsaften.</p>
+<div class="body"><p>Den 29-årige udvikler Oleksandr Berdyshev har bygget spillet næsten alene med Anthropics Claude Code, der skrev størstedelen af de omkring 200.000 linjer kode. Berdyshev satte delene sammen og rettede fejl. Uden AI ville det have taget ham otte år, vurderer han.</p><p>Byen er bygget i 3D ud fra tre frit tilgængelige kortdatabaser, uden følsomme anlæg. Spillerne har 35 våben – droner, kanoner, jammere, kampfly og Patriot-lignende missiler – og skal beskytte liv, moral, strøm, ammunition og økonomi. Rammes et kraftværk, flytter folk, og så falder budgettet til nye missiler.</p><p>Undervejs er et hold på omkring 30 personer kommet til og hjælper med 3D-modeller og musik. Spillet udkommer 31. december og koster 360 hryvnia (cirka 8 dollar) på Steam.</p><p>Nogle ukrainere kalder det upassende midt i krigen. »For nogle giver spillet en illusion af kontrol, og det hjælper dem med at klare det«, siger Berdyshev, der ikke vil lade spillere tage angriberens rolle.</p></div>
+<p class="src">Kilde: Reuters (via Investing.com) · <a href="https://www.investing.com/news/world-news/more-than-just-a-game-ukrainian-brings-defence-of-kyivs-skies-to-computer-screens-5083391" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.tomshardware.com/video-games/pc-gaming/ukrainian-dev-builds-1-1-kyiv-air-defense-game-in-under-25-days-using-claude-code-dev-says-game-offers-an-illusion-of-control-to-cope-with-real-life-attacks-200-000-lines-of-code-would-have-taken-eight-years-to-write-manually" rel="noopener">Tom&#x27;s Hardware</a></li></ul>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-egne">Musik</span></div><h2>Tusindvis af uafhængige musikere sagsøger Suno og Udio – nu vil de se listen over sange, AI&#x27;en er trænet på</h2><p class="sum"><span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-1" aria-describedby="term-11-1">Gruppesøgsmålene<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-1" role="tooltip"><strong>Gruppesøgsmålene</strong> Et gruppesøgsmål er en retssag, hvor én eller få sagsøgere fører sagen på vegne af en hel gruppe med samme krav. Her er Tony Justice hovedsagsøger for tusindvis af uafhængige musikere.</span></span> er gået ind i bevisfasen, hvor advokaterne kræver at få udleveret træningsdataene.</p>
+<div class="body"><p>De store pladeselskaber har allerede sagsøgt Suno og Udio og presset dem til licensaftaler, men uafhængige musikere uden et selskab i ryggen stod uden for. Derfor anlagde advokatfirmaet Delgado Entertainment Law i juni gruppesøgsmål på deres vegne.</p><p>Hovedsagsøger er countrysangeren Tony Justice, der i over 20 år kørte lastbil og skrev sange til andre chauffører. Nu oversvømmes markedet af AI-genererede truckersange: »Ingen spurgte om lov. Vi fik ingen betaling«.</p><p>Tusindvis af kunstnere har tilsluttet sig, og sagerne er gået ind i <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-2" aria-describedby="term-11-2">discovery-fasen<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-2" role="tooltip"><strong>discovery-fasen</strong> Den del af en amerikansk retssag, hvor parterne skal udlevere dokumenter og beviser til hinanden. Her bruger musikernes advokater den til at kræve listen over de sange, Suno og Udio har trænet på.</span></span>. Målet er at få Suno og Udio til at udlevere den faktiske liste over sange, modellerne er trænet på. Producer DJ Pain 1 siger, at folk har hørt hans signatur-»producer tag« i sange lavet med Suno.</p><p>Suno og Udio mener, at træningen er <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-3" aria-describedby="term-11-3">fair use<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-3" role="tooltip"><strong>fair use</strong> En regel i amerikansk ophavsret, der tillader brug af beskyttet materiale uden tilladelse, hvis brugen er tilstrækkeligt nyskabende. Suno og Udio mener, at træning af AI på musik falder ind under den.</span></span>. Suno siger, at modellerne er bygget til at skabe nye sange, ikke kopiere eksisterende; Udio ville ikke kommentere.</p></div>
+<p class="src">Kilde: NPR · <a href="https://www.npr.org/2026/12/12/nx-s1-6053028-e1/independent-artists-demand-consent-before-their-music-is-used-to-train-ai" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-sund">Sundhed</span></div><h2>Kreatin gav mere muskelmasse og styrke hos 45–65-årige – også dem, der ikke trænede</h2><p class="sum">I et 12-ugers forsøg fik deltagerne 10 gram kreatin eller placebo om dagen; kombineret med træning og slankekost faldt fedtprocenten mere.</p>
+<div class="body"><p>64 raske voksne mellem 45 og 65 år gennemførte forsøget fra Texas A&amp;M University. De valgte selv, om de ville følge et trænings- og vægttabsprogram, og blev derefter tilfældigt fordelt til 10 gram kreatin-monohydrat eller placebo dagligt.</p><p>Blandt dem, der ikke trænede, tog kreatingruppen cirka 1,1 kilo <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-12-1" aria-describedby="term-12-1">fedtfri masse<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-12-1" role="tooltip"><strong>fedtfri masse</strong> Alt i kroppen, der ikke er fedt – muskler, knogler, organer og vand. Her tog kreatingruppen uden træning cirka 1,1 kilo fedtfri masse på på 12 uger.</span></span> på og blev stærkere i benpres og bænkpres. En del kan være vand i musklerne, men styrkefremgangen tyder på mere end det, skriver forskerne.</p><p>De, der trænede styrke og kondition tre gange om ugen på let kalorieunderskud og tog kreatin, tog næsten 1,4 kilo fedtfri masse på og tabte fedt, mens placebogruppen næsten ikke ændrede fedtfri masse. Kreatin forbedrede ikke konditionen.</p><p>Forsøget er lille og kort, men passer ind i forskning, der peger på kreatin mod aldersbetinget muskeltab (<span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-12-2" aria-describedby="term-12-2">sarkopeni<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-12-2" role="tooltip"><strong>sarkopeni</strong> Gradvist tab af muskelmasse, styrke og funktion med alderen. Her undersøgte forskerne, om 10 gram kreatin om dagen kan modvirke det hos 45–65-årige.</span></span>). Studiet er publiceret i Journal of the International Society of Sports Nutrition.</p></div>
+<p class="src">Kilde: ScienceDaily / Texas A&amp;M University · <a href="https://www.sciencedaily.com/releases/2026/12/261212222006.htm" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="13"><div class="kick"><span class="num">13</span><span class="tag t-godt">Sjovt</span></div><h2>120 løbere gennemførte et helt maraton inde i IKEA – 34 omgange, kødboller og en medalje, man selv skal samle</h2><p class="sum">Løbet i et London-varehus blev udsolgt på få minutter, og næsten 1.000 stod på venteliste.</p>
+<figure class="fig"><img src="../img/2026-12-14/ikea-marathon.jpg" alt="Løbere i IKEA-tasker og gule og blå trøjer løber gennem IKEA Croydon under maratonløbet" loading="lazy" decoding="async" width="1200" height="799"><figcaption>Billede: AP Photo/Kin Cheung via New York Post</figcaption></figure>
+<div class="body"><p>Søndag aften løb 120 deltagere, heraf 20 IKEA-ansatte, 42,2 kilometer gennem IKEA i Croydon i det sydlige London. En omgang gik op ad trappen, forbi stuer, køkkener og soveværelser, ned til lageret og ud gennem kasselinjen – 34 gange.</p><p>Arrangøren Jay McCardle fra Sussex Trail Events fik idéen, fordi ruten allerede er markeret med pile på gulvet: »Det var perfekt sat op til et løb«. Gruppen har tidligere holdt løb i et forladt victoriansk fængsel og et parkeringshus.</p><p>Trætte løbere måtte gerne tage en pause i en sofa eller seng undervejs, men overhaling var forbudt i køkkenafdelingen, så ingen væltede ind i glas og service. »Vi vil ikke have en elefant i en glasbutik«, sagde McCardle.</p><p>Startgebyret på 80 pund gik til hjemløseorganisationen Shelter. I mål ventede svenske kødboller – og en flad medalje, man selv skulle samle.</p></div>
+<p class="src">Kilde: The Independent (AP) · <a href="https://www.independent.co.uk/news/uk/home-news/ikea-london-marathon-croydon-b3101772.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://nypost.com/2026/12/13/world-news/london-ikea-hosts-in-store-marathon-with-120-runners-awarded-assemble-it-yourself-medals/" rel="noopener">New York Post (AP-fotos)</a></li></ul>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://www.youtube.com/@60minutes" rel="noopener">60 Minutes på YouTube</a> – CBS&#x27; klassiske magasinprogram lægger hele interviews og reportager gratis op.</li>
+<li><a href="https://www.lloydslist.com/" rel="noopener">Lloyd&#x27;s List</a> – Branchemedie for skibsfart med tæt dækning af Hormuzstrædet, tankskibe og fragtrater.</li>
+<li><a href="https://www.starterstory.com/" rel="noopener">Starter Story</a> – Interviews med iværksættere om små, profitable onlineforretninger med konkrete omsætningstal.</li>
+<li><a href="https://www.tandfonline.com/journals/rssn20" rel="noopener">Journal of the International Society of Sports Nutrition</a> – Åbent tidsskrift om kosttilskud, ernæring og træning, bl.a. forskningen i kreatin.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 48</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
