@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · tirsdag 15. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">tirsdag 15. december 2026</div></header>
+<div class="layout">
+<p class="intro">Putin sagde til G20, at krigen i Ukraine ikke er en invasion – og fik svar på stedet fra Europas ledere. Oracle overraskede positivt efter endnu en rød dag på Wall Street, Anthropic-aktien fik 22 købsanbefalinger på dagen før lockup-udløbet, og Storbritanniens premierminister advarer om, at en farlig AI-hændelse kan være uger væk. Desuden: widgets fra Claude, OpenAI&#x27;s Skydive, Starship på søndag – og Warren Buffetts testamente.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 14 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Putin til G20: »Det er ikke en invasion« – europæiske ledere slog igen, mens Trump kaldte krigen »latterlig«</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Oracle slog forventningerne: Cloud-salget til AI steg 146 procent – men brugte 24 milliarder dollar mere, end der kom ind</span><span class="t">Investering</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Burnham efter møde med AI-chefer: »Måneder, måske uger« fra en farlig AI-hændelse</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Ny bølge af AI-drevne hackerangreb har ramt NASA, energiministeriet og 80 andre amerikanske myndigheder</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Anthropic-aktien fik 22 købsanbefalinger og ingen salg – i dag må 303 millioner aktier fra børsnoteringen sælges</span><span class="t">Investering</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Claude kan nu bygge dine egne widgets til telefonens hjemmeskærm</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">OpenAI lancerer Skydive: ChatGPT styrer din Mac i realtid – mens du taler til den</span><span class="t">AI-kodning</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Tesla steg 3,8 procent mandag – Kina dukkede op på listen over lande, hvor man kan abonnere på selvkørsel</span><span class="t">Investering</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Starship flyver igen på søndag – SpaceX vil gribe både raket og rumskib med tårnet</span><span class="t">Fremtid</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">EU vedtog ny sanktionspakke mod Rusland – men uden Danmarks krav om stop for russiske turister</span><span class="t">Danmark</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">Retssag: Creators får under halvdelen, når fans køber Super Chats på iPhone</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">TikTok-videoer kommer på Disney+ i denne uge – først fanvideoer om »Avengers: Doomsday«</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#13"><span class="n">13</span><span><span class="h">New Zealand strammer op: AI-sange skal være »væsentligt menneskeskabte« for at komme på hitlisten</span><span class="t">Musik</span></span></a></li>
+<li><a href="#14"><span class="n">14</span><span><span class="h">Warren Buffett huskede sine ansatte i testamentet: Hans assistent får 3 millioner dollar</span><span class="t">Godt nyt</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-15" data-total="14" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Putin til G20: »Det er ikke en invasion« – europæiske ledere slog igen, mens Trump kaldte krigen »latterlig«</h2><p class="sum">Over video fra Moskva fik Putin ordet foran verdens ledere på Trumps golfresort. I aften spiser Trump middag med Xi Jinping.</p>
+<div class="body"><p>Mandag åbnede G20-topmødet på Trump National Doral ved Miami. Over videolink sagde Vladimir Putin, at krigen i Ukraine »ikke er en invasion af russiske tropper«, men handler om folks ret til selvbestemmelse. Han satte også spørgsmålstegn ved, om Ukraines regering er legitim.</p><p>Lige inden havde Storbritanniens premierminister Andy Burnham fordømt »den ulovlige invasion«: »Der er én person, der kan stoppe drabene nu, og det er præsident Putin.« Mark Carney, Giorgia Meloni, Anthony Albanese og Ursula von der Leyen sagde det samme – »Du kan stoppe den hvilken som helst dag. Hvorfor ikke i dag?«, sagde von der Leyen.</p><p>Trump kaldte krigen »latterlig« og sagde, at begge parter vil have en aftale. Han underskrev handelsaftaler med Vietnam og Indien og foreslog at sende amerikansk råolie til raffinering i Kina, mens Xi Jinping advarede mod <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">protektionisme<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>protektionisme</strong> Når et land beskytter sine egne virksomheder mod udenlandsk konkurrence, typisk med told på importerede varer. Her advarede Xi mod Trumps toldpolitik, mens Trump forsvarede den.</span></span>. Topmødet slutter i dag med en middag mellem Trump og Xi, hvor handelsvåbenhvilen, der udløber 10. januar, er på bordet.</p></div>
+<div class="video"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/5I8HF1t4TSw?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="G20-lederne konfronterer Putin" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="vcap">G20-lederne konfronterer Putin · Video: BBC News</p>
+<p class="src">Kilde: BBC News · <a href="https://www.bbc.com/news/articles/cwe9kepe14mdo" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.rfa.org/english/china/2026/12/15/g20-trump-china-us-oil-exports/" rel="noopener">Radio Free Asia: Trump og Xi om told og olie</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-inv">Investering</span></div><h2>Oracle slog forventningerne: Cloud-salget til AI steg 146 procent – men brugte 24 milliarder dollar mere, end der kom ind</h2><p class="sum">Aktien steg omkring 3 procent efter lukketid, efter at S&amp;P 500 var faldet 1,2 procent mandag i endnu en nervøs dag for AI-aktierne.</p>
+<div class="body"><p>Oracle omsatte for 22,09 milliarder dollar i kvartalet til og med november – 38 procent mere end året før og over analytikernes forventning på 21,3 milliarder. Salget af cloud-infrastruktur, der især bruges til AI, steg 146 procent til 10,04 milliarder dollar, fordi datacentre som kæmpeanlægget i Abilene i Texas blev færdige før tid.</p><p>Bagsiden: Oracle brugte 30,8 milliarder dollar på <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">kapitaludgifter<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>kapitaludgifter</strong> Penge brugt på ting, der skal holde i mange år, som datacentre, servere og chips. Oracle brugte 30,8 milliarder dollar på det i ét kvartal og venter op til 95 milliarder på hele regnskabsåret.</span></span> i kvartalet, og den <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-2" aria-describedby="term-2-2">frie pengestrøm<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-2" role="tooltip"><strong>frie pengestrøm</strong> De penge, en virksomhed har tilbage fra driften, når investeringer i fx bygninger og maskiner er betalt. Her betyder minus 24,4 milliarder dollar, at Oracle brugte langt flere penge på datacentre, end forretningen tjente i kvartalet.</span></span> var minus 24,4 milliarder – langt værre end de forventede minus 14,5 milliarder. <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-3" aria-describedby="term-2-3">Ordrebeholdningen<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-3" role="tooltip"><strong>Ordrebeholdningen</strong> Værdien af kontrakter, kunderne har skrevet under på, men som endnu ikke er leveret og bogført som omsætning. 638 milliarder dollar er mange års fremtidigt salg, men tallet faldt 4 procent på et kvartal.</span></span> faldt 4 procent fra sidste kvartal til 638 milliarder dollar. Oracle siger, at udbygningen er fuldt finansieret frem til 2030.</p><p>Aktien lukkede mandag i 98,60 dollar (+1,5 procent) og steg omkring 3 procent i eftermarkedet. Resten af markedet havde en dårlig dag: S&amp;P 500 faldt 1,2 procent til 6.984,58 og Nasdaq 1,2 procent, efter at en tidlig stigning forsvandt. Nvidia faldt 3,1 procent til 123,62 dollar.</p></div>
+<p class="src">Kilde: Yahoo Finance · <a href="https://finance.yahoo.com/markets/stocks/article/oracle-beats-on-earnings-and-revenue-210729373.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/stocks-markets-rates-ai-oil-12f8d875dd55c856d37575647ac9437c" rel="noopener">AP: S&amp;P 500 faldt 1,2 procent mandag</a></li><li><a href="https://www.benzinga.com/markets/earnings/26/12/64145572/oracle-tops-q2-estimates-as-cloud-revenue-jumps-80" rel="noopener">Benzinga: Hele regnskabet i tal</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Burnham efter møde med AI-chefer: »Måneder, måske uger« fra en farlig AI-hændelse</h2><p class="sum">Den britiske premierminister mødte bl.a. Sam Altman, Tim Cook og Anthropics Tino Cuéllar i Miami – nu vil han have G20 til at skrive under på regler for AI.</p>
+<div class="body"><p>Søndag aften mødtes Andy Burnham med ledere fra AI-branchen i Miami, bl.a. OpenAI-chef Sam Altman, Apples Tim Cook, Salesforces Marc Benioff og Anthropics globale chef for samfundsforhold, Tino Cuéllar. »Det står klart, at vi potentielt er måneder, muligvis uger, fra en ret farlig hændelse«, sagde Burnham bagefter til journalister.</p><p>En unavngiven AI-chef har ifølge Burnham sagt til ham, at »et af de mest betydningsfulde øjeblikke i menneskehedens historie« vil ske i hans regeringstid – »i de første måneder af næste år«.</p><p>Over for et udvalg i parlamentet sagde Burnham, at det britiske AI Security Institute vurderer – men ikke er sikker på – at AI&#x27;s evner på den nuværende kurs kan udvikle sig hurtigere end menneskers kontrol. Storbritannien overtager formandskabet for G20 næste år og vil samle landene om en »Manchester-pagt« om AI på topmødet i november 2027.</p></div>
+<p class="src">Kilde: The Independent · <a href="https://www.independent.co.uk/news/uk/politics/andy-burnham-miami-ed-miliband-john-healey-prime-minister-b3102664.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/uk-burnham-ai-warning-guardrails-g20-e1aa4b628f6991283dc4cae1b7286d1a" rel="noopener">AP: Burnham vil have værn mod AI</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Ny bølge af AI-drevne hackerangreb har ramt NASA, energiministeriet og 80 andre amerikanske myndigheder</h2><p class="sum">To hackere udnyttede en nyopdaget fejl i Microsoft-software – og kom selv til at lægge deres egne logfiler åbent på nettet.</p>
+<div class="body"><p>Ifølge data, Reuters har gennemgået, er NASA, det amerikanske energiministerium, patentkontoret, nationalparkstyrelsen, atomforskningscentret Oak Ridge og Nevada-basen, hvor USA tidligere testede atomvåben, blandt omkring 80 myndigheder, der er blevet ramt. Hos NASA stjal hackerne ifølge data adgangskoder og postkassefiler.</p><p>Angrebene udnyttede en sårbarhed i Microsofts <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">IIS<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>IIS</strong> Internet Information Services – Microsofts program til at køre websites og onlinetjenester på servere. Fordi det er så udbredt, kunne én fejl i det bruges mod omkring 80 myndigheder på få dage.</span></span>-software, som driver websites og onlinetjenester verden over. Hackernes egne logfiler viser trin for trin, hvordan deres AI-værktøjer hjalp dem ind. Sikkerhedsfirmaerne Hudson Rock og SocRadar fandt dataene og anslår, at de to hackere alene kan have ramt over 300 ofre.</p><p>»AI gør det muligt for angribere at arbejde op til 100 gange hurtigere end før«, siger SocRadars direktør. Patentkontoret kalder virkningen »meget begrænset«. Det er det seneste i en bølge af AI-drevne angreb, der i de seneste uger har ramt amerikanske delstater og Australien.</p></div>
+<p class="src">Kilde: Reuters (via CNA) · <a href="https://www.channelnewsasia.com/business/exclusive-us-space-energy-and-patent-agencies-hit-new-ai-hacking-wave-data-shows-6714991" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-inv">Investering</span></div><h2>Anthropic-aktien fik 22 købsanbefalinger og ingen salg – i dag må 303 millioner aktier fra børsnoteringen sælges</h2><p class="sum">Bankernes analytikere må nu udtale sig om aktien. Aktien steg 1,3 procent mandag til 123,21 dollar.</p>
+<div class="body"><p>Mandag udløb den stille periode efter Anthropics rekordstore børsnotering, hvor de banker, der stod for noteringen, ikke må anbefale aktien. Resultatet: 22 anbefalinger svarende til »køb« og ingen »sælg«.</p><p>Morgan Stanley venter, at Anthropic når <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">break-even<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>break-even</strong> Det punkt, hvor indtægterne præcis dækker udgifterne, så man hverken taber eller tjener penge. Morgan Stanley venter, at Anthropic når dertil i 2028.</span></span> målt på justeret driftsresultat i 2028 og får en margin på 26 procent i 2031. Bank of America anslår, at AI-branchen kan omsætte for op til 3.500 milliarder dollar i 2031, og at Claude kan tage over 30 procent. Flere analytikere peger på, at AI, der forbedrer sig selv, vil gøre Anthropics modeller billigere at lave.</p><p>Aktien lukkede mandag i 123,21 dollar, 1,3 procent højere end fredag. Fra i dag kan op til 303 millioner aktier sælges, fordi <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">lockup-perioden<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>lockup-perioden</strong> En periode efter en børsnotering, hvor tidlige investorer og ansatte ikke må sælge deres aktier. Når den udløber i dag, kan op til 303 millioner Anthropic-aktier pludselig komme til salg, hvilket kan presse kursen.</span></span> for tidlige ejere og ansatte udløber. Samtidig er konkurrencen hård: OpenAI udgav fredag GPT-6.3 Astra, som ifølge Axios i tests ligger tæt på Anthropics stærkeste model.</p></div>
+<p class="src">Kilde: Axios · <a href="https://www.axios.com/2026/12/14/anthropic-wall-street-analyst" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Claude kan nu bygge dine egne widgets til telefonens hjemmeskærm</h2><p class="sum">Beskriv, hvad du vil se – fx noter til dit næste møde eller en pointtavle – så laver Claude en widget, der selv opdaterer sig.</p>
+<div class="body"><p>Anthropic har mandag lanceret widgets i Claude-appen til iPhone, iPad og Android i beta. Man beder Claude om en widget i en chat, og den kan hente data fra en app, man har forbundet til Claude, eller fra websites, man godkender. Widgets opdaterer sig typisk hvert 15.–60. minut, også når appen er lukket.</p><p>Funktionen kræver et Pro-, Max- eller Ultra-abonnement samt iOS 26.4 eller Android 12 og nyere. Det tæller med i ens forbrugsgrænse at lave en widget, og hver gang den spørger Claude. Hver widget må spørge Claude 30 gange om dagen pr. enhed, og bruger man sin grænse op, trækkes der på betalte forbrugskreditter, hvis de er slået til.</p><p>Widgets kan endnu ikke deles, og de fleste forbindelser til sundheds- og økonomiapps virker ikke. Opslaget om nyheden på X har over 65.000 likes.</p></div>
+<div class="xembed"><blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true"><a href="https://x.com/claudeai/status/2132534213522149429">Video på X</a></blockquote></div><p class="vcap">Video: Claude (@claudeai) på X</p>
+<p class="src">Kilde: Claude (Anthropic) · <a href="https://claude.com/resources/articles/make-widgets" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios" rel="noopener">Hjælpeside: Widgets på iOS</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-kode">AI-kodning</span></div><h2>OpenAI lancerer Skydive: ChatGPT styrer din Mac i realtid – mens du taler til den</h2><p class="sum">Ifølge OpenAI er den 17 gange hurtigere til at reagere end ChatGPT&#x27;s tidligere computerstyring. Pro-brugere i EU må vente.</p>
+<div class="body"><p>Skydive ser din skærm, klikker, skriver og navigerer i dine programmer, mens du ser på og kan bryde ind med stemme eller tekst. Den kan begynde på første skridt, mens du stadig forklarer opgaven, og tegne og skrive på skærmen for at vise, hvad den laver. OpenAI fremhæver opgaver som at grave i en cloud-konsol eller teste en lokal build.</p><p>På testen <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">OSWorld 2.1<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>OSWorld 2.1</strong> En uafhængig test, hvor AI skal løse rigtige opgaver i almindelige computerprogrammer. Her brugte Skydive omkring 2 minutter pr. opgave mod 11 før – mennesker bruger i snit 1,6 timer.</span></span> løser Skydive opgaverne lige så præcist som den gamle computerstyring, men på omkring 2 minutter i stedet for 11. OpenAI siger, at det bygger på GPT-6-modelfamilien.</p><p>Skydive trækker på brugerens samlede forbrug i ChatGPT og Codex – også når den bare lytter. Den rulles ud i ChatGPT&#x27;s Mac-app til Pro-brugere uden for EØS, Storbritannien og Schweiz og til Business Premium-brugere overalt. Windows kommer senere.</p></div>
+<p class="src">Kilde: OpenAI · <a href="https://openai.com/index/meet-skydive/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center: Brug Skydive på din Mac</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-inv">Investering</span></div><h2>Tesla steg 3,8 procent mandag – Kina dukkede op på listen over lande, hvor man kan abonnere på selvkørsel</h2><p class="sum">Samtidig begyndte Tesla at sende den nye <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">FSD<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>FSD</strong> Full Self-Driving – Teslas software til selvkørsel, som i den »supervised« udgave stadig kræver, at føreren holder øje. Et abonnement i Kina vil give Tesla løbende softwareindtægter fra et kæmpe marked.</span></span> v15.1.1 ud til bilerne med juleopdateringen.</p>
+<div class="body"><p>Teslas supportside begyndte at liste Kina blandt de markeder, hvor man kan få et månedligt abonnement på FSD (Supervised). Investorerne tog det som et tegn på, at Tesla gør klar til at sælge sin selvkørselssoftware i sit vigtigste konkurrencemarked.</p><p>Samtidig begyndte juleopdateringen at nå biler med HW4/AI4-computeren med FSD v15.1.1, som ifølge Tesla håndterer sikkerhedskritiske situationer 25 gange bedre end tidligere versioner. Tesla har også åbnet to Supercharger-stationer i Austin med i alt 120 ladere kun til robotaxier.</p><p>Aktien lukkede mandag i 362,57 dollar, 3,8 procent højere end fredag, mens Nasdaq faldt 1,2 procent. Aktien havde tabt omkring 15 procent på fem handelsdage, efter at fusionsforhandlingerne med SpaceX brød sammen 7. december.</p></div>
+<p class="src">Kilde: Investing.com · <a href="https://www.investing.com/news/stock-market-news/why-is-tesla-stock-rallying-today-93CH-5085598" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-frem">Fremtid</span></div><h2>Starship flyver igen på søndag – SpaceX vil gribe både raket og rumskib med tårnet</h2><p class="sum">Flight 16 slukker hovedmotorerne ét sekund tidligere, så den store booster har brændstof nok til at komme hjem.</p>
+<div class="body"><p>SpaceX vil sende Starship op for 16. gang søndag 20. december kl. 22 dansk tid, hvis myndighederne giver lov. Planen er at fange både Super Heavy-boosteren og selve Starship-rumskibet med armene på affyringstårnet i Starbase i Texas – og sætte 24 Starlink V3-satellitter i kredsløb.</p><p>På Flight 15 for en måned siden lykkedes det for første gang at fange rumskibet, men boosteren løb tør for brændstof under <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-1" aria-describedby="term-9-1">boostback<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-1" role="tooltip"><strong>boostback</strong> En motorbrænding, hvor boosteren efter at have sluppet rumskibet vender om og flyver tilbage mod affyringsstedet. På Flight 15 var der for lidt brændstof til den, så boosteren ikke kunne fanges.</span></span>-manøvren og blev styret ud i Den Mexicanske Golf. Nu medbringer raketten to satellitter færre, og hovedmotorerne slukkes efter 2 minutter og 18 sekunder – ét sekund tidligere end sidst.</p><p>Det lyder småt, men de 33 Raptor-motorer bruger omkring 25 tons brændstof i sekundet ved fuld kraft. Reserve-datoer er 21. og 22. december, ellers venter SpaceX til 4. januar.</p></div>
+<div class="xembed"><blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true"><a href="https://x.com/SpaceX/status/2132551060375933140">Video på X</a></blockquote></div><p class="vcap">Video: SpaceX på X</p>
+<p class="src">Kilde: Ars Technica · <a href="https://arstechnica.com/space/2026/12/spacex-sets-next-starship-flight-for-sunday-with-tweaks-to-catch-booster/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.spacex.com/launches/starship-flight-16" rel="noopener">SpaceX: Starship Flight 16</a></li></ul>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-dk">Danmark</span></div><h2>EU vedtog ny sanktionspakke mod Rusland – men uden Danmarks krav om stop for russiske turister</h2><p class="sum">Lars Løkke Rasmussen ville stoppe turistvisa af frygt for russiske sabotører. Frankrig, Italien og Spanien sagde nej.</p>
+<div class="body"><p>EU&#x27;s udenrigsministre vedtog mandag den 22. sanktionspakke mod Rusland. Den rammer bl.a. energi og kryptoplatforme, forbyder russiske hold at deltage i sportsbegivenheder i EU og nægter russere, der har kæmpet i Ukraine, at rejse ind.</p><p>Danmark ville have et fuldt stop for turistvisa til russere. Udenrigsminister Lars Løkke Rasmussen (M) henviser bl.a. til risikoen for sabotage og det afværgede attentat mod en ukrainsk-amerikansk musiker i Danmark, som PET i november sagde var bestilt af Rusland. »Vi kan ikke fortsat tillade, at et stort antal russere rejser frit rundt i Europa«, siger han til Politico.</p><p>Frankrig, Italien og Spanien stod for 70 procent af de 679.000 visumansøgninger i Rusland i 2025 og frygter for turismen. Danmark foreslog også, at et visum kun skal gælde i det land, der har udstedt det. Spørgsmålet kan komme op igen ved næste sanktionspakke, som ventes i februar.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/udland/mistanke-om-russiske-mordpatruljer-danmark-kraever-stop-turistvisa" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.politico.eu/article/eu-approves-new-sanctions-on-russian-athletes-ex-fighters-crypto/" rel="noopener">Politico: EU vedtager 22. sanktionspakke</a></li></ul>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>Retssag: Creators får under halvdelen, når fans køber Super Chats på iPhone</h2><p class="sum">Først tager Apple 30 procent, så tager YouTube 30 procent af resten – en fan, der betaler 100 dollar, giver creatoren 49.</p>
+<div class="body"><p>Liam Murray har anlagt et forslag til <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-1" aria-describedby="term-11-1">gruppesøgsmål<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-1" role="tooltip"><strong>gruppesøgsmål</strong> En retssag, hvor én eller få personer sagsøger på vegne af en stor gruppe med samme krav. Her kan sagen omfatte alle amerikanere, der har købt Super Chats, hvis en dommer godkender det.</span></span> ved en domstol i Californien mod YouTube. Han mener, at YouTube vildleder seerne, når de opfordres til at købe Super Chats, Super Thanks og Super Stickers for at »støtte« deres yndlingscreators.</p><p>Køber man på computeren, får creatoren 70 procent. Køber man i YouTubes app på iPhone eller iPad, tager Apple først 30 procent, og YouTube tager derefter sine 30 procent af resten. Af 100 dollar ender creatoren med 49 dollar før skat.</p><p>Murray vil have, at YouTube ved hvert køb viser præcist, hvor meget der går til creatoren, YouTube og Apple. Han siger, at han ellers ville have støttet via fx Patreon, der tager 10 procent. Søgsmålet kræver mindst 5 millioner dollar, men en dommer skal først godkende det som gruppesøgsmål. Det føres af advokatfirmaet Morgan &amp; Morgan – i øvrigt en af YouTubes flittigste sponsorer.</p></div>
+<p class="src">Kilde: Tubefilter · <a href="https://www.tubefilter.com/2026/12/13/youtube-lawsuit-super-chat-apple-fees/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>TikTok-videoer kommer på Disney+ i denne uge – først fanvideoer om »Avengers: Doomsday«</h2><p class="sum">Udvalgte creators kommer med i Disneys ambassadørprogram, og deres videoer vises i streamingtjenestens korte videofeed.</p>
+<div class="body"><p>Under partnerskabet mellem Disney og TikTok vil et udvalg af fanlavede videoer blive vist både på TikTok og i Disney+&#x27;s feed med korte videoer, der hedder »Verts«. De første handler om Marvel-filmen »Avengers: Doomsday«, der har premiere 18. december.</p><p>Creators får en ny måde at nå seere på gennem Disney+-appen, og udvalgte creators inviteres med i Disney Creator Ambassador Program, som også drives sammen med TikTok, med eksklusive events og karrierehjælp.</p><p>TechCrunch påpeger, at aftalen kan skubbe Disney-creators mod reklamelignende indhold frem for ærlige anmeldelser. Disney+ har også fået en samling med creator-videoer om spil som Fortnite og Marvel Rivals.</p></div>
+<p class="src">Kilde: TechCrunch · <a href="https://techcrunch.com/2026/12/14/disney-will-soon-include-tiktok-videos-from-fans-and-creators/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="13"><div class="kick"><span class="num">13</span><span class="tag t-egne">Musik</span></div><h2>New Zealand strammer op: AI-sange skal være »væsentligt menneskeskabte« for at komme på hitlisten</h2><p class="sum">Nye regler gælder fra mandag – og selv hvilket AI-værktøj, der er brugt, og dets licens kan nu tælle imod en sang.</p>
+<div class="body"><p>Fra 14. december skal sange, der er lavet med <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-13-1" aria-describedby="term-13-1">generativ AI<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-13-1" role="tooltip"><strong>generativ AI</strong> AI, der kan skabe nyt indhold som tekst, billeder eller musik ud fra en beskrivelse. Her skal sange lavet med sådanne værktøjer stadig være overvejende lavet af mennesker for at komme på hitlisten.</span></span>, bestå en ny test for at komme på den officielle new zealandske hitliste. De skal være »væsentligt menneskeskabte«, må ikke give mistanke om manipulation af streamingtal og skal overholde loven, også ophavsretten.</p><p>Reglen forbyder ikke AI i den kreative proces. Men Recorded Music NZ skal også vurdere, om AI-tjenesten er lovlig og har licens, om udgivelsen bryder tjenestens vilkår, og om AI-brugen er mærket over for lytterne.</p><p>En sang, der ikke lever op til reglerne, kan fjernes fra hitlisten – også bagudrettet – og miste priser og nummer 1-udmærkelser. Australien indførte lignende regler i august, hvor hovedvokal og instrumenter skal være menneskeskabte.</p></div>
+<p class="src">Kilde: MusicTech · <a href="https://musictech.com/news/industry/ai-assisted-tracks-must-now-be-substantially-human-made-to-chart-in-new-zealand/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="14"><div class="kick"><span class="num">14</span><span class="tag t-godt">Godt nyt</span></div><h2>Warren Buffett huskede sine ansatte i testamentet: Hans assistent får 3 millioner dollar</h2><p class="sum">Næsten to dusin ansatte på Berkshire Hathaways hovedkontor får mindst 100.000 dollar hver – hans børn får under 1 procent af formuen.</p>
+<div class="body"><p>Testamentet efter verdens mest berømte investor, der døde tidligere på måneden, 96 år gammel, er nu indleveret til en domstol i Nebraska. Hans personlige assistent får 3 millioner dollar, finansdirektøren 2 millioner, og næsten to dusin ansatte på det beskedne hovedkontor i Omaha får mindst 100.000 dollar hver. Også hans personlige træner og en nabo får 100.000 dollar.</p><p>Buffetts kone får 100 millioner dollar, og hans tre børn arver hver 20 millioner – mindre end 1 procent af en formue anslået til 157 milliarder dollar. Børnene skal i stedet give hans Berkshire-aktier, der er næsten 160 milliarder dollar værd, til velgørenhed over otte år.</p><p>»Mere end 99 procent af min formue vil gå til velgørenhed i løbet af mit liv eller ved min død«, skrev Buffett. Ifølge Forbes gav han over 72 milliarder dollar væk, mens han levede.</p></div>
+<p class="src">Kilde: BBC News · <a href="https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://musictech.com/" rel="noopener">MusicTech</a> – Britisk musikteknologimedie med tæt dækning af AI-musik, hitlisteregler og nye produktionsværktøjer.</li>
+<li><a href="https://www.socialmediatoday.com/" rel="noopener">Social Media Today</a> – Daglige opdateringer om nye funktioner og regler på YouTube, TikTok, Instagram og X.</li>
+<li><a href="https://www.infostealers.com/" rel="noopener">Hudson Rock – Infostealers</a> – Sikkerhedsfirmaets blog, der kortlægger store hackerkampagner ud fra lækkede data – bl.a. den aktuelle AI-bølge.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 49</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
