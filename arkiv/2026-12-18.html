@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · fredag 18. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">fredag 18. december 2026</div></header>
+<div class="layout">
+<p class="intro">Kongressen har for første gang i Trumps anden periode tilsidesat et veto: Loven om flere Epstein-filer er nu vedtaget med stemmerne 415-5 og 98-1. EU har givet TikTok en rekordbøde på 1,91 milliarder euro for appens vanedannende design, og Iran har ramt mindst otte olietankskibe på et døgn, så olieprisen steg 4 procent. Anthropic åbner et katalog med tusindvis af biologiske fund gjort af Claude og udlodder op til 100 millioner dollar, Nvidia steg næsten 12 procent torsdag, og en 20-årig Stanford-studerende har med AI sat makulerede Epstein-dokumenter sammen igen.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 12 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Kongressen tilsidesætter Trumps veto: Loven om flere Epstein-filer er vedtaget med 415-5 og 98-1</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">EU giver TikTok rekordbøde på 1,91 milliarder euro for vanedannende design – TikTok vil anke</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Iran har ramt mindst otte olietankskibe på et døgn – det højeste antal på én dag siden krigens start</span><span class="t">Verden</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Claude har fundet titusindvis af mulige opdagelser i biologien – Anthropic udlodder op til 100 millioner dollar til at teste dem</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">AI-aktierne vendte tilbage: Nvidia steg 11,8 procent torsdag, og S&amp;P 500 havde sin næstbedste dag i år</span><span class="t">Investering</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Betalende Claude-brugere fortæller om pludselige udelukkelser – Anthropic-medarbejder: Nogle lovlige konti blev ramt</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Otterly.AI solgte sig uden en krone i venturekapital: Østrigsk AI-søgestartup sælger flertal til team.blue</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Lovable kan nu bygge native apps til iPhone og Android – og hjælper med at indsende dem til app-butikkerne</span><span class="t">AI-kodning</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Musikgiganterne vil omstøde OpenAI&#x27;s sejr i Indien: AI-træning er ikke »privat brug«</span><span class="t">Musik</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Folketinget har vedtaget loven om en medieombudsmand med 67 stemmer mod 41 – kritikere frygter for ytringsfriheden</span><span class="t">Danmark</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">Aftentræning ødelægger ikke nattesøvnen – og kan give mere effektiv søvn, viser gennemgang af 22 studier</span><span class="t">Sundhed</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">20-årig Stanford-studerende har med ChatGPT sat makulerede Epstein-dokumenter sammen igen – det lykkedes ikke for FBI</span><span class="t">Spændende</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-18" data-total="12" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Kongressen tilsidesætter Trumps veto: Loven om flere Epstein-filer er vedtaget med 415-5 og 98-1</h2><p class="sum">Det er første gang i Trumps anden periode, at Kongressen omstøder et <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">veto<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>veto</strong> Præsidentens ret til at afvise en lov, som Kongressen har vedtaget. Kongressen kan omstøde vetoet, hvis mindst to tredjedele af begge kamre stemmer for – her stemte Repræsentanternes Hus 415-5 og Senatet 98-1 for at omstøde det.</span></span> – men justitsministeren varsler en retssag om dele af loven.</p>
+<div class="body"><p>Loven, der skal tvinge det amerikanske justitsministerium til at frigive flere dokumenter om Jeffrey Epstein, trådte i kraft torsdag. Senatet fulgte efter Repræsentanternes Hus og omstødte præsident Donald Trumps veto fra onsdag aften. Repræsentanternes Hus stemte 415-5 og Senatet 98-1 – begge dele langt over det flertal på to tredjedele, der kræves. Det er første gang i Trumps anden periode, at Kongressen tilsidesætter et veto.</p><p>Loven kaldes Epstein Files Transparency Act II. Den giver medlemmer af Kongressen, delstaternes statsadvokater og Epsteins ofre ret til at sagsøge justitsministeriet, hvis det bryder loven fra 2025 om at frigive dokumenterne. Ifølge justitsminister Todd Blanche har ministeriet frigivet omkring 3,5 millioner sider ud af mere end 6 millioner, der blev vurderet som muligvis relevante. Kort efter afstemningen lagde et af Epsteins ofre, Lara Blume McGee, sag an mod justitsministeriet og Blanche.</p><p>Trump kaldte loven en »katastrofe« og skrev torsdag, at han »vil nedlægge veto igen og igen«, hvis den bliver genfremsat. Blanche sagde torsdag, at ministeriet vil bekæmpe dele af loven ved domstolene, fordi de efter hans mening er forfatningsstridige.</p></div>
+<div class="video"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/I7YaLSmvqfQ?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="CBS News om, hvordan Repræsentanternes Hus og Senatet omstødte Trumps veto." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="vcap">CBS News om, hvordan Repræsentanternes Hus og Senatet omstødte Trumps veto. · Video: CBS News</p>
+<p class="src">Kilde: CBS News · <a href="https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://apnews.com/article/epstein-files-trump-veto-congress-override-de06349c70ec020b657821abf48e9105" rel="noopener">AP: Kongressen omstødte vetoet</a></li><li><a href="https://www.usatoday.com/story/news/politics/2026/12/17/todd-blanche-doj-epstein-files-law-court-challenge/93285467007/" rel="noopener">USA Today: Justitsministeriet vil udfordre dele af loven</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>EU giver TikTok rekordbøde på 1,91 milliarder euro for vanedannende design – TikTok vil anke</h2><p class="sum">Kommissionen kalder appen »en spilleautomat« og kræver, at TikTok slår funktioner som uendelig scrolling fra i EU.</p>
+<div class="body"><p>EU-Kommissionen har torsdag givet TikTok en bøde på 1,91 milliarder euro for at bryde EU&#x27;s lov om digitale tjenester, <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">Digital Services Act<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>Digital Services Act</strong> EU&#x27;s lov om digitale tjenester. Store platforme skal vurdere risici ved funktioner, der kan skade brugernes fysiske eller mentale velbefindende, og gøre noget ved dem. TikToks bøde på 1,91 milliarder euro er den største hidtil efter loven.</span></span>. Det er den største bøde hidtil efter loven. Ifølge Kommissionen har TikTok ikke taget højde for, hvordan appens vanedannende design skader brugernes fysiske og mentale velbefindende, især hos mindreårige og sårbare voksne.</p><p>Kommissionen peger på uendelig scrolling, automatisk afspilning, korte videoer og stærkt personlige feeds, som gør det svært at stoppe. TikToks værktøjer mod overforbrug, som skærmtidsgrænser, hjælper ifølge Kommissionen ikke effektivt. TikTok har 189 millioner brugere i EU.</p><p>TikTok har frist til maj 2027 til at indsende en handlingsplan og skal ifølge EU ændre sit design, så centrale funktioner som uendelig scrolling slås fra. EU vil også have natlige pauser for unge og pauser i skærmtiden. TikTok siger, at selskabet er »stærkt uenig« og vil anke, og kalder afgørelsen politisk.</p></div>
+<div class="video"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/u8tmMa-WYiQ?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="BBC News om EU&#x27;s rekordbøde til TikTok." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="vcap">BBC News om EU&#x27;s rekordbøde til TikTok. · Video: BBC News</p>
+<p class="src">Kilde: EU-Kommissionen · <a href="https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bbc.com/news/articles/cqe8770kw60go" rel="noopener">BBC: TikTok får bøde og besked om at stoppe »vanedannende funktioner«</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-verden">Verden</span></div><h2>Iran har ramt mindst otte olietankskibe på et døgn – det højeste antal på én dag siden krigens start</h2><p class="sum">Seks af de otte tankskibe sejlede med råolie, og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">Brent-olien<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>Brent-olien</strong> Den oliepris, der bruges som international målestok for råolie. Torsdag steg den 4,0 procent til 89,66 dollar pr. tønde efter angrebene på tankskibene.</span></span> steg 4 procent torsdag.</p>
+<figure class="fig"><img src="../img/2026-12-18/tanker.jpg" alt="Et olietankskib på havet med sort røg, der stiger op fra agterenden" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Røg fra et olietankskib efter droneangreb nær Iraks havn i Basra den 16. december. · Billede: Reuters via Al Jazeera</figcaption></figure>
+<div class="body"><p>Iran har ramt mindst otte olietankskibe i løbet af et døgn. Det er det højeste antal angreb på én dag, siden krigen mellem USA, Israel og Iran begyndte for næsten et år siden, skriver Reuters med henvisning til kilder inden for maritim sikkerhed. Ifølge Reuters angriber Iran i stigende grad skibe med olie fra Golflandene via den omanske side af Hormuzstrædet som svar på den fortsatte amerikanske blokade af iransk olie. Seks af de otte tankskibe sejlede med råolie.</p><p>Angrebene ramte blandt andet ved Iraks havn i Basra, ud for Fujairah i De Forenede Arabiske Emirater og øst for Ras al-Khafji i Saudi-Arabien. Ud for Djibouti sank tankskibet Lilac efter et angreb. Djibouti oplyser, at 19 blev reddet, og at syv stadig er savnet. Ifølge Reuters kan de Iran-støttede houthier i Yemen stå bag, men de har ikke taget ansvaret.</p><p>Olieprisen steg torsdag: Brent-olien, den internationale målestok, steg 4,0 procent og lukkede i 89,66 dollar pr. tønde, mens den amerikanske WTI steg 4,0 procent til 81,51 dollar.</p></div>
+<p class="src">Kilde: Al Jazeera / Reuters · <a href="https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html" rel="noopener">CNBC: Olieprisen steg 4 procent</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Claude har fundet titusindvis af mulige opdagelser i biologien – Anthropic udlodder op til 100 millioner dollar til at teste dem</h2><p class="sum">Anthropic åbner kataloget Claude <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">Conjectures<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>conjectures</strong> Anthropics ord for påstande, der er underbygget af stærke beviser, men endnu ikke bekræftet ved forsøg. De er mere udviklede end hypoteser, og forskere kan søge om støtte til at teste dem.</span></span> med flere hundrede af de mest lovende fund, blandt andet en genetisk kode, der læses otte bogstaver ad gangen.</p>
+<div class="body"><p>Anthropic har torsdag lanceret Claude Conjectures: et åbent katalog, hvor forskere kan se beviser bag mulige opdagelser, som hold af Claude-agenter har fundet i offentlige data om gener og proteiner. På to måneder har Anthropics molekylærbiologer sammen med tusindvis af Claude-agenter lavet titusindvis af kandidater. Nu deler selskabet en udvalgt liste med flere hundrede af de mest lovende og starter et program med op til 100 millioner dollar i støtte til forskere, der vil teste dem.</p><p>Blandt fundene er genetiske koder, der læses otte bogstaver ad gangen i stedet for tre, et hidtil overset gen, der er aktivt i den menneskelige hjerne, og en ny familie af lugtereceptorer, der måske kan forklare, hvorfor hajer har så god en lugtesans. Anthropic kalder dem »conjectures«: påstande med stærke beviser, som endnu ikke er bekræftet ved forsøg.</p><p>Anthropic har selv begyndt at teste nogle af dem og har foreløbige beviser for fire, blandt andet en ny familie af <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-2" aria-describedby="term-4-2">RNA-styrede enzymer<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-2" role="tooltip"><strong>RNA-styrede enzymer</strong> Enzymer, der bruger et stykke RNA som »adresse« til at finde det sted i DNA&#x27;et, de skal klippe. Det er samme princip som i gensaksen CRISPR.</span></span>, der klipper DNA. Selskabet skriver, at forskerne normalt ville være heldige at finde en håndfuld lige så stærke idéer på et år.</p></div>
+<p class="src">Kilde: Anthropic · <a href="https://www.anthropic.com/conjectures" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-inv">Investering</span></div><h2>AI-aktierne vendte tilbage: Nvidia steg 11,8 procent torsdag, og S&amp;P 500 havde sin næstbedste dag i år</h2><p class="sum">Handelsminister Lutnick sagde i Senatet, at det er »usandsynligt«, at Nvidias chips gik direkte til Kina – Anthropic-aktien lukkede i rekord.</p>
+<div class="body"><p>De amerikanske aktier steg kraftigt torsdag den 17. december. <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">S&amp;P 500<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>S&amp;P 500</strong> Et aktieindeks over 500 af de største børsnoterede selskaber i USA. Torsdag steg det 3,2 procent til 7.196,60.</span></span> steg 3,2 procent til 7.196,60, indeksets næstbedste dag i år. Nasdaq Composite steg 4,1 procent til 24.420,18, og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">Nasdaq 100<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>Nasdaq 100</strong> Et aktieindeks over de 100 største selskaber, der ikke er banker, på børsen Nasdaq – med stor vægt på teknologi. Torsdag steg det 4,4 procent.</span></span> steg 4,4 procent. Dow Jones steg 1.057 point, svarende til 2,2 procent.</p><p>Nvidia steg 11,8 procent til 137,77 dollar. Den eneste bedre dag for Nvidia i år var 23. november. Løftet kom, efter at handelsminister Howard Lutnick i Senatets bankudvalg sagde, at handelsministeriet anså det for »usandsynligt«, at Nvidias AI-chips gik »direkte« til Kina fra selskabet. Halvlederindekset steg 8,6 procent. Trods stigningen er Nvidia stadig faldet mere end 40 procent fra rekorden 6. oktober.</p><p>Anthropic-aktien lukkede i 137,50 dollar, en stigning på 4,6 procent, og satte dermed ny rekord ved lukketid. Tesla steg 3,4 procent til 376,03 dollar.</p></div>
+<p class="src">Kilde: NBC News · <a href="https://www.nbcnews.com/business/markets/tech-stocks-gain-15-trillion-value-lutnick-says-unlikely-nvidia-chips-rcna615198" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://stockanalysis.com/stocks/ant/history/" rel="noopener">StockAnalysis: Anthropics kurshistorik</a></li></ul>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Betalende Claude-brugere fortæller om pludselige udelukkelser – Anthropic-medarbejder: Nogle lovlige konti blev ramt</h2><p class="sum">Anthropic skærper kampen mod misbrug, men har ikke oplyst, hvor mange lovlige brugere der er blevet udelukket.</p>
+<div class="body"><p>Flere betalende Claude-brugere har de seneste dage fortalt, at deres konti pludselig er blevet lukket uden en detaljeret forklaring. En mangeårig Ultra-abonnent skrev 16. december, at hans konto blev udelukket dagen før, mens han lavede rutinetests på Fable. Opslaget fik tusindvis af likes og hundredvis af svar fra brugere med lignende oplevelser.</p><p>Samme dag skrev Lydia Hallie, der arbejder med Claude Code hos Anthropic, på X, at kontrollen retter sig mod konti, der videresælger adgang, mod storstilet <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-1" aria-describedby="term-6-1">kopiering af modellernes evner<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-1" role="tooltip"><strong>kopiering af modellernes evner</strong> Når nogen bruger en AI-models svar til at træne en anden model, så den lærer det samme. På engelsk kaldes det »distillation«, og AI-firmaerne forsøger at stoppe det.</span></span>, mod cyberangreb og mod brugere, der opretter nye konti for at omgå tidligere udelukkelser. Hun erkendte, at »nogle lovlige konti blev ramt«, og rådede udelukkede kunder til at klage via den udelukkede konto i stedet for at oprette en ny.</p><p>Anthropic har ikke oplyst, hvor mange lovlige brugere der er ramt.</p></div>
+<p class="src">Kilde: BeInCrypto · <a href="https://beincrypto.com/anthropic-claude-account-bans/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Otterly.AI solgte sig uden en krone i venturekapital: Østrigsk AI-søgestartup sælger flertal til team.blue</h2><p class="sum">Selskabet måler, hvor ofte brands dukker op i svar fra ChatGPT, Claude og Google – omsætningen er seksdoblet i 2026.</p>
+<div class="body"><p>Det østrigske startup Otterly.AI har solgt en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">majoritet<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>majoritet</strong> Mere end halvdelen af ejerandelene og dermed kontrollen over selskabet. Stifterne beholder en mindre andel og bliver i ledelsen.</span></span> til den belgiske softwarekoncern team.blue, der har mere end 60 brands. Prisen er ikke oplyst. Stifterne Thomas Peham, Josef Trauner og Klaus Schremser beholder en andel og bliver i ledelsen. Selskabet har aldrig taget imod <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-2" aria-describedby="term-7-2">venturekapital<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-2" role="tooltip"><strong>venturekapital</strong> Penge fra investorer, der køber ejerandele i unge virksomheder i håb om stor vækst. Otterly.AI har klaret sig uden og vokset for sin egen indtjening.</span></span>.</p><p>Otterly.AI måler, hvor ofte brands og produkter dukker op i svar fra ChatGPT, Claude, Google og andre AI-tjenester, og hjælper marketingteams med at blive mere synlige der. Selskabet blev stiftet i begyndelsen af 2025, har mere end 40.000 marketingfolk som brugere i over 160 lande og har knap 30 ansatte, som skal blive til 60 i 2027. Omsætningen er seksdoblet i 2026, og selskabet er meget profitabelt.</p><p>CEO Thomas Peham fortæller, at han talte med 40-50 investorer, og at selskabet var tæt på at skrive under på en investering, men valgte at vokse for kundernes penge. Planen er fortsat at vokse for egen indtjening.</p></div>
+<p class="src">Kilde: Trending Topics · <a href="https://www.trendingtopics.eu/otterly-ai-exit-team-blue-interview-en/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-kode">AI-kodning</span></div><h2>Lovable kan nu bygge native apps til iPhone og Android – og hjælper med at indsende dem til app-butikkerne</h2><p class="sum">AI-appbyggeren samler kode, backend, test og indsendelse til App Store og Google Play i én oplevelse.</p>
+<div class="body"><p>Lovable, der lader brugere bygge software med tekst- eller stemmeprompts, har torsdag lanceret muligheden for at bygge og udgive <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">native apps<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>native apps</strong> Apps, der er bygget til at køre direkte på telefonen og bruge dens egne knapper, menuer og funktioner – i modsætning til en webapp, der kører i browseren.</span></span> til iOS og Android – ikke kun webapps. Funktionen kommer til alle Lovables abonnementer.</p><p>Brugerne kan omdanne eksisterende webapps til native apps eller bygge nye fra bunden. Lovable samler selve appen og dens backend, oprettelse af konti, test og trinene til at indsende appen til butikkerne. Brugerne kan teste appen på deres egen telefon, og Lovable gør opmærksom på butikkernes krav undervejs. Hvis en anmelder sender feedback, kan den indsættes i Lovable, som retter det, anmelderen påpegede.</p><p>Appsene bygges med Expo og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-2" aria-describedby="term-8-2">React Native<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-2" role="tooltip"><strong>React Native</strong> Et værktøj til at bygge apps til både iPhone og Android ud fra samme kode, som oversættes til telefonens egne brugerflade-elementer.</span></span>, som bruger telefonens egne brugerflade-elementer. Lovables team har allerede udgivet flere apps bygget med tjenesten, blandt andet Reforest og Nota: Split Bills.</p></div>
+<p class="src">Kilde: TechCrunch · <a href="https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-egne">Musik</span></div><h2>Musikgiganterne vil omstøde OpenAI&#x27;s sejr i Indien: AI-træning er ikke »privat brug«</h2><p class="sum">Sony, Universal, Warner og T-Series vil blande sig i ankesagen ved Delhis højesteret, som skal behandles i marts.</p>
+<div class="body"><p>Sony Music, Universal Music, Warner Music og T-Series, Indiens største pladeselskab, har søgt om at blive parter i en ankesag ved Delhis højesteret. De vil have omstødt en afgørelse fra juli, hvor en dommer gav OpenAI medhold. Sagen blev anlagt i november 2024 af det indiske nyhedsbureau ANI, som mente, at OpenAI ulovligt gemte og trænede på bureauets artikler.</p><p>Dommeren afviste i juli at give et <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-1" aria-describedby="term-9-1">midlertidigt forbud<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-1" role="tooltip"><strong>midlertidigt forbud</strong> En retskendelse, der stopper en handling, mens selve sagen kører. Dommeren afviste i juli ANI&#x27;s ønske om at stoppe OpenAI&#x27;s brug af bureauets tekster, indtil sagen er afgjort.</span></span> mod, at OpenAI bruger ANI&#x27;s tekster. Han vurderede på det tidspunkt, at træning på beskyttet materiale uden tilladelse faldt ind under undtagelsen i indisk ophavsret for privat eller personlig brug, herunder forskning. ANI har anket til et større dommerpanel, og sagen skal behandles i marts 2027.</p><p>De tre store pladeselskaber skriver i deres fælles ansøgning fra 5. december, at afgørelsen behandler kommerciel aktivitet »fra et selskab til flere milliarder dollar« som privat brug. De henviser til tal fra Deezer om, at omkring 90.000 AI-numre leveres til tjenesten hver dag. Ifølge Reuters mener selskaberne, at afgørelsen truer musikbranchens licensindtægter og kunstnernes indkomst i Indien.</p></div>
+<p class="src">Kilde: Music Business Worldwide · <a href="https://www.musicbusinessworldwide.com/sony-universal-warner-and-t-series-seek-to-overturn-indian-court-ruling-that-favored-openai-on-ai-training-report/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.digitalmusicnews.com/2026/12/17/openai-india-lawsuit-major-label-intervention/" rel="noopener">Digital Music News: Pladeselskaberne vil omstøde OpenAI&#x27;s sejr</a></li></ul>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-dk">Danmark</span></div><h2>Folketinget har vedtaget loven om en medieombudsmand med 67 stemmer mod 41 – kritikere frygter for ytringsfriheden</h2><p class="sum">Medieombudsmanden skal kunne gribe ind over for influencere og andre, der deler »nyhedslignende indhold« på sociale medier.</p>
+<div class="body"><p>Folketinget har torsdag endeligt vedtaget loven om en medieombudsmand, der skal holde øje med indhold på sociale medier. 67 medlemmer stemte for og 41 imod. Medieombudsmanden skal kunne gribe ind over for såkaldte »alternative medieaktører«, der deler »nyhedslignende indhold«, hvis de bryder princippet om »god offentliggørelsesskik«. Ifølge lovforslaget skal det gælde politikere, offentlige myndigheder og influencere med flere end 15.000 følgere.</p><p>Tænketanken Justitia mener, at loven også kan ramme helt almindelige borgere, fordi medieombudsmanden også skal kunne gribe ind over for indhold, der er alvorligt eller har særlig principiel karakter og er nået bredt ud. Venstre var det eneste blå parti, der stemte for. Venstres retsordfører Marie Bjerre siger, at det handler om at »værne om demokratiet«, og at man ikke bare skal kunne sprede misinformation uden ansvar.</p><p>Liberal Alliances kulturordfører Katrine Daugaard kalder loven en »unødvendig begrænsning af ytringsfriheden«.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/politik/kontroversiel-lov-om-ny-medieombudsmand-endeligt-vedtaget" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-sund">Sundhed</span></div><h2>Aftentræning ødelægger ikke nattesøvnen – og kan give mere effektiv søvn, viser gennemgang af 22 studier</h2><p class="sum">Forskerne fandt ingen forværring af den samlede søvntid, tiden til at falde i søvn eller den dybe søvn.</p>
+<div class="body"><p>En enkelt omgang træning om aftenen forringer ikke søvnen samme nat hos raske voksne. Det konkluderer en systematisk gennemgang og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-1" aria-describedby="term-11-1">meta-analyse<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-1" role="tooltip"><strong>meta-analyse</strong> En samlet statistisk beregning af resultaterne fra flere studier om samme spørgsmål. Her er resultaterne fra 22 studier lagt sammen.</span></span> i tidsskriftet Behavioral Sleep Medicine, offentliggjort 16. december.</p><p>Forskerne samlede 22 studier. Aftentræning øgede <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-2" aria-describedby="term-11-2">søvneffektiviteten<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-2" role="tooltip"><strong>søvneffektiviteten</strong> Den andel af tiden i sengen, hvor man faktisk sover. En højere søvneffektivitet betyder mindre tid vågen i sengen.</span></span> – andelen af tiden i sengen, man faktisk sover – og mængden af den lette søvn kaldet N2, og mindskede den helt lette søvn kaldet N1. Der var ingen tydelig effekt på den samlede søvntid, tiden til at falde i søvn, REM-søvnen, den dybe søvn eller den søvnkvalitet, deltagerne selv vurderede. Tiden vågen efter at være faldet i søvn viste en tendens til at falde.</p><p>Effekten varierede blandt andet med alder, køn, træningsform og intensitet.</p></div>
+<p class="src">Kilde: Behavioral Sleep Medicine · <a href="https://www.tandfonline.com/doi/full/10.1080/15402002.2026.2775485" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-godt">Spændende</span></div><h2>20-årig Stanford-studerende har med ChatGPT sat makulerede Epstein-dokumenter sammen igen – det lykkedes ikke for FBI</h2><p class="sum">Han placerede 8.768 af anslået 9.772 stykker papir og lavede 182 rekonstruktioner af dokumenter fundet på Epsteins ø.</p>
+<div class="body"><p>Da FBI den 12. august 2019 ransagede Jeffrey Epsteins ø Little St. James, fandt agenterne en pose makuleret papir. I 2021 forsøgte FBI&#x27;s laboratorium at sætte stykkerne sammen igen, men det meste blev kun til små grupper af få strimler. Billederne af stykkerne blev senere offentliggjort som 109 sider i Epstein-filerne.</p><p>Den 20-årige Stanford-studerende Thijs Simonian gav de 109 sider til GPT-6.3 Astra og bad den klippe hvert stykke ud og finde sammenhørende for- og bagsider. AI&#x27;en lavede 17.637 udklip fordelt på flere agenter. Resultatet: 8.768 af anslået 9.772 stykker er placeret, og det blev til 182 rekonstruktioner.</p><p>De genskabte dokumenter ser ud til at handle om rejser og driften af øen: kvitteringer for dagligvarer, fakturaer, rejseplaner, håndskrevne noter og lister over ansatte. Simonian har censureret nogle af rekonstruktionerne af hensyn til ofrene. Han offentliggjorde dem få timer efter, at Trump nedlagde veto mod loven om flere Epstein-filer.</p></div>
+<p class="src">Kilde: Newsweek · <a href="https://www.newsweek.com/student-reassembles-shredded-epstein-documents-with-ai-what-do-they-show-12833855" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://thijs.net/posts/epstein-files-unshredded" rel="noopener">Thijs Simonians egen gennemgang</a></li></ul>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://www.trendingtopics.eu/en/" rel="noopener">Trending Topics</a> – Østrigsk techmedie med nyheder og interviews om europæiske startups, investeringer og exits.</li>
+<li><a href="https://www.newsweek.com/" rel="noopener">Newsweek</a> – Amerikansk nyhedsmagasin med både politiske nyheder og historier om teknologi og videnskab.</li>
+<li><a href="https://www.goodnewsnetwork.org/" rel="noopener">Good News Network</a> – Samler positive nyheder fra hele verden – fra videnskab og dyr til mennesker, der gør noget godt.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 52</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
