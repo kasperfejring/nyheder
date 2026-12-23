@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · onsdag 23. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">onsdag 23. december 2026</div></header>
+<div class="layout">
+<p class="intro">SpaceX fuldførte tirsdag verdens første dobbelt-fangst af en hel rumraket, mens chip-eksportregler og en nedgradering sendte Anthropic og Nvidia ned. Derudover lukker australske myndigheder onlinetjenester ned over julen efter cyberangreb, Deezer åbner for sit AI-musikfilter, og forskere har sat rekord i superledning tæt på frysepunktet.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 12 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">SpaceX fuldfører historisk »dobbelt-fangst«: Første fuldt genanvendelige rumraket er nu en realitet</span><span class="t">Fremtid</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Mellemøsten eskalerer: Houthier angriber saudiske olieanlæg efter luftangreb i Yemen – olieprisen stiger over 3 procent</span><span class="t">Verden</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Australien lukker offentlige onlinetjenester ned over julen midt i bølge af cyberangreb</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Anthropic faldt 7,2 procent og Nvidia 4,6 procent tirsdag efter chip-eksportlov og nedgradering</span><span class="t">Investering</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">USA&#x27;s største elnet-vagthund slår alarm: Stop tilslutning af nye datacentre nu</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Claude får 3D-design og gemte logins – men ny datalagring på Opus 5.6 skaber uro blandt erhvervskunder</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Bitcoin hopper 8 procent efter Anthropic-forskning dæmper frygt for kvante-angreb</span><span class="t">Investering</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Deezer aktiverer AI-musikfilter: Brugere kan nu fjerne AI-sange med ét klik</span><span class="t">Musik</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">USA&#x27;s forbrugerstyrelse FTC sagsøger Roblox og topchefen – oven i over 200 andre søgsmål</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Soloudvikler rammer 10.000 dollar på tre uger ved at sælge »Agent Skills« til Claude Code og Cursor</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">Forskere sætter verdensrekord i superledning ved minus 3 grader Celsius</span><span class="t">Vildt</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">Nationalmuseet betalte en healer for at fjerne ånder efter flere uheld</span><span class="t">Sjovt</span></span></a></li>
+<li class="sec"><a href="#radar"><span class="n">◆</span><span><span class="h">Iværksætter-radar</span><span class="t">Erhverv.dk (AI-drevet erhvervsmedie)</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-23" data-total="12" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-frem">Fremtid</span></div><h2>SpaceX fuldfører historisk »dobbelt-fangst«: Første fuldt genanvendelige rumraket er nu en realitet</h2><p class="sum">Både Super Heavy-boosteren og selve Starship-rumskibet er for første gang blevet grebet i luften af opsendelsestårnet på samme mission.</p>
+<section class="car" aria-roledescription="karrusel" aria-label="Billeder og video: SpaceX fuldfører historisk »dobbelt-fangst«: Første fuldt genanvendelige rumraket er nu en realitet"><div class="car-track" id="car-1" tabindex="0" aria-label="Brug piletasterne for at bladre"><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="1 af 2"><div class="car-frame x" data-x="&lt;blockquote class=&quot;twitter-tweet&quot; data-media-max-width=&quot;560&quot; data-dnt=&quot;true&quot;&gt;&lt;a href=&quot;https://x.com/SpaceX/status/2135462114399494413&quot;&gt;Video på X&lt;/a&gt;&lt;/blockquote&gt;"><blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true"><a href="https://x.com/SpaceX/status/2135462114399494413">Video på X</a></blockquote></div><figcaption>Mechazilla griber Starship ved Starbase i Texas tirsdag aften dansk tid. · Video: SpaceX på X</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="2 af 2"><div class="car-frame"><img src="../img/2026-12-23/starship-catch.jpg" alt="Starship svæver ned mellem gribe-armene på opsendelsestårnet ved Starbase i Texas" loading="lazy" decoding="async" width="1152" height="648"></div><figcaption>Starship sænker sig ned mellem opsendelsestårnets to gribe-arme efter 14 kredsløb om Jorden. · Billede: Tim Warner / Getty Images via Ars Technica</figcaption></figure></div><div class="car-nav"><button type="button" class="car-btn car-prev" aria-label="Forrige" aria-controls="car-1" disabled><span aria-hidden="true">‹</span></button><button type="button" class="car-btn car-next" aria-label="Næste" aria-controls="car-1"><span aria-hidden="true">›</span></button></div><div class="car-bar"><div class="car-dots"><button type="button" class="car-dot" aria-label="Vis 1 af 2" aria-controls="car-1" aria-current="true"></button><button type="button" class="car-dot" aria-label="Vis 2 af 2" aria-controls="car-1" aria-current="false"></button></div><span class="car-count" aria-live="polite">1/2</span></div></section>
+<div class="body"><p>SpaceX gennemførte tirsdag kl. 20.45 dansk tid (19.45 UTC) den første fulde genindvinding af en hel <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">kredsløbsraket<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>kredsløbsraket</strong> En raket med kraft nok til at sende satellitter eller rumskibe helt i kredsløb om Jorden – i modsætning til mindre testraketter. Her har SpaceX for første gang reddet både første og andet trin i samme opsendelse.</span></span> nogensinde, da opsendelsestårnets mekaniske arme ved Starbase i Texas greb selve Starship-rumskibet efter 22,5 timer i rummet. Under missionen Starship Flight 16, der blev opsendt mandag fra Pad 2, tilbagelagde rumskibet 14 kredsløb om Jorden og satte 24 Starlink V3-satellitter i kredsløb, før det vendte tilbage gennem atmosfæren.</p><p>Allerede få minutter efter mandagens opsendelse blev den 23 etager høje Super Heavy V3-booster grebet af det samme tårns »spisepinde«, hvorefter mandskabet flyttede boosteren væk fra rampen i løbet af natten for at gøre plads til rumskibets retur. Med dobbelt-fangsten har SpaceX for første gang landet alle dele af en kredsløbsraket på én og samme flyvning.</p></div>
+<p class="src">Kilde: Ars Technica · <a href="https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.spacex.com/launches/starship-flight-16/" rel="noopener">SpaceX – Starship Flight 16</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-verden">Verden</span></div><h2>Mellemøsten eskalerer: Houthier angriber saudiske olieanlæg efter luftangreb i Yemen – olieprisen stiger over 3 procent</h2><p class="sum">Mindst 19 civile meldes dræbt i en lejr ved Sanaa, og houthierne svarer igen mod mål hos Aramco og i Jizan.</p>
+<div class="body"><p>Den iranskstøttede houthi-bevægelse i Yemen giver Saudi-Arabien skylden for et luftangreb mod en lejr uden for hovedstaden Sanaa, som ifølge bevægelsen dræbte mindst 19 civile – heriblandt 12 børn – og sårede 35. Lejren husede medlemmer af den fattige minoritetsgruppe muhamasheen.</p><p>Som gengældelse oplyste houthiernes militære talsmand Yahya Saree, at gruppen tirsdag har gennemført tre angreb inde i Saudi-Arabien mod gasanlægget i Uthmaniyah, olieselskabet Aramco i Riyadh og havnen i Jizan, hvor havnefaciliteter angiveligt fik betydelige skader. Den saudisk-ledede koalition oplyste tidligere, at luftforsvaret havde opsnappet en drone, mens <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">Brent-olieprisen<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>Brent-olieprisen</strong> Den vigtigste internationale referencepris for råolie, som prissætter størstedelen af verdens oliehandel. Stigningen på over 3 procent til over 93 dollar pr. tønde afspejler markedets frygt for forstyrrelser i olieforsyningen fra Mellemøsten.</span></span> tirsdag steg over 3 procent til mere end 93 dollar pr. tønde.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/world/2026/dec/23/yemens-houthis-blame-saudi-strike-oil-prices-rise" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Australien lukker offentlige onlinetjenester ned over julen midt i bølge af cyberangreb</h2><p class="sum">Selskabsstyrelsen ASIC lukker sine portaler frem til 4. januar, mens hackere også har stjålet bloddonorers helbredsdata.</p>
+<div class="body"><p>Flere australske myndigheder trækker stikket på deres onlinetjenester hen over julen efter en kraftig bølge af cyberangreb i december. Den australske selskabs- og børstilsynsmyndighed ASIC meddelte, at dens onlineportaler og virksomhedsregister lukkes ned med kort varsel og først genåbner 4. januar, efter at landets cybersikkerhedstjeneste i sidste uge opfordrede store aktører til at koble ikke-kritiske systemer fra internettet.</p><p>Onsdag afslørede Australiens ældste medicinske forskningsinstitut, Walter and Eliza Hall Institute i Melbourne, desuden et databrud, hvor hackere kopierede oplysninger om frivillige bloddonorers sygdomme, medicin, navne og kontaktoplysninger. Det sker få dage efter et angreb mod statsinstitutionen State Trustees Victoria, hvor borgeres bankoplysninger blev kompromitteret.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-inv">Investering</span></div><h2>Anthropic faldt 7,2 procent og Nvidia 4,6 procent tirsdag efter chip-eksportlov og nedgradering</h2><p class="sum">Chip- og AI-aktier trak Nasdaq ned tirsdag, efter Kongressen vedtog strammere eksportregler og S&amp;P nedgraderede Nvidia.</p>
+<div class="body"><p>Amerikanske AI- og chipaktier fik en hård tirsdag på Wall Street efter Kongressens vedtagelse af skærpede regler for eksport af AI-chips og en nedgradering af Nvidias <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">kreditvurdering<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>kreditvurdering</strong> En karakter fra et vurderingsbureau som S&amp;P, der viser hvor sikkert det vurderes at være at låne penge til et selskab. Et fald fra AA til AA- er stadig høj kreditværdighed, men signalerer øget risiko og kan gøre lån dyrere for Nvidia.</span></span> fra AA til AA- hos S&amp;P. Anthropic-aktien (ANT) lukkede tirsdag i 137,85 dollar – et fald på 7,17 procent fra mandagens lukkekurs på 148,50 dollar – mens Nvidia (NVDA) faldt 4,60 procent til 134,93 dollar (ned fra 141,44 dollar mandag).</p><p>Nedturen trak hele teknologiindekset <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-2" aria-describedby="term-4-2">Nasdaq Composite<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-2" role="tooltip"><strong>Nasdaq Composite</strong> Et bredt amerikansk aktieindeks med overvægt af teknologi- og vækstselskaber. Faldet på 1,08 procent tirsdag viser, at salget af chip- og AI-aktier trak hele tech-sektoren ned.</span></span> ned med 1,08 procent til 24.745,98, mens S&amp;P 500 faldt 0,42 procent til 7.318,07. Intel (INTC) lukkede tirsdag 3,94 procent lavere i 56,87 dollar, selv om Reuters samme dag kunne berette, at Intel har sikret sig store kinesiske AI-chipordrer i takt med Nvidias modvind.</p></div>
+<p class="src">Kilde: The Motley Fool · <a href="https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.marketwatch.com/story/u-s-stocks-fall-as-ai-war-worries-return-34cc8b86" rel="noopener">MarketWatch – U.S. Stocks Fall</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-ai">AI &amp; tech</span></div><h2>USA&#x27;s største elnet-vagthund slår alarm: Stop tilslutning af nye datacentre nu</h2><p class="sum">Elnettet PJM mangler 16,3 <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">gigawatt<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>gigawatt</strong> En enhed for elektrisk effekt svarende til en milliard watt – omtrent produktionen fra et stort atomkraftværk. Et underskud på 16,3 gigawatt svarer til strømforbruget i mange millioner husstande i spidsbelastningen.</span></span> i strømkapacitet til 2029, og vagthunden kalder underskuddet selvforskyldt.</p>
+<div class="body"><p>Den uafhængige markedsvagthund Monitoring Analytics for USA&#x27;s største elnet, PJM Interconnection, opfordrer nu til et øjeblikkeligt stop for tilslutning af nye datacentre. Advarslen kommer, efter at PJM i sin seneste <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">kapacitetsauktion<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>kapacitetsauktion</strong> En auktion, hvor elnetselskabet på forhånd køber garanti for, at kraftværker kan levere nok strøm i fremtidige spidsbelastninger. Her lykkedes det ikke PJM at skaffe de lovede mængder frem mod juni 2029.</span></span> for året fra juni 2029 manglede 16,3 gigawatt i forhold til den forventede spidsbelastning.</p><p>Ifølge Monitoring Analytics-chef Joseph Bowring er underskuddet »et forudsigeligt, selvforskyldt sår«, der direkte skyldes, at store datacentre bliver koblet på elnettet, uden at der er tilstrækkelig ny strømproduktion klar til at forsyne dem sikkert. Udmeldingen understreger, at adgangen til strøm er ved at blive den hårdeste fysiske flaskehals for udbygningen af AI-infrastruktur i USA.</p></div>
+<p class="src">Kilde: Investing.com (Bloomberg) · <a href="https://www.investing.com/news/stock-market-news/pjm-grid-watchdog-urges-halt-to-new-data-center-connections-bloomberg-reports-93CH-5101776" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Claude får 3D-design og gemte logins – men ny datalagring på Opus 5.6 skaber uro blandt erhvervskunder</h2><p class="sum">Anthropic lancerer Claude 3D Builds med fysisk simulering og gemte logins i beta, mens erhvervskunder møder skærpede regler for datalagring.</p>
+<section class="car" aria-roledescription="karrusel" aria-label="Billeder og video: Claude får 3D-design og gemte logins – men ny datalagring på Opus 5.6 skaber uro blandt erhvervskunder"><div class="car-track" id="car-6" tabindex="0" aria-label="Brug piletasterne for at bladre"><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="1 af 2"><div class="car-frame x" data-x="&lt;blockquote class=&quot;twitter-tweet&quot; data-media-max-width=&quot;560&quot; data-dnt=&quot;true&quot;&gt;&lt;a href=&quot;https://x.com/claudeai/status/2135497794446372898&quot;&gt;Video på X&lt;/a&gt;&lt;/blockquote&gt;"><blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true"><a href="https://x.com/claudeai/status/2135497794446372898">Video på X</a></blockquote></div><figcaption>Demo af Claude 3D Builds: et mekanisk legetøj designet og simuleret direkte i Claude. · Video: Claude på X</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="2 af 2"><div class="car-frame"><img src="../img/2026-12-23/claude-3d.jpg" alt="Claude 3D Builds – 3D-model designet og simuleret i Claude" loading="lazy" decoding="async" width="2400" height="1260"></div><figcaption>Claude 3D Builds lader brugere generere, simulere og eksportere 3D-modeller til print eller CAD. · Billede: Anthropic</figcaption></figure></div><div class="car-nav"><button type="button" class="car-btn car-prev" aria-label="Forrige" aria-controls="car-6" disabled><span aria-hidden="true">‹</span></button><button type="button" class="car-btn car-next" aria-label="Næste" aria-controls="car-6"><span aria-hidden="true">›</span></button></div><div class="car-bar"><div class="car-dots"><button type="button" class="car-dot" aria-label="Vis 1 af 2" aria-controls="car-6" aria-current="true"></button><button type="button" class="car-dot" aria-label="Vis 2 af 2" aria-controls="car-6" aria-current="false"></button></div><span class="car-count" aria-live="polite">1/2</span></div></section>
+<div class="body"><p>Anthropic har i denne uge åbnet for Claude 3D Builds i beta på Pro-, Max- og Ultra-abonnementer: Brugere kan beskrive en fysisk genstand eller uploade en skitse, hvorefter Claude bygger en 3D-model, simulerer og stresstester den og eksporterer filer (STL, 3MF eller STEP) klar til 3D-print eller <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-1" aria-describedby="term-6-1">CAD<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-1" role="tooltip"><strong>CAD</strong> Forkortelse for Computer-Aided Design – professionelle tegneprogrammer til at konstruere fysiske emner og maskindele. Med STEP-eksport kan modeller fra Claude åbnes og viderebearbejdes direkte i almindelig CAD-software.</span></span>-programmer. Samtidig tester Anthropic gemte logins i beta i USA på Mac og iOS, så Claude – som udgangspunkt med brugerens godkendelse fra gang til gang – selv kan logge ind på websites under en opgave.</p><p>Parallelt har Anthropic skabt debat blandt erhvervs- og API-kunder ved at kræve datalagring som standard på den nye Claude Opus 5.6 for at opdage avancerede angreb fordelt over flere sessioner. <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-2" aria-describedby="term-6-2">Zero Data Retention<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-2" role="tooltip"><strong>Zero Data Retention</strong> En aftale om, at en AI-udbyder sletter prompts og svar med det samme efter behandlingen uden at gemme dem i logfiler. På Opus 5.6 kræver det nu en særskilt enterprise-aftale med Anthropic.</span></span> på Opus 5.6 er nu forbeholdt enterprise-kunder med en direkte aftale, mens forbrugerabonnementer som Free, Pro, Max, Ultra og Claude Code ifølge Anthropic ikke ændres.</p></div>
+<p class="src">Kilde: Claude by Anthropic · <a href="https://claude.com/changelog/design-3d-parts-in-claude" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://claude.com/changelog/claude-opus-5-6-data-retention" rel="noopener">Anthropic – Opus 5.6 og datalagring</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-inv">Investering</span></div><h2>Bitcoin hopper 8 procent efter Anthropic-forskning dæmper frygt for kvante-angreb</h2><p class="sum">Ny forskning fra Anthropic vurderer, at kvantecomputere ikke udgør en umiddelbar trussel mod Bitcoins kryptering.</p>
+<div class="body"><p>Bitcoin steg tirsdag aften 8 procent til 48.411,44 dollar ifølge Coin Metrics, efter at Anthropic offentliggjorde et forskningsarbejde på GitHub, som konkluderer, at kvantecomputere ikke udgør en akut trussel mod den <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">kryptografi<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>kryptografi</strong> Matematiske krypteringsmetoder, der sikrer, at kun ejeren af en digital nøgle kan flytte penge på Bitcoin-netværket. Frygten på markedet har været, at fremtidige kvantecomputere kunne knække disse nøgler.</span></span>, der beskytter Bitcoin-netværket. I eftermarkedet steg børsnoterede bitcoin-selskaber som Strategy og Strive henholdsvis 4 og 5 procent.</p><p>Verdens største kryptovaluta har i flere uger ligget under 50.000 dollar, efter at efterretningstjenester i begyndelsen af december advarede om, at fremskridt inden for AI og kvanteteknologi på sigt kan true eksisterende kryptering. Tidligere på måneden gav en lignende rapport fra Google Quantum AI og svenske KTH et tilsvarende løft til kursen.</p></div>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-egne">Musik</span></div><h2>Deezer aktiverer AI-musikfilter: Brugere kan nu fjerne AI-sange med ét klik</h2><p class="sum">Streamingtjenesten giver lytterne en knap til helt at frasortere automatisk opdagede AI-numre i appen.</p>
+<div class="body"><p>Musikstreamingtjenesten Deezer har nu aktiveret sit AI-musikfilter, så brugere med et enkelt klik kan skjule alle numre, som tjenestens system automatisk identificerer som AI-genererede. Siden januar 2025 har Deezer allerede holdt AI-musik ude af sine algoritmiske anbefalinger, men med den nye indstilling kan lytterne selv udelukke numrene på tværs af appen.</p><p>Ifølge topchef Alexis Lanternier er tiltaget et svar på »den voksende strøm af AI-slop«, der rammer streamingplatforme og øger risikoen for streamingsvindel. Deezer har brugt sit eget detektionsværktøj siden december 2024 og oplyser, at systemet har tæt på nul falske positiver.</p></div>
+<p class="src">Kilde: Deezer Newsroom · <a href="https://newsroom-deezer.com/2026/12/deezer-activates-ai-music-filter/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>USA&#x27;s forbrugerstyrelse FTC sagsøger Roblox og topchefen – oven i over 200 andre søgsmål</h2><p class="sum">Myndighederne anklager spilplatformen og topchef David Baszucki for at vildlede forældre om børns sikkerhed.</p>
+<div class="body"><p>Den amerikanske forbruger- og konkurrencemyndighed <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-1" aria-describedby="term-9-1">FTC<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-1" role="tooltip"><strong>FTC</strong> Federal Trade Commission – USA&#x27;s føderale forbruger- og konkurrencemyndighed, som kan udstede milliardbøder og tvinge tech-selskaber til at ændre deres produkter.</span></span> har sammen med delstaterne Pennsylvania og Utah lagt sag an mod spil- og creatorplatformen Roblox samt selskabets topchef David Baszucki. Stævningen anklager platformen for ikke at beskytte børn og unge mod krænkelser, for at vildlede forældre om sikkerhedsværktøjer og for at overtræde den amerikanske børneprivatlivslov <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-2" aria-describedby="term-9-2">COPPA<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-2" role="tooltip"><strong>COPPA</strong> Children&#x27;s Online Privacy Protection Act – en amerikansk lov, der stiller strenge krav til forældresamtykke og databeskyttelse på onlinetjenester rettet mod børn under 13 år.</span></span>.</p><p>Søgsmålet lander oven i mere end 200 allerede anlagte sager mod Roblox om børnesikkerhed. At myndighederne også navngiver topchefen personligt i stævningen, øger det juridiske og politiske pres på en af verdens største platforme for unge brugere og spilskabere.</p></div>
+<p class="src">Kilde: Tubefilter · <a href="https://www.tubefilter.com/2026/12/22/roblox-ftc-lawsuit-child-safety/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Soloudvikler rammer 10.000 dollar på tre uger ved at sælge »Agent Skills« til Claude Code og Cursor</h2><p class="sum">Det nye bibliotek Skillry har nået 344 betalende abonnenter og 3.396 dollar i <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-10-1" aria-describedby="term-10-1">MRR<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-10-1" role="tooltip"><strong>MRR</strong> Monthly Recurring Revenue – den faste, månedlige abonnementsomsætning. Her betyder 3.396 dollar i MRR, at Skillrys 344 aktive abonnementer i snit indbringer knap 10 dollar om måneden pr. bruger.</span></span> kort efter lanceringen.</p>
+<div class="body"><p>Den uafhængige udvikler bag X-profilen @yihui_indie har på bare tre uger rundet 10.289 dollar i samlet omsætning med produktet Skillry – et betalt bibliotek af færdige »Agent Skills« til AI-kodningsværktøjer som Claude Code, Codex og Cursor. Ifølge udviklerens Stripe-verificerede tal på TrustMRR ligger tjenesten nu på 3.396 dollar i MRR fordelt på 344 aktive abonnementer.</p><p>Brugere kan på forhånd se eksempler på resultater – eksempelvis websites, præsentationer, billeder og videoer – og derefter installere den enkelte skill direkte via web eller <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-10-2" aria-describedby="term-10-2">CLI<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-10-2" role="tooltip"><strong>CLI</strong> Command-Line Interface – et tekstbaseret kommandoværktøj i terminalen, som udviklere bruger til hurtigt at installere udvidelser og køre kommandoer uden at klikke rundt i en brugerflade.</span></span>. Salget er et tidligt eksempel på et selvstændigt marked for færdigpakkede arbejdsgange oven på AI-kodningsagenter.</p></div>
+<p class="src">Kilde: AGI Hunt · <a href="https://agihunt.info/p/1a162be569f869f5f2547df5809" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-godt">Vildt</span></div><h2>Forskere sætter verdensrekord i superledning ved minus 3 grader Celsius</h2><p class="sum">Under ekstremt tryk leder et nyt materiale strøm helt uden modstand ved en temperatur som på en almindelig vinterdag.</p>
+<figure class="fig"><img src="../img/2026-12-23/superconductor.jpg" alt="Superledende materiale af lanthan, scandium og brint klemt mellem to diamanter under højt tryk" loading="lazy" decoding="async" width="1440" height="811"><figcaption>Materialet af lanthan, scandium og brint krystalklemt under ekstremt tryk mellem to diamanter. · Billede: Xiaoli Huang via Science News</figcaption></figure>
+<div class="body"><p>Forskere fra Jilin University i Kina samt et tysk forskerhold har sat en ny temperaturrekord for <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-1" aria-describedby="term-11-1">superledning<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-1" role="tooltip"><strong>superledning</strong> Et fysisk fænomen, hvor elektrisk strøm løber gennem et materiale med absolut nul modstand og intet energitab. Normalt kræver det ekstrem kulde langt under frysepunktet, men her lykkedes det ved minus 3 grader Celsius.</span></span> ved omkring 270 kelvin – svarende til cirka minus 3 grader Celsius. Rekorden blev opnået med en kemisk forbindelse af lanthan, scandium og brint (LaSc₂H₂₄), som leder elektrisk strøm helt uden elektrisk modstand.</p><p>Hagen er fortsat, at materialet skal presses sammen under ekstremt højt tryk mellem to diamanter for at virke, så der er stadig langt til praktiske elkabler eller computere ved normalt lufttryk. Men resultatet bringer fysikerne helt tæt på vands frysepunkt og et skridt nærmere drømmen om superledere ved stuetemperatur.</p></div>
+<p class="src">Kilde: Science News · <a href="https://www.sciencenews.org/article/superconductor-zero-degrees-celsius" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.nature.com/articles/d41586-026-04102-y" rel="noopener">Nature – Superconductors achieve temperature milestone</a></li></ul>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-godt">Sjovt</span></div><h2>Nationalmuseet betalte en healer for at fjerne ånder efter flere uheld</h2><p class="sum">Direktør Rane Willerslev godkendte en åndeuddrivelse i Prinsens Palæ efter en knust glasmontre og et fald fra en stige.</p>
+<div class="body"><p>Op til premieren på udstillingen »Ukendt land« om opdagelsesrejsende godkendte Nationalmuseets direktør Rane Willerslev at betale en healer fra Slagelse for at rense lokalerne for onde ånder, afslører Berlingske og DR. Ideen kom ifølge museets vicedirektør fra medarbejdere, efter at en glasmontre gik i stykker, en ansat blev syg, en anden faldt ned fra en stige og en tredje slog sin finger.</p><p>Healeren Jan Lønning Petersen fortæller til Berlingske, at han skulle sende ånderne »videre til den anden side«, og at han efter eget udsagn mødte åndelig aktivitet fra en grønlænder og to ånder fra Afrika. Sagen har udløst kraftig kritik fra blandt andre konservatives Niels Peder Ravn, der i P1 Morgen bemærkede, at fald fra stiger nok snarere handler om arbejdsmiljø end om det åndelige liv.</p></div>
+<p class="src">Kilde: DR Nyheder · <a href="https://www.dr.dk/nyheder/kultur/nationalmuseet-betalte-en-healer-fjerne-aander-efter-flere-uheld" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="radar" id="radar"><h2>Iværksætter-radar</h2><p class="lede">Nye projekter fra iværksættere, du følger – når de har kørt et par dage.</p>
+<div class="rcard" id="radar1"><div class="kick"><span class="tag t-ivk">Martin Thorborg</span></div><h3><a href="https://www.erhverv.dk/" rel="noopener">Erhverv.dk (AI-drevet erhvervsmedie)</a></h3><dl>
+<dt>Hvad er det?</dt><dd>Et nyt dansk erhvervsmedie rettet mod ejere af små og mellemstore virksomheder med portrætter af virksomhedsejere, egne artikler og nyhedsresuméer på erhverv.dk.</dd>
+<dt>Hvorfor?</dt><dd>Martin Buch Thorborg har ejet domænet erhverv.dk i næsten 30 år og mener, at der siden Erhvervsbladet lukkede har manglet et medie om hverdagen for mindre virksomhedsejere frem for børsnoterede koncerner og aktiekurser.</dd>
+<dt>Hvordan virker og bygges det?</dt><dd>Otte AI-journalister med hver sit fagområde (bl.a. marketing, salg, finansiering, værktøjer/AI, skat og iværksætteri) interviewer virksomhedsejere over nettet eller telefon, mens en virtuel redaktør (»Bent«) tjekker artiklerne op mod god presseskik. Kilderne får 24 timer til citattjek, og Thorborg er ansvarshavende redaktør.</dd>
+<dt>Forretningsmodel og pris</dt><dd>Gratis at læse og annoncefinansieret – bl.a. med topbanner fra Dinero samt rubrikannoncer for virksomheder til salg, kapital, investorer, kompagnoner og job.</dd>
+<dt>Tidlig trækkraft</dt><dd>Netop lanceret i december 2026; der er endnu ikke offentliggjort læser- eller omsætningstal.</dd>
+</dl>
+<p class="src">Kilde: <a href="https://www.erhverv.dk/artikler/derfor-har-jeg-lavet-erhverv-dk/" rel="noopener">Erhverv.dk – Derfor har jeg lavet Erhverv.dk</a></p>
+</div>
+</section>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://www.sciencenews.org/" rel="noopener">Science News</a> – Uafhængigt videnskabsmedie med korte, faktatjekkede artikler om fysik, biologi, rumfart og teknologi.</li>
+<li><a href="https://agihunt.info/" rel="noopener">AGI Hunt</a> – Dagligt overblik over nye AI-produkter, soloudviklere og verificerede omsætningstal fra indiemarkedet.</li>
+<li><a href="https://spaceflightnow.com/" rel="noopener">Spaceflight Now</a> – Specialiseret rumfartsmedie med live-dækning, opsendelseskalender og tekniske gennemgange af raketmissioner.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 57</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var cs=document.querySelectorAll('.car');if(!cs.length)return;
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+function load(sl){if(!sl||sl.dataset.ld)return;sl.dataset.ld='1';sl.querySelectorAll('[data-src]').forEach(function(m){m.setAttribute('src',m.getAttribute('data-src'));m.removeAttribute('data-src');});
+ sl.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager';});}
+function pause(sl){if(!sl)return;
+ sl.querySelectorAll('iframe.yt').forEach(function(f){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*');}catch(_){}});
+ sl.querySelectorAll('video').forEach(function(v){try{v.pause();}catch(_){}});
+ sl.querySelectorAll('.car-frame.x[data-x]').forEach(function(f){if(f.querySelector('iframe')){f.innerHTML=f.getAttribute('data-x');if(window.twttr&&twttr.widgets)twttr.widgets.load(f);}});}
+cs.forEach(function(c){var t=c.querySelector('.car-track'),ss=[].slice.call(t.querySelectorAll('.car-slide')),n=ss.length,cur=-1,raf=0;
+ var cnt=c.querySelector('.car-count'),ds=[].slice.call(c.querySelectorAll('.car-dot')),pv=c.querySelector('.car-prev'),nx=c.querySelector('.car-next');
+ function set(i){i=Math.max(0,Math.min(n-1,i));if(i===cur)return;if(cur>=0)pause(ss[cur]);cur=i;load(ss[i]);load(ss[i+1]);
+  if(cnt)cnt.textContent=(i+1)+'/'+n;ds.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
+  if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===n-1;
+  ss.forEach(function(s,k){var off=k!==i;s.setAttribute('aria-hidden',off?'true':'false');if('inert' in s)s.inert=off;});}
+ function go(i){i=Math.max(0,Math.min(n-1,i));load(ss[i]);t.scrollTo({left:ss[i].offsetLeft,behavior:RM.matches?'auto':'smooth'});set(i);}
+ t.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;set(Math.round(t.scrollLeft/(t.clientWidth||1)));});},{passive:true});
+ if(pv)pv.addEventListener('click',function(){go(cur-1);});if(nx)nx.addEventListener('click',function(){go(cur+1);});
+ ds.forEach(function(d,k){d.addEventListener('click',function(){go(k);});});
+ c.addEventListener('keydown',function(ev){if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur-1);}else if(ev.key==='ArrowRight'){ev.preventDefault();go(cur+1);}
+  else if(ev.key==='Home'&&ev.target===t){ev.preventDefault();go(0);}else if(ev.key==='End'&&ev.target===t){ev.preventDefault();go(n-1);}});
+ addEventListener('resize',function(){if(cur>=0)t.scrollLeft=ss[cur].offsetLeft;});
+ set(0);
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load(ss[1]);io.disconnect();}},{rootMargin:'300px 0px'});io.observe(c);}
+ else load(ss[1]);
+});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cs.forEach(function(c){c.querySelectorAll('.car-slide').forEach(pause);});});
+})();</script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
