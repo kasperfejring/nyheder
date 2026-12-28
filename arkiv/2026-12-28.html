@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · mandag 28. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">mandag 28. december 2026</div></header>
+<div class="layout">
+<p class="intro">Donald Trump vil alligevel ikke underskrive Kongressens lov om skrappere eksportkontrol med AI-chips, og Singapore har som det første land rejst sigtelse mod Megaspeed i Nvidia-skandalen. Israel har fulgt drabet på Hizbollahs militære chef op med en bølge af luftangreb i det østlige Libanon, Trump siger, at USA »har en chance for at befri Cuba«, og Ukraine har for første gang ramt et mål i Rusland udelukkende med egne missiler. OpenAI hævder nu at have bevist hele Birch og Swinnerton-Dyer-formodningen, Anthropic har slukket en skjult enhedskontrol i Claude Desktop, og YouTubes nye beskedfunktion kan afsløre, hvem der har delt et link. Til sidst: Beau Greaves er den første kvinde nogensinde i ottendedelsfinalerne ved VM i dart.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 12 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Trump vender på en tallerken: Vil ikke underskrive loven om skrappere kontrol med AI-chips til Kina</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Israel bomber Hizbollah-mål i Bekaa-dalen dagen efter drabet på gruppens militære chef</span><span class="t">Verden</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Trump: »Vi har en chance for at befri Cuba« – Caribiske lande tilbyder at mægle</span><span class="t">Verden</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Singapore rejser som det første land sigtelse mod Megaspeed i Nvidia-chipskandalen</span><span class="t">Investering</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Ukraine rammer for første gang mål i Rusland udelukkende med egne krydsermissiler og ballistiske missiler</span><span class="t">Verden</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Serbiens studenterbevægelse vinder præsidentvalget: Saičić får over 80 procent af stemmerne</span><span class="t">Verden</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">OpenAI hævder nu at have bevist hele Birch og Swinnerton-Dyer-formodningen – en uafhængig computerkontrol er i gang</span><span class="t">Spændende</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Anthropic slukker skjult enhedskontrol i Claude Desktop efter brugerstorm: »Det var en test«</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Claude Codes skaber har ikke læst hver kodeændring »i et stykke tid« – og giver 12 råd om at give Claude større opgaver</span><span class="t">AI-kodning</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">YouTubes nye beskedfunktion kan afsløre, hvem der har delt et link – og den er slået til som standard</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">Alibabas nye AI-musikmodel kan efterligne en sangers stemme – inklusive accent</span><span class="t">Musik</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">Beau Greaves skriver historie som første kvinde i ottendedelsfinalerne ved VM i dart</span><span class="t">Spændende</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-28" data-total="12" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Trump vender på en tallerken: Vil ikke underskrive loven om skrappere kontrol med AI-chips til Kina</h2><p class="sum">Præsidenten kalder loven »fjendtlig og fornærmende« over for Kina og lader den træde i kraft uden sin underskrift – tre dage efter, at han sagde, han ville skrive under.</p>
+<div class="body"><p>USA&#x27;s præsident, Donald Trump, meddelte søndag på Truth Social, at han ikke vil underskrive Kongressens nye lov om skrappere <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">eksportkontrol<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>eksportkontrol</strong> Regler for, hvilke varer og hvilken teknologi der må sælges til andre lande. Her handler det om at begrænse salget af avancerede chipmaskiner til Kina.</span></span> med AI-chips og udstyr til chipproduktion. Han kaldte loven »ikke nødvendig« og skrev, at den vil gøre »alvorlig skade« på forholdet til Kina. »Jeg vil lade denne misforståede lovgivning gå videre, men vil ikke underskrive den, fordi den er så dårlig og farlig for vores land og dets nationale sikkerhed,« skrev han.</p><p>Det er en kovending fra torsdag, hvor Trump i et interview med NBC sagde, at han ville underskrive loven. Ifølge Axios sendte Trump over julen også en besked til republikanerne i Kongressen om, at de nye regler »bogstaveligt talt kan ende i tredje verdenskrig«, og at et kinesisk angreb på Taiwan nu er »uundgåeligt«. Trump advarede desuden om en bredere handelskrig, hvor Kina kunne droppe løfter om at købe amerikanske landbrugsvarer som soja og majs.</p><p>Export Controls Modernization Act blev vedtaget enstemmigt i både Senatet og Repræsentanternes Hus, hvor afstemningen 21. december endte 331-0 – et flertal, der kan tilsidesætte et <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-2" aria-describedby="term-1-2">veto<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-2" role="tooltip"><strong>veto</strong> Når en præsident afviser en lov, Kongressen har vedtaget. Et veto kan tilsidesættes, hvis to tredjedele af begge kamre stemmer for loven igen – og 331-0 i Repræsentanternes Hus er langt over den grænse.</span></span>. Loven samler fem lovforslag, der begrænser salget af udstyr til chipproduktion til Kina og andre lande, USA betragter som modstandere, og beder allierede om at gøre det samme. Ifølge TechCrunch bliver loven til lov, medmindre Trump nedlægger veto inden årets udgang. Kina har kaldt loven »afskyelig« og varslet »resolutte modforanstaltninger«, mens EU og Japan har kritiseret, at den griber ind i deres egen eksportkontrol. Europas mest værdifulde selskab, ASML, siger, at loven kan forværre manglen på chips.</p></div>
+<p class="src">Kilde: BBC News · <a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/" rel="noopener">TechCrunch</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-verden">Verden</span></div><h2>Israel bomber Hizbollah-mål i Bekaa-dalen dagen efter drabet på gruppens militære chef</h2><p class="sum">En bølge af luftangreb ramte blandt andet landsbyen Nabi Chit efter Israels første evakueringsvarsel i Libanon siden september.</p>
+<div class="body"><p>Israel gennemførte søndag en bølge af luftangreb i den østlige Bekaa-dal i Libanon, et kerneland for Hizbollah, dagen efter at et israelsk angreb syd for Beirut dræbte gruppens militære chef, Abu Issa. To luftangreb ramte en bygning i landsbyen Nabi Chit, efter at det israelske militær havde udsendt et evakueringsvarsel – det første i Libanon siden begyndelsen af september – og bedt beboere holde sig mindst 300 meter væk fra det, Israel kalder Hizbollah-faciliteter.</p><p>Ifølge israelske militærfolk var målene blandt andet et våbenlager og dele af et militært anlæg, som tidligere blev brugt til missilproduktion. Al Jazeeras reporter i Nabi Chit sagde, at bygningen blev »fuldstændig ødelagt« af tre missiler, at flere fra civilforsvaret blev såret, og at omkringliggende huse blev beskadiget. Ifølge reporteren har tidligere angreb i området været begrænset til øde højdedrag, mens søndagens angreb ramte selve byen.</p><p>Libanons præsident, Joseph Aoun, kaldte weekendens angreb »en farlig eskalering og en åbenlys krænkelse af Libanons suverænitet«. Ved Abu Issas begravelse i Beirut sagde lederen af Hizbollahs eksekutivråd, Ali Damous, at drabet »åbner en ny fase« præget af amerikansk-israelsk eskalering. Samtidig har Hizbollah-tilhængere i næsten en måned blokeret veje i Beirut i protest mod regeringens forsøg på at samle våbnene hos staten.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander" rel="noopener">Al Jazeera</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-verden">Verden</span></div><h2>Trump: »Vi har en chance for at befri Cuba« – Caribiske lande tilbyder at mægle</h2><p class="sum">Trump hævder, at Cuba bygger flere droner og missiler, mens det caribiske fællesskab Caricom tilbyder at stå for samtaler mellem USA og Cuba.</p>
+<div class="body"><p>Donald Trump sagde søndag i en 20 minutter lang telefonsamtale med en korrespondent fra Fox News, at »vi har en chance for at befri Cuba«, oplyste korrespondenten Trey Yingst. Ifølge Yingst hævdede Trump, at Cuba bygger flere droner og missiler, og at han ikke er glad for det.</p><p>Tidligere søndag tilbød det caribiske fællesskab Caricom, som samler 23 lande og territorier i regionen, at mægle mellem USA og Cuba. Caricom skrev, at det »står klar til at gå i dialog« med begge regeringer for at mindske spændingerne, afværge en militær konfrontation og lette den humanitære situation. Trinidad og Tobago, hvis præsident har støttet Trump-regeringen, tog afstand fra udmeldingen.</p><p>Tilbuddet kommer, efter at USA har flyttet militære aktiver til det sydlige Florida og til basen Guantánamo på Cuba. Mere end et dusin amerikanske tankfly blev flyttet til Florida fredag og lørdag ifølge Miami Herald. Lovgivere fra begge partier advarer mod en militær aktion: Den demokratiske mindretalsleder i Repræsentanternes Hus, Hakeem Jeffries, skrev lørdag, at USA »ikke må indlede militæraktion mod Cuba«.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-inv">Investering</span></div><h2>Singapore rejser som det første land sigtelse mod Megaspeed i Nvidia-chipskandalen</h2><p class="sum">It-selskabet er sigtet for to forhold efter <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">hvidvaskloven<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>hvidvaskloven</strong> Lovgivning mod at skjule eller flytte penge og værdier, der stammer fra kriminalitet. Her bruges den om overførsel af servere, som myndighederne mener er skaffet ved kriminel adfærd.</span></span> i en sag om 576 servere med Nvidia-chips til omkring 162 millioner dollar.</p>
+<div class="body"><p>Singapore har mandag rejst strafferetlig sigtelse mod Megaspeed, it-selskabet i centrum af den skandale, der har ramt Nvidia. Selskabet fik to sigtelser efter en lov mod hvidvask af penge og er dermed det første selskab, et land har sigtet i sagen. USA efterforsker også Megaspeed for mistanke om at have hjulpet med at sende Nvidia-chips til Kina i strid med amerikansk eksportkontrol.</p><p>Sigtelserne handler om flytning af udbytte fra kriminalitet ud af Singapore. Ifølge retsdokumenterne skal Megaspeed og firmaet Aperia International i 2024 have konspireret om at overføre computerservere, der var skaffet ved kriminel adfærd. Politiet i Singapore oplyste, at den påståede sammensværgelse gælder ulovlig overførsel af 576 servere med Nvidia-chips til en værdi af omkring 162 millioner dollar til et andet selskab, Superphi, som blev sigtet i november.</p><p>Retten udsatte sagen i otte uger, efter at Megaspeeds advokater sagde, at de havde haft kort tid til at sætte sig ind i sigtelserne. Et dømt selskab kan få en bøde på op til 1 million singaporeanske dollar eller det dobbelte af værdien af udbyttet, hvis det er mere. Politiet oplyste, at Megaspeed er det syvende selskab og sammen med fem enkeltpersoner er sigtet i landets efterforskning af Nvidia-chips. Megaspeed var en lidet kendt virksomhed, indtil det i oktober kom frem, at Nvidias topchef, Jensen Huang, havde haft en affære med en tidligere Megaspeed-chef, som amerikanske myndigheder mistænker for at være kinesisk spion – en påstand, Beijing har afvist.</p></div>
+<p class="src">Kilde: BBC News · <a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.dr.dk/nyheder/seneste/singapore-sigter-selskab-bag-nvidia-skandale-lovovertraedelser" rel="noopener">DR</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-verden">Verden</span></div><h2>Ukraine rammer for første gang mål i Rusland udelukkende med egne krydsermissiler og ballistiske missiler</h2><p class="sum">Angrebet ramte fabrikken Elektrodetal i Karatjev i Brjansk, der leverer elektronik til russiske missiler.</p>
+<div class="body"><p>Ukraines præsident, Volodymyr Zelenskyj, sagde søndag, at Ukraine for første gang har ramt et mål på russisk territorium udelukkende med egne krydsermissiler og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">ballistiske missiler<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>ballistiske missiler</strong> Missiler med raketmotor, der når høje hastigheder, når de falder ned mod målet. Krydsermissiler drives i stedet af jetmotorer og flyver typisk tættere på jorden.</span></span>. Målet var fabrikken Elektrodetal i Karatjev i Brjansk-regionen, omkring 120 kilometer fra Ukraines grænse, som leverer elektronik til russiske missiler. Zelenskyj skrev, at Ukraine dermed har nået sit mål om at tage hjemmelavede ballistiske missiler i operativ brug inden årets udgang.</p><p>Ifølge BBC omfattede angrebet krydsermissilerne FP-5 og Neptun samt de ballistiske missiler Sapsan og det nyudviklede FP-7. Brjansks guvernør, Jegor Kovaltjuk, sagde, at missiler ramte Karatjev, sårede tre personer og beskadigede bygninger og civil infrastruktur. Han nævnte ikke fabrikken.</p><p>Samtidig fortsatte russiske angreb over hele Ukraine, hvor 18 regioner blev ramt siden søndag morgen ifølge landets beredskab. I Kyiv blev én person dræbt, da beboelsesejendomme blev ramt. Zelenskyj sagde, at Rusland den seneste uge har affyret mere end 1.750 angrebsdroner og næsten 1.000 styrede flybomber, og han advarede om mulige »massive« russiske angreb før nytår, hvor den næste af tre korte våbenhviler skal begynde 31. december.</p></div>
+<p class="src">Kilde: BBC News · <a href="https://www.bbc.co.uk/news/articles/cx2447z85m8do" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-verden">Verden</span></div><h2>Serbiens studenterbevægelse vinder præsidentvalget: Saičić får over 80 procent af stemmerne</h2><p class="sum">Den politiske nykommer vinder valget om at efterfølge Aleksandar Vučić, men valgdeltagelsen var kun 33,2 procent.</p>
+<div class="body"><p>Den politiske nykommer Saičić fra studenterbevægelsen har erklæret sig som vinder af Serbiens præsidentvalg. Ifølge studenterlistens egne tal fik han 86,6 procent af stemmerne, mens meningsmålingsinstituttet CRTA opgjorde hans andel til 83,7 procent. Valget skulle finde en efterfølger for den mangeårige nationalistiske leder Aleksandar Vučić, som forlod posten for at stille op ved parlamentsvalget i oktober, hvor han blev væltet af studenterlisten.</p><p>Valgdeltagelsen var 33,2 procent ifølge CRTA – betydeligt lavere end ved parlamentsvalget i oktober. Vučićs parti, SNS, stillede ikke op i protest mod det, han kaldte politisk forfølgelse af partiet. Den afgående indenrigsminister Ivica Dačić fik 9,2 procent, og forretningsmanden Bogoljub Karić fik 4,1 procent.</p><p>»Jeg tror oprigtigt, at alle, der stemte i dag, uanset om de stemte på mig eller en anden kandidat, ønskede et bedre og smukkere Serbien,« sagde Saičić. EU-Kommissionens formand, Ursula von der Leyen, lykønskede ham og skrev, at serberne har bekræftet studenterlistens stærke mandat. Valgkampen var overskygget af eksplosionen på sprængstoffabrikken Prva Iskra i Barič tidligere på måneden, hvor 20 mennesker blev dræbt og 1.800 såret. Serbiens præsident vælges for fem år og har en overvejende ceremoniel rolle, men udpeger premierministre og er øverstbefalende for de væbnede styrker.</p></div>
+<p class="src">Kilde: BBC News · <a href="https://www.bbc.co.uk/news/articles/cw2447qzr0vro" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-godt">Spændende</span></div><h2>OpenAI hævder nu at have bevist hele Birch og Swinnerton-Dyer-formodningen – en uafhængig computerkontrol er i gang</h2><p class="sum">Otte manuskripter på i alt 2.478 sider skal bevise den fulde udgave af et af matematikkens syv <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">Millennium-problemer<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>Millennium-problemer</strong> Syv berømte, uløste matematiske problemer udvalgt af Clay Mathematics Institute i 2000, hver med en præmie på 1 million dollar. Birch og Swinnerton-Dyer-formodningen handler om, hvornår bestemte ligninger har uendeligt mange rationale løsninger.</span></span>, men beviset er ikke fagfællebedømt.</p>
+<div class="body"><p>OpenAI har offentliggjort otte manuskripter, dateret 25. december, som hævder, at en intern AI-model har bevist den fulde Birch og Swinnerton-Dyer-formodning. Det er et af de syv Millennium-problemer, som Clay Mathematics Institute har udlovet en præmie på 1 million dollar for. Den 19. december fremlagde OpenAI et bevis for den svagere del af formodningen, som kun handler om rangen. Den nye udgave omfatter også formlen for den ledende koefficient, som er en del af Clays officielle problemformulering, og gælder for alle abelske varieteter over alle talkroppe – langt mere end de elliptiske kurver i Clays version.</p><p>TechMeasured har talt 2.478 sider i de otte nye PDF-filer. En matematiker i London, Abhishek Saha, kalder fremskridtet »det klareste tegn hidtil på, at der foregår noget RSI-lignende internt« – altså rekursiv selvforbedring, hvor en AI bliver ved med at forbedre sig selv. Han finder det »helt forbløffende«, at der kun gik seks dage fra det svagere til det stærkere bevis, og vurderer, at modellen undervejs udviklede to nye matematiske teorier.</p><p>Beviserne er endnu ikke uafhængigt gennemgået, og Clay fører stadig problemet som uløst. Matematikeren Michael Rubinstein fra University of Waterloo har dog sat en uafhængig kontrol af den medfølgende formalisering i bevisværktøjet <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-2" aria-describedby="term-7-2">Lean<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-2" role="tooltip"><strong>Lean</strong> Et computerprogram, hvor matematiske beviser skrives i et formelt sprog, så computeren kan kontrollere hvert skridt. Her er kontrollen af OpenAIs Lean-bevis 80,2 procent færdig.</span></span> i gang. Mandag kl. 04.43 dansk tid var alle 18.108 moduler oversat uden fejl, og efterkontrollen var 80,2 procent færdig. Kontrollen tester, om Lean-udsagnene følger af Leans tre standardaksiomer; om definitionerne svarer til de matematiske objekter, Clay mener, er en separat opgave for mennesker.</p></div>
+<p class="src">Kilde: The Decoder · <a href="https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/" rel="noopener">Michael Rubinsteins kontrolside</a></li><li><a href="https://techmeasured.com/science/openai-claims-full-birch-swinnerton-dyer-conjecture-2478-pages-what-is-checked" rel="noopener">TechMeasured</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Anthropic slukker skjult enhedskontrol i Claude Desktop efter brugerstorm: »Det var en test«</h2><p class="sum">En kontrol kaldet Umber Finch kunne spørge computeren om hardware-id&#x27;er, sikkerhedsindstillinger og åbne porte – Anthropic siger, at den skulle fange konti, der videresælger adgang til Claude.</p>
+<div class="body"><p>Claude Desktop har indeholdt en skjult <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">enhedskontrol<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>enhedskontrol</strong> En funktion, der indsamler oplysninger om den computer, et program kører på, fx hardware-id&#x27;er, for at genkende enheden. Her brugte Anthropic den ifølge eget udsagn til at finde konti, der videresælger adgang til Claude.</span></span> med navnet Umber Finch, som søndag udløste en storm på X. Et kinesisk opslag, der oplistede kontrollerne, havde omkring 289.000 visninger, og et engelsksproget opslag om, at Anthropic var »taget i at fingeraftrykke kundernes maskiner«, havde omkring 320.000. Nogle brugere kaldte funktionen spyware.</p><p>Ifølge en teknisk rapport fra projektet LiteLoaderCC, der har pakket appen ud, skal kontrollen skelne ægte konti fra falske eller stjålne. I en offline test på Windows stillede den 153 forespørgsler til computeren og byggede en rapport med 136 felter, blandt andet hardware-id&#x27;er, diskkryptering, sikkerhedssoftware og åbne porte. Forfatterne understreger selv, at tallene ikke måler, hvor meget data der blev sendt; i den ene rigtige udveksling, de optog, bad Anthropics server om 26 kontroller. Kontrollen kan også tælle tastetryk i fem sekunder, men gemmer ikke, hvilke taster der trykkes på.</p><p>Addy Osmani, der arbejder på Claude Code hos Anthropic, svarede søndag kl. 20.55 dansk tid på X: »Det var en test på nogle Claude Desktop-konti for at hjælpe os med at fange konto-farme og folk, der videresælger adgang til Claude, hvilket er imod vores politik. Den læste ikke dine chats, og vi har slukket for testen.« Han tilføjede, at Anthropic vil fortælle mere, hvis funktionen bliver en del af selskabets misbrugsforebyggelse. Dermed er det stadig uklart, hvad der blev sendt, hvor længe det gemmes, og hvilke konti der var med i testen.</p></div>
+<p class="src">Kilde: Addy Osmani (Anthropic) på X · <a href="https://x.com/addyosmani/status/2137276318526148657" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://cellcog.ai/blog/is-claude-desktop-spyware-umber-finch/" rel="noopener">CellCog om Umber Finch</a></li></ul>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-kode">AI-kodning</span></div><h2>Claude Codes skaber har ikke læst hver kodeændring »i et stykke tid« – og giver 12 råd om at give Claude større opgaver</h2><p class="sum">Boris Chernys tråd med 12 tips havde 12,5 millioner visninger, og hans hovedbudskab er at beskrive målet frem for hvert enkelt skridt.</p>
+<div class="body"><p>Boris Cherny, der har skabt Anthropics kodningsværktøj Claude Code, har ikke selv læst hver eneste kodeændring »i et stykke tid«. Det skrev han i et svar på X 23. december, efter at en bruger spurgte, om han stadig gjorde det. Spørgsmålet kom under hans tråd med 12 tips til, hvordan han selv bruger værktøjet i dag. Det første opslag havde 12,5 millioner visninger lørdag aften.</p><p>Cherny udfører 95 procent af sit arbejde i Projects, en funktion hvor Claude kan dele en stor opgave mellem flere <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-1" aria-describedby="term-9-1">AI-agenter<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-1" role="tooltip"><strong>AI-agenter</strong> AI-programmer, der selv udfører flere trin af en opgave, fx skriver og tester kode. I Projects kan Claude dele en stor opgave ud mellem flere af dem.</span></span>. Han kører næsten alt i skyen, så arbejdet fortsætter, når hans bærbare er lukket, og bruger auto mode, hvor en anden Claude afgør, om hver kommando er sikker at køre. Hans råd er at beskrive målet og ikke trinnene, som man ville gøre over for en kollega. Han rådede en udvikler til at slette gamle instruktionsfiler og kun tilføje regler igen, hvis Claude bliver ved med at lave de samme fejl. Ét tip har ikke ændret sig på et år: Claude skal have en måde at kontrollere sit eget arbejde på, fx en browser til at teste et website.</p><p>Anthropic oplyser, at omkring en tredjedel af ændringerne i Claude Code og Claude-appsene i begyndelsen af november gik igennem uden menneskelig gennemgang, og at antallet af ændringer, der må rulles tilbage, er faldet til 1,6 pr. 1.000 i oktober fra 4,9 i juni. Det er Anthropics egne tal. Nogle brugere er bekymrede for prisen, fordi Projects bruger planens grænser hurtigere, når flere agenter kører samtidig. Techbloggen SOTAAZ testede to af tipsene i 50 kørsler: Alle gav det rigtige resultat, men en prompt med kun målet kostede under halvt så meget som en med alle trin.</p></div>
+<p class="src">Kilde: The Next Web · <a href="https://thenextweb.com/news/claude-code-creator-boris-cherny-tips-code-changes" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>YouTubes nye beskedfunktion kan afsløre, hvem der har delt et link – og den er slået til som standard</h2><p class="sum">Når et link deles fra YouTube-appen, kan modtageren se afsenderens kanal og skrive direkte til den, medmindre man selv slår indstillingen fra.</p>
+<div class="body"><p>Direkte beskeder vendte tilbage til YouTube tidligere i år, men den nye funktion har en bagside: Den kan afsløre, hvem der har delt et link. Modtagere, der åbner et YouTube-link delt fra appen, ser nu afsenderens YouTube-kanal på skærmen sammen med muligheden for at skrive direkte til vedkommende på YouTube.</p><p>Funktionen er slået til som standard for voksne brugere med adgang til beskeder, og YouTube bruger som udgangspunkt navnet på ens kanal. Derfor kan man dele en video på fx Reddit eller Signal uden at vide, at alle, der klikker, kan se, hvem der har delt linket. Engadget kalder det et »forbløffende indgreb i privatlivet« og peger på, at det kan få alvorlige følger for folk, der har brug for at være anonyme, fx ofre for vold i hjemmet, journalister og whistleblowere.</p><p>Kanaloplysningen vises kun, hvis begge brugere har konti for personer over 18 år, og hvis afsenderen brugte deleknappen i mobilappen på iOS eller Android. Modtageren skal også åbne linket i mobilappen. Links delt fra computer viser ikke afsenderen. Man slår funktionen fra under Privatliv ved at slå »Channel visibility for shared links« fra.</p></div>
+<p class="src">Kilde: Engadget · <a href="https://www.engadget.com/2353644/youtube-messaging-feature-doxxing-risk-change-channel-visibility-setting/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-egne">Musik</span></div><h2>Alibabas nye AI-musikmodel kan efterligne en sangers stemme – inklusive accent</h2><p class="sum">HappyShrimp 2.0 laver sange på op til ti minutter ud fra referenceoptagelser og kan kombinere melodi fra én optagelse med stemme fra en anden.</p>
+<div class="body"><p>Alibaba har udgivet HappyShrimp 2.0, en AI-musikmodel, der efterligner sangstemmer ud fra referenceoptagelser og kan lave sange på op til ti minutter. Ifølge Alibaba fanger modellen både sangteknik, udtale og regionale accenter ud over stemmens klang. Brugere kan kombinere op til tre optagelser, fx ved at tage melodien fra én og stemmen fra en anden, og duetter er også mulige.</p><p>Enkelte tekstlinjer eller dele af en melodi kan ændres med en tekstprompt, mens resten af sangen efter planen forbliver uændret. <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-1" aria-describedby="term-11-1">API<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-1" role="tooltip"><strong>API</strong> En teknisk adgang, som andre programmer kan bruge til at sende opgaver til en tjeneste. Her kan udviklere bestille sange fra HappyShrimp automatisk for 0,2 yuan pr. sang.</span></span>-dokumentationen kræver, at brugerne får tilladelse, før de bruger andres stemmer, sange eller tekster. Hver sang slutter som standard med en hørbar AI-oplysning, men udviklere kan slå den fra. Modellen synger blandt andet på kinesisk, engelsk og koreansk.</p><p>Uden for Kina kan HappyShrimp 2.0 prøves gratis på happyshrimp.ai med op til to referenceoptagelser, og betalte abonnementer starter ved 5 dollar om måneden. Via API&#x27;et koster en sang 0,2 yuan, omkring 3 cent, eller 0,4 yuan med reference-lyd. Konkurrenten Suno lancerede i marts en funktion, hvor betalende abonnenter kan synge med deres egen stemme, og brugerne skal optage en tilfældigt genereret sætning for at bevise, at stemmen er deres. YouTube er ved at lancere et værktøj, der automatisk scanner for AI-kopier af deltagende kunstneres sangstemmer.</p></div>
+<p class="src">Kilde: The Decoder · <a href="https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-godt">Spændende</span></div><h2>Beau Greaves skriver historie som første kvinde i ottendedelsfinalerne ved VM i dart</h2><p class="sum">Den 22-årige englænder slog debutanten Jack Drayton 4-2 og møder nu 2018-mesteren Rob Cross.</p>
+<figure class="fig"><img src="../img/2026-12-28/greaves.jpg" alt="Beau Greaves jubler med knyttede næver efter sin historiske sejr ved VM i dart" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Beau Greaves fejrer sejren, der gør hende til den første kvinde i VM&#x27;s ottendedelsfinaler. · Billede: Press Association via BBC Sport</figcaption></figure>
+<div class="body"><p>Beau Greaves har skrevet historie som den første kvinde, der når ottendedelsfinalerne ved PDC&#x27;s VM i dart. Hun slog turneringsdebutanten Jack Drayton 4-2 søndag i sin tredje sejr i træk ved mesterskabet og er dermed nået længere end nogen anden kvinde.</p><p>I runden før havde hun udlignet Fallon Sherrocks rekord med et stærkt comeback mod Tysklands Gabriel Clemens. De to er de eneste kvinder, der har vundet kampe ved mesterskabet i Alexandra Palace. Greaves har nu tjent 60.000 pund i præmiepenge og ligger foreløbig som nummer 54 i verden. Hun er sikret en plads i top 64 og kan derfor ikke længere deltage i kvindernes serie, hvor hun har vundet 63 af de 100 turneringer, hun har spillet siden 2023.</p><p>Den 22-årige fra Doncaster var bagud 2-1, men vendte kampen. Hun ramte ti 180&#x27;ere, havde et gennemsnit på 98,97 og lukkede 43 procent af sine muligheder for at afslutte et leg. »Jeg er målløs,« sagde hun til Sky Sports. »Jeg har bevist mig selv forkert så mange gange, og det er endnu en gang.« Hun begyndte sin tur med en sejr på 3-0 over James Wade, der har vundet 11 store titler, og kan i kvartfinalen komme til at møde verdensetteren Luke Littler.</p></div>
+<p class="src">Kilde: BBC Sport · <a href="https://www.bbc.co.uk/sport/darts/articles/cvj665rwz70wo" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://thenextweb.com/" rel="noopener">The Next Web</a> – Europæisk teknologimedie med nyheder og analyser om AI, startups og tech-branchen.</li>
+<li><a href="https://www.engadget.com/" rel="noopener">Engadget</a> – Teknologimedie med nyheder, anmeldelser og guides om forbrugerelektronik, apps og platforme som YouTube.</li>
+<li><a href="https://techcrunch.com/" rel="noopener">TechCrunch</a> – Amerikansk teknologimedie med daglig dækning af startups, AI-selskaber og tech-politik.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 62</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
