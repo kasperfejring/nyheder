@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · tirsdag 29. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">tirsdag 29. december 2026</div></header>
+<div class="layout">
+<p class="intro">USA har bombet militære mål i Havana, og Donald Trump siger, at USA »måske går hele vejen« mod Cubas regime, mens verdens ledere kritiserer angrebet. Zelenskyj advarer om et nyt massivt russisk missilangreb før nytårsvåbenhvilen, og Wall Street lagde mandag svagt ud på årets sidste uge. Modreaktionen mod Claude breder sig fra Hacker News til forskningsmiljøer og kinesiske platforme, OpenAI lader dig nu bygge og afprøve iPhone-apps direkte fra telefonen, MrBeast viser, hvad en milliard visninger betaler på YouTube, og den nye Harry Potter-serie har slået HBO&#x27;s seerrekord. Til sidst: en nyfødt dværgflodhest i Virginia.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 9 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">USA bomber militære mål i Havana – Trump: »Vi er ikke færdige«</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Zelenskyj: Rusland gør klar til massivt angreb med omkring 70 missiler før nytårsvåbenhvilen</span><span class="t">Verden</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Wall Street falder svagt efter Cuba-angrebet – Anthropic taber 1,8 procent fra rekorden</span><span class="t">Investering</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Modreaktionen mod Claude breder sig: Forskere skifter til Gemini, og kinesiske platforme lukker Anthropic ude</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">OpenAI&#x27;s Codex Cloud lader dig bygge og afprøve iPhone-apps direkte fra telefonen</span><span class="t">AI-kodning</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">MrBeast afslører: En milliard visninger på YouTube gav 3,7 millioner dollar</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Afdøde Coolios YouTube-kanal fyldes med AI-genererede remixes – fans raser</span><span class="t">Musik</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Ny Harry Potter-serie slår HBO&#x27;s seerrekord: 46,8 millioner seere på tre dage</span><span class="t">Samfund</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Juleunge i Virginia: Zoo byder velkommen til en nyfødt dværgflodhest</span><span class="t">Sjovt</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-29" data-total="9" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>USA bomber militære mål i Havana – Trump: »Vi er ikke færdige«</h2><p class="sum">Fire F-35-kampfly ramte et militæranlæg og et flådeværft i Cubas hovedstad natten til mandag; Cuba har afbrudt de sidste diplomatiske bånd til USA.</p>
+<figure class="fig"><img src="../img/2026-12-29/havana-shipyard.jpg" alt="Uniformerede mænd leder i ruinerne på skibsværftet i Havana efter det amerikanske angreb" loading="lazy" decoding="async" width="1024" height="575"><figcaption>Ruinerne af værftet i Havana mandag. · Billede: BBC News</figcaption></figure>
+<div class="body"><p>Amerikanske kampfly angreb natten til mandag militære anlæg i Havana. Angrebet begyndte kort før klokken 3 lokal tid og blev udført af fire F-35-fly, der ifølge Donald Trump ramte et militæranlæg og et flådeværft. Reuters har verificeret, at billeder, Trump lagde op, viser Casablanca-værfterne. Trump siger, at angrebet ødelagde Cubas »betydelige« program for offensive droner og missiler, som han kalder »en direkte trussel mod vores hjemland«.</p><p>Trump udelukker ikke mere: »Hvis de ikke kommer med de rigtige svar, er vi ikke færdige,« sagde han og tilføjede, at USA »måske går hele vejen«. Det er det mest direkte sammenstød mellem de to lande siden Svinebugt-invasionen i 1961. Cubas præsident, Miguel Díaz-Canel, afviser, at landet har offensive våben, oplyser, at én person blev såret, og har smidt de amerikanske diplomater ud. Han stod i spidsen for en stor demonstration ved USA&#x27;s ambassade.</p><p>FN&#x27;s generalsekretær, António Guterres, kalder angrebet et brud på <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">folkeretten<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>folkeretten</strong> De internationale regler, som lande har forpligtet sig til, bl.a. i FN-pagten. Den forbyder at bruge militær magt mod et andet land, medmindre det sker i selvforsvar mod et angreb eller med FN&#x27;s Sikkerhedsråds godkendelse – derfor kalder Guterres angrebet på Havana ulovligt.</span></span>, og EU&#x27;s udenrigschef, Kaja Kallas, sætter spørgsmålstegn ved det juridiske grundlag. Demokraterne Mark Warner og Jim Himes, der ventes at lede Kongressens efterretningsudvalg fra januar, siger efter en orientering, at intet tyder på, at der var en overhængende trussel mod USA.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/" rel="noopener">Reuters</a></li><li><a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo" rel="noopener">BBC: Hvad ved vi om angrebet?</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-verden">Verden</span></div><h2>Zelenskyj: Rusland gør klar til massivt angreb med omkring 70 missiler før nytårsvåbenhvilen</h2><p class="sum">Ifølge ukrainsk efterretning sigter Rusland mod energianlæg, kritisk infrastruktur og vandforsyning, mens nye russiske angreb har kostet liv og strøm i Kyiv.</p>
+<div class="body"><p>Ukraines præsident, Volodymyr Zelenskyj, sagde mandag i sin aftentale, at Rusland ifølge efterretningstjenesterne forbereder et nyt massivt angreb med »dusinvis af missiler, omkring 70« mod energianlæg, kritisk infrastruktur og vandforsyning. Han har bedt Ukraines forhandlere tage sagen op med deres amerikanske modparter.</p><p>Angrebet ventes før anden fase af de tre våbenhviler over helligdagene, som USA har formidlet: Den første varede 48 timer over julen og udløb fredag, den anden falder over nytår, og den tredje over den russisk-ortodokse jul 7. januar. Siden den første våbenhvile udløb, har russiske angreb dræbt flere mennesker og givet nye strømafbrydelser i Kyiv. Krigen nærmer sig sit femte år.</p></div>
+<p class="src">Kilde: Reuters · <a href="https://www.reuters.com/world/europe/zelenskiy-says-russia-gearing-up-new-mass-attacks-infrastructure-2026-12-28/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.thehindu.com/news/international/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-in-kyiv/article71864909.ece" rel="noopener">The Hindu: Russiske angreb dræber fire og giver strømsvigt i Kyiv</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-inv">Investering</span></div><h2>Wall Street falder svagt efter Cuba-angrebet – Anthropic taber 1,8 procent fra rekorden</h2><p class="sum">S&amp;P 500 og Nasdaq lukkede mandag lidt lavere i en tynd juleuge, mens <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">C25<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>C25</strong> Indekset over de 25 mest handlede aktier på Københavns Fondsbørs, fx Novo Nordisk, Mærsk og DSV. Stigningen til 2.024,89 er målt mod lukningen onsdag 23. december.</span></span> steg 1,2 procent på årets første handelsdag efter julen.</p>
+<div class="body"><p>De amerikanske aktier tog mandag hul på årets sidste uge med et mindre fald, da krigsfrygt efter angrebet på Cuba trak flere store navne ned. S&amp;P 500 lukkede mandag i 7.418,97 point, et fald på 0,16 procent, og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-2" aria-describedby="term-3-2">Nasdaq Composite<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-2" role="tooltip"><strong>Nasdaq Composite</strong> Et indeks over alle aktier på den amerikanske Nasdaq-børs, domineret af tech-selskaber. Mandagens fald på 0,38 procent betyder, at aktierne samlet set blev lidt mindre værd end torsdag.</span></span> endte i 25.090,63, ned 0,38 procent i forhold til torsdagens halve handelsdag.</p><p>Anthropic lukkede mandag i 154,16 dollar, 1,8 procent under torsdagens rekordlukning på 157,05 dollar. Tesla faldt 2,0 procent til 385,83 dollar, mens Nvidia, der ifølge Børsen vendte et tidligt fald, endte stort set uændret i 141,85 dollar.</p><p>I København steg C25-indekset 1,2 procent til 2.024,89 mandag – første handelsdag siden onsdag 23. december, da børsen holdt lukket juleaften og juledag. Ifølge Børsen trak energi- og forsvarsaktier de europæiske markeder op i en tynd julehandel.</p></div>
+<p class="src">Kilde: Børsen · <a href="https://borsen.dk/nyheder/markedsberetninger/aktieluk-i-usa-beskedent-aktiefald-mandag-trods-nvidia-vending" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://finance.yahoo.com/quote/ANT/" rel="noopener">Yahoo Finance: Anthropic (ANT)</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Modreaktionen mod Claude breder sig: Forskere skifter til Gemini, og kinesiske platforme lukker Anthropic ude</h2><p class="sum">Kampagnen »Time to DeClaude« toppede Hacker News, AI-forskningsgruppen EleutherAI vil prøve Gemini, og Ant Group har skrevet »NO CLAUDE« ind i en modellicens.</p>
+<div class="body"><p>Siden »Time to DeClaude«, der opfordrer brugere til at opsige Claude og flytte deres arbejde andre steder hen, samlede mandag over 1.370 point og 300 kommentarer på Hacker News. Siden samler nyheder og klager om Claude Opus 5.6, blandt andet afvisninger af opgaver og nye regler for datalagring.</p><p>Ifølge The Information venter AI-sikkerhedsgruppen EleutherAI at erstatte Claude med Googles Gemini og tester et Gemini-abonnement i januar. Årsagen er, at Opus 5.6 siden 21. december blokerer forskning i <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">fortræning<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>fortræning</strong> Det første og dyreste trin i at bygge en sprogmodel, hvor den lærer sprog og viden fra enorme mængder tekst. Det er netop forskning i dette trin, Opus 5.6 nu nægter at hjælpe med.</span></span> af sprogmodeller – træningsdata, modeldesign og skalering – og i stedet giver opgaven til en ældre model. Direktør Stella Biderman kalder det »den sidste søm i ligkisten«. Forskere ved Carnegie Mellon og Seoul National University er ifølge rapporten også på vej væk. Anthropic-medstifter Sam McCandlish har erkendt, at »noget legitim forskning vil blive blokeret«.</p><p>I Kina har Ant Groups forskningsteam inclusionAI givet sin RefineICL-2-model licensen »MIT + NO CLAUDE«, der forbyder Anthropic at bruge den til at træne eller evaluere AI. Podcastplatformen WavPub har blokeret Claudes <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-2" aria-describedby="term-4-2">webcrawlere<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-2" role="tooltip"><strong>webcrawlere</strong> Et program, der automatisk besøger og henter indhold fra hjemmesider. WavPub talte 11.857 af den slags automatiske hentninger fra Claudes crawlere på et år.</span></span> efter 11.857 automatiske lydforespørgsler på et år mod blot 96 fra Claude-brugere.</p></div>
+<p class="src">Kilde: The Next Web · <a href="https://thenextweb.com/news/eleutherai-claude-gemini-anthropic-research-limits" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://news.ycombinator.com/item?id=51093837" rel="noopener">Hacker News: Time to DeClaude</a></li><li><a href="https://technode.com/2026/12/28/ant-group-bars-anthropic-from-using-its-ai-model-as-chinese-platforms-restrict-claude/" rel="noopener">TechNode: Ant Group udelukker Anthropic</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-kode">AI-kodning</span></div><h2>OpenAI&#x27;s Codex Cloud lader dig bygge og afprøve iPhone-apps direkte fra telefonen</h2><p class="sum">Beskriv en app i ChatGPT, og en live forhåndsvisning dukker op ved siden af chatten – uden Mac eller <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">Xcode<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>Xcode</strong> Apples program til Mac, som bruges til at bygge, signere og sende apps til iPhone og App Store. Det kræves stadig for at få appen fra Codex installeret.</span></span>.</p>
+<div class="body"><p>OpenAI har mandag tilføjet live forhåndsvisning af iPhone- og iPad-apps i Codex Cloud. Man beskriver den app, man vil have, i ChatGPT på computer eller mobil, kan straks prøve den i en forhåndsvisning ved siden af chatten og bede om ændringer undervejs. Codex Cloud stiller selv computeren til rådighed.</p><p>Ifølge OpenAI&#x27;s supportdokument kører forhåndsvisningen i en browser og understøtter kun en del af Apples <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">SwiftUI<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>SwiftUI</strong> Apples værktøj til at bygge brugerflader i iPhone-apps. Forhåndsvisningen i Codex Cloud kan kun vise en del af det, så ikke alle apps ser ud som på en rigtig iPhone.</span></span>. Appen installeres ikke på telefonen: For at bygge, signere og installere den rigtige app skal man stadig bruge en Mac med Xcode. Funktionen er tilgængelig for ChatGPT Plus-, Pro- og Business-brugere med adgang til Codex Cloud. OpenAIDevs&#x27; opslag om nyheden har fået over 20.000 likes på X.</p></div>
+<p class="src">Kilde: 9to5Mac · <a href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://x.com/OpenAIDevs/status/2137619257206976604" rel="noopener">OpenAIDevs på X</a></li></ul>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>MrBeast afslører: En milliard visninger på YouTube gav 3,7 millioner dollar</h2><p class="sum">Hans Squid Game-video fra 2021 har tjent 3,70 dollar pr. 1.000 visninger – i den høje ende af YouTube-gennemsnittet.</p>
+<div class="body"><p>MrBeasts video »$456,000 Squid Game In Real Life!« fra november 2021 rundede juledag en milliard visninger. Dagen efter delte Jimmy Donaldson et skærmbillede på X, der viser, at videoen i alt har tjent 3.700.115,55 dollar i annonceindtægter siden udgivelsen.</p><p>Det svarer ifølge Tubefilter til en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-1" aria-describedby="term-6-1">RPM<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-1" role="tooltip"><strong>RPM</strong> »Revenue per mille« – hvad en creator tjener pr. 1.000 visninger, efter YouTube har taget sin andel. 3,7 millioner dollar for en milliard visninger giver en RPM på 3,70 dollar.</span></span> på cirka 3,70 dollar – altså det, kanalen får udbetalt pr. 1.000 visninger, efter YouTube har taget sine 45 procent. Ifølge data fra vidIQ ligger YouTubes gennemsnitlige RPM typisk mellem 2 og 4 dollar. Nicher som finans, ejendomme, digital markedsføring og software kan nå 9–12 dollar, mens madlavning, rejser og gaming topper omkring 4–5 dollar, og underholdning og børnevideoer ligger lavest.</p></div>
+<p class="src">Kilde: Tubefilter · <a href="https://www.tubefilter.com/2026/12/28/mrbeast-squid-game-video-rpm-profit/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-egne">Musik</span></div><h2>Afdøde Coolios YouTube-kanal fyldes med AI-genererede remixes – fans raser</h2><p class="sum">Boet efter rapperen udgiver speedede og orkestrale AI-versioner af hans hits for at holde kanalerne aktive for algoritmerne.</p>
+<div class="body"><p>Fans har på Reddit gjort opmærksom på en strøm af AI-genereret indhold på rapperen Coolios YouTube-kanal. Siden hans død i september 2022 styres hans sociale medier af boet og hans mangeårige manager og saxofonist Jarez Posey.</p><p>Ifølge Digital Music News udgiver kanalen og Coolios Spotify-profil automatiserede variationer af hans største hits, fx en speedet og en orkestral udgave af »Gangsta&#x27;s Paradise«, hvor gamle <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">vokalspor<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>vokalspor</strong> De enkelte lydspor fra en indspilning, fx kun sangen uden musik. Boet genbruger Coolios gamle vokalspor og lægger dem på nye AI-genererede eller generiske baggrunde.</span></span> parres med AI-billeder eller generiske baggrundsnumre. Beskrivelserne leder trafik videre til merchandise, kanalmedlemskaber og Poseys egen jazzkanal. Strategien holder kanalerne »aktive« for platformenes algoritmer og malker katalogets royalties, men fans kalder det respektløst. Det planlagte posthume album »Long Live Coolio«, der var cirka 75 procent færdigt, er stadig ikke udkommet.</p></div>
+<p class="src">Kilde: Digital Music News · <a href="https://www.digitalmusicnews.com/2026/12/27/coolio-youtube-account-ai-slop/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-samf">Samfund</span></div><h2>Ny Harry Potter-serie slår HBO&#x27;s seerrekord: 46,8 millioner seere på tre dage</h2><p class="sum">Serien havde premiere juledag og har også overbevist flere skeptiske danske anmeldere.</p>
+<div class="body"><p>HBO&#x27;s nye »Harry Potter«-serie havde premiere på HBO Max juledag og har ifølge Variety fået 46,8 millioner seere på verdensplan i de første tre dage, når både streaming og HBO&#x27;s tv-kanal tælles med. Det er rekord for HBO.</p><p>Indtil videre er to af første sæsons otte afsnit udkommet. Sæsonen bygger på den første bog, og HBO planlægger syv sæsoner – én for hver bog. Seriens unge hovedroller spilles af Dominic McLaughlin, Arabella Stanton og Alastair Stout. Flere danske anmeldere er blevet overbevist: Soundvenue giver 4 ud af 6 stjerner, og Jyllands-Posten giver 5 ud af 6. Anmeldelserne nævner også den mangeårige kritik af J.K. Rowling, der er executive producer på serien.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/kultur/film/ny-harry-potter-serie-slaar-seerrekord-efter-bare-tre-dage" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-godt">Sjovt</span></div><h2>Juleunge i Virginia: Zoo byder velkommen til en nyfødt dværgflodhest</h2><p class="sum">Hanungen på 6 kilo er den fjerde unge for parret Iris og Corwin – og lillebror til zooens populære Poppy.</p>
+<figure class="fig"><img src="../img/2026-12-29/pygmy-hippo.jpg" alt="Den nyfødte dværgflodhest ligger i halm i Metro Richmond Zoo" loading="lazy" decoding="async" width="1000" height="800"><figcaption>Billede: Metro Richmond Zoo via The Guardian</figcaption></figure>
+<div class="body"><p>Metro Richmond Zoo i Virginia har fået en dværgflodhest-unge. Hannen blev født 21. december og vejede 6 kilo ved den første undersøgelse. Han er den fjerde unge for forældrene Iris og Corwin, men den første han, og lillebror til zooens populære dværgflodhest Poppy.</p><p>Iris og Corwin blev genforenet i maj, efter Poppy var blevet selvstændig: »De spildte ingen tid – svømmede sammen og gned næser,« skriver zooen. Fødslen gik uden komplikationer, og ungen diede kort efter. Han har endnu ikke fået et navn. Kun omkring 2.000–3.000 dværgflodheste menes at være tilbage i naturen i Vestafrikas skove og sumpe, hvor de trues af skovhugst, minedrift og landbrug.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/us-news/2026/dec/28/virginia-zoo-welcomes-birth-of-baby-pygmy-hippo" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://vidiq.com/blog/" rel="noopener">vidIQ Blog</a> – Data og analyser om YouTube-indtjening, RPM og algoritmer.</li>
+<li><a href="https://www.thepublishpress.com/" rel="noopener">The Publish Press</a> – Colin og Samirs nyhedsbrev om creatorøkonomien og platformene.</li>
+<li><a href="https://www.morningbrew.com/" rel="noopener">Morning Brew</a> – Kort dagligt overblik over markeder og erhvervsnyheder.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 63</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
