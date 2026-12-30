@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · onsdag 30. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">onsdag 30. december 2026</div></header>
+<div class="layout">
+<p class="intro">FN og en række af USA&#x27;s allierede fordømmer angrebet på Cuba, mens Rusland og Ukraine gør klar til at udveksle 1.400 krigsfanger. Hackere har stjålet kode til to af Googles AI-modeller, og Anthropic siger undskyld for den skjulte dataindsamling i Claude. SpaceX vil bygge et satellitnetværk omkring Månen, og Wall Street sluttede tirsdag lavere. Til sidst: en hvalp er flyttet ind hos paven, som ifølge reglerne ikke må holde kæledyr.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 12 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">FN: USA&#x27;s angreb på Cuba strider mod folkeretten – britiske og franske ledere tager afstand</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Hacker stjal kode til to af Googles mest avancerede AI-modeller i julen</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Anthropic undskylder skjult dataindsamling: Claude-apps til mobil havde også kontrollen</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">SpaceX vil sende op til 605 Lunarlink-satellitter af sted for at forbinde Månen med Jorden</span><span class="t">Fremtid</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">USA udvider undersøgelse af Teslas dørhåndtag til 3,7 millioner biler</span><span class="t">Investering</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Wall Street falder anden dag i træk – Anthropic taber 2,5 procent</span><span class="t">Investering</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Rusland og Ukraine udveksler 1.400 krigsfanger inden nytår</span><span class="t">Verden</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Tre mennesker og 21 AI-agenter: SaaStr øgede omsætningen med 60 procent – men fik ikke tiden tilbage</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Dansk iværksætter byggede selv sin AI-platform efter to mislykkede forsøg med udviklere</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">2026 bliver det næstdyreste år nogensinde for strøm i Danmark</span><span class="t">Danmark</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">YouTube betaler millionbeløb for at holde på de største creators</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">Pave Leo må ikke have kæledyr – alligevel er en hvalp flyttet ind i Vatikanet</span><span class="t">Sjovt</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-30" data-total="12" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>FN: USA&#x27;s angreb på Cuba strider mod folkeretten – britiske og franske ledere tager afstand</h2><p class="sum">På et ekstraordinært møde i Sikkerhedsrådet blev USA kritiseret af både modstandere og europæiske allierede.</p>
+<section class="car" aria-roledescription="karrusel" aria-label="Billeder og video: FN: USA&#x27;s angreb på Cuba strider mod folkeretten – britiske og franske ledere tager afstand"><div class="car-track" id="car-1" tabindex="0" aria-label="Brug piletasterne for at bladre"><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="1 af 4"><div class="car-frame v"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/h8cRzDp_0r4?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="Hele det ekstraordinære møde i FN&#x27;s Sikkerhedsråd om USA&#x27;s angreb på Cuba." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Hele det ekstraordinære møde i FN&#x27;s Sikkerhedsråd om USA&#x27;s angreb på Cuba. · Video: PBS NewsHour</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="2 af 4"><div class="car-frame"><img src="../img/2026-12-30/cuba-fn.jpg" alt="USA&#x27;s FN-ambassadør Mike Waltz viser et kort over afstanden mellem Cuba og Florida i Sikkerhedsrådet" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption>USA&#x27;s FN-ambassadør Mike Waltz forsvarer angrebet i FN&#x27;s Sikkerhedsråd. · Billede: EPA via BBC</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="3 af 4"><div class="car-frame"><img src="../img/2026-12-30/cuba-kort.jpg" alt="Kort over Havana, der viser placeringen af de amerikanske luftangreb nord for havnen" loading="lazy" decoding="async" width="1200" height="898"></div><figcaption>BBC&#x27;s kort over de amerikanske luftangreb i Havana. · Billede: BBC</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="4 af 4"><div class="car-frame"><img src="../img/2026-12-30/cuba-vrag.jpg" alt="Mænd leder i ruinerne på værftet i Havana efter det amerikanske angreb" loading="lazy" decoding="async" width="1200" height="674"></div><figcaption>Ruiner på værftet i Havana efter mandagens angreb. · Billede: AFP via Getty Images (via BBC)</figcaption></figure></div><div class="car-nav"><button type="button" class="car-btn car-prev" aria-label="Forrige" aria-controls="car-1" disabled><span aria-hidden="true">‹</span></button><button type="button" class="car-btn car-next" aria-label="Næste" aria-controls="car-1"><span aria-hidden="true">›</span></button></div><div class="car-bar"><div class="car-dots"><button type="button" class="car-dot" aria-label="Vis 1 af 4" aria-controls="car-1" aria-current="true"></button><button type="button" class="car-dot" aria-label="Vis 2 af 4" aria-controls="car-1" aria-current="false"></button><button type="button" class="car-dot" aria-label="Vis 3 af 4" aria-controls="car-1" aria-current="false"></button><button type="button" class="car-dot" aria-label="Vis 4 af 4" aria-controls="car-1" aria-current="false"></button></div><span class="car-count" aria-live="polite">1/4</span></div></section>
+<div class="body"><p>FN&#x27;s generalsekretær, António Guterres, kaldte tirsdag USA&#x27;s mandagsangreb på et værft i Havana for et brud på folkeretten og en farlig optrapning. Rusland og Kina, som havde indkaldt Sikkerhedsrådet, fordømte også angrebet, og Cubas repræsentant afviste, at landet udgør en trussel mod USA.</p><p>Frankrigs præsident Emmanuel Macron kaldte ligeledes angrebet ulovligt. Storbritanniens premierminister Andy Burnham sagde, at landet ikke kan støtte angrebet, fordi det ikke har set beviser, der retfærdiggør det. Den tyske regering havde ifølge BBC heller ikke modtaget tilstrækkelige oplysninger.</p><p>USA&#x27;s FN-ambassadør, Mike Waltz, forsvarede angrebet med, at Cuba udvikler droner, der kan ramme Florida og skibsruter. Han fremlagde ikke nye beviser. Donald Trump antydede, at Iran kunne have hjulpet Cuba, og sagde samtidig, at udenrigsminister Marco Rubio fører daglige samtaler med folk i Cuba.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump" rel="noopener">The Guardian</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Hacker stjal kode til to af Googles mest avancerede AI-modeller i julen</h2><p class="sum">Google samarbejder med FBI efter et indbrud, hvor kode til Gemini 4 Hydrogen og Gemini 4 Carbon blev kopieret.</p>
+<div class="body"><p>Google oplyste tirsdag, at en hacker trængte ind i et testmiljø den 24. og 25. december og kopierede hemmelig kode bag Gemini 4 Hydrogen og Gemini 4 Carbon. Angriberen udnyttede en medarbejders loginoplysninger. Begge modeller blev lanceret i november og kan udføre opgaver selvstændigt for brugerne.</p><p>Google har blokeret angriberens adgang og ser ingen tegn på, at modellerne er blevet ændret, eller at nogen har fået adgang til kundedata. Ifølge en sikkerhedschef, som BBC har talt med, er det sandsynligvis første gang, at et større AI-selskab offentligt melder om stjålet kode.</p><p>Samme dag meddelte et udvalg i det amerikanske Repræsentanternes Hus, at blandt andre OpenAI, Google og Anthropic skal vidne ved en høring om AI i februar.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener">Google</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Anthropic undskylder skjult dataindsamling: Claude-apps til mobil havde også kontrollen</h2><p class="sum">Selskabet sletter de indsamlede data og har oplyst, at testen også fandtes i apps til iPhone og Android.</p>
+<div class="body"><p>Anthropic har undskyldt den skjulte test »Umber Finch«, som uafhængige forskere opdagede i Claude Desktop. Anthropic oplyser nu for første gang, at mobilapps til iOS og Android indeholdt kode til en lignende kontrol. Alle kontroller er slået fra, og kommende opdateringer fjerner koden.</p><p>Desktoptesten kørte fra 15. til 27. december på under 10 procent af de private Free-, Pro-, Max- og Ultra-konti. Team-, Enterprise- og API-konti samt Claude Code i terminalen var ikke med. Appen indsamlede blandt andet oplysninger om hardwaren og om brugen af VPN eller proxy. Anthropic siger, at chatten, dokumenter og det, brugerne skrev, ikke blev læst.</p><p>Ifølge Anthropic skulle testen bekæmpe falske konti, der blev solgt videre til udelukkede brugere eller folk i områder uden adgang til Claude. Selskabet indrømmer, at koden var mere omfattende end nødvendigt. Indsamlede data bliver slettet, medmindre loven kræver, at de gemmes.</p></div>
+<p class="src">Kilde: The Decoder · <a href="https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" rel="noopener">Anthropics forklaring</a></li><li><a href="https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan" rel="noopener">The Guardian</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-frem">Fremtid</span></div><h2>SpaceX vil sende op til 605 Lunarlink-satellitter af sted for at forbinde Månen med Jorden</h2><p class="sum">Netværket bygger på Starlink-teknologi og skal give kommunikation, navigation og billeder fra Månen.</p>
+<section class="car" aria-roledescription="karrusel" aria-label="Billeder og video: SpaceX vil sende op til 605 Lunarlink-satellitter af sted for at forbinde Månen med Jorden"><div class="car-track" id="car-4" tabindex="0" aria-label="Brug piletasterne for at bladre"><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="1 af 2"><div class="car-frame"><img src="../img/2026-12-30/lunarlink-1.jpg" alt="SpaceX&#x27; illustration af et netværk af satellitter, der forbinder Jorden og Månen" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption>SpaceX&#x27; illustration af forbindelserne mellem Jorden og Månen. · Billede: SpaceX</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="2 af 2"><div class="car-frame"><img src="../img/2026-12-30/lunarlink-2.jpg" alt="SpaceX&#x27; illustration af en antenne og et månekøretøj på Månens overflade" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption>Sådan forestiller SpaceX sig en af netværkets stationer på Månen. · Billede: SpaceX</figcaption></figure></div><div class="car-nav"><button type="button" class="car-btn car-prev" aria-label="Forrige" aria-controls="car-4" disabled><span aria-hidden="true">‹</span></button><button type="button" class="car-btn car-next" aria-label="Næste" aria-controls="car-4"><span aria-hidden="true">›</span></button></div><div class="car-bar"><div class="car-dots"><button type="button" class="car-dot" aria-label="Vis 1 af 2" aria-controls="car-4" aria-current="true"></button><button type="button" class="car-dot" aria-label="Vis 2 af 2" aria-controls="car-4" aria-current="false"></button></div><span class="car-count" aria-live="polite">1/2</span></div></section>
+<div class="body"><p>SpaceX præsenterede tirsdag Lunarlink, dagen efter at selskabet søgte den amerikanske telemyndighed FCC om tilladelse til netværket. Op til 288 satellitter skal kredse om Månen og betjene brugere på overfladen. Op til 317 andre skal forbinde rumskibe på vej mellem Jorden og Månen.</p><p>Udover kommunikation skal satellitterne kunne bruges til navigation og tage billeder af Månens overflade. De skal sendes op med Starship. Elon Musk skrev forud for annonceringen, at byer på Månen vil få brug for både kommunikation og positionsbestemmelse.</p><p>SpaceX beder også FCC om undtagelser, blandt andet for at bruge frekvenser uden for de nuværende tilladelser. Selskabet har hverken oplyst pris eller tidsplan for opsendelserne.</p></div>
+<p class="src">Kilde: NASASpaceFlight · <a href="https://www.nasaspaceflight.com/2026/12/spacex-605-satellite-lunarlink-network-moon-space/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://x.com/SpaceX/status/2137941292189372851" rel="noopener">SpaceX på X</a></li><li><a href="https://www.reuters.com/business/media-telecom/spacex-seeks-us-approval-lunarlink-moon-network-2026-12-29/" rel="noopener">Reuters</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-inv">Investering</span></div><h2>USA udvider undersøgelse af Teslas dørhåndtag til 3,7 millioner biler</h2><p class="sum">Den amerikanske trafiksikkerhedsmyndighed undersøger nu fem Tesla-modeller og kan ende med at kræve en tilbagekaldelse.</p>
+<div class="body"><p>Den amerikanske trafiksikkerhedsmyndighed NHTSA har udvidet sin undersøgelse af Teslas elektroniske dørhåndtag fra 174.290 biler, alle Model Y fra 2021, til omkring 3,7 millioner biler. Nu er Model S, X, 3 og Y samt Cybertruck omfattet.</p><p>Håndtagene kan ikke åbnes mekanisk udefra. Hvis bilens lille 12-voltsbatteri løber tør for strøm, kan dørene ikke åbnes udefra uden ekstern strøm. Der findes mekaniske nødåbninger inde i bilen, men ikke alle kan finde dem.</p><p>NHTSA har modtaget 34 klager, og i 29 af dem blev nogen spærret inde. Myndigheden har opgraderet sagen til den fase, der kan føre til krav om tilbagekaldelse. Tesla tilbagekaldte i august næsten 3 millioner biler i Kina på grund af svært tilgængelige nødåbninger inde i bilen.</p></div>
+<p class="src">Kilde: Electrek · <a href="https://electrek.co/2026/12/29/nhtsa-tesla-door-handle-probe-3-7-million-cars/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.reuters.com/legal/litigation/us-expands-tesla-door-handle-probe-37-million-vehicles-2026-12-29/" rel="noopener">Reuters</a></li></ul>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-inv">Investering</span></div><h2>Wall Street falder anden dag i træk – Anthropic taber 2,5 procent</h2><p class="sum">Fald i store tech- og chipaktier trak de amerikanske indeks ned tirsdag, mens <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-1" aria-describedby="term-6-1">C25<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-1" role="tooltip"><strong>C25</strong> Indekset over de 25 mest handlede aktier på Københavns Fondsbørs, for eksempel Novo Nordisk og Mærsk. Tirsdag steg det kun 0,1 procent til 2.026,62.</span></span> sluttede næsten uændret.</p>
+<div class="body"><p>S&amp;P 500 lukkede tirsdag i 7.393,40 point, ned 0,34 procent, og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-2" aria-describedby="term-6-2">Nasdaq Composite<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-2" role="tooltip"><strong>Nasdaq Composite</strong> Et indeks, der samlet viser, hvordan aktierne på den amerikanske Nasdaq-børs udvikler sig. Mange store tech-selskaber indgår. Tirsdag faldt indekset 0,61 procent til 24.936,33.</span></span> lukkede i 24.936,33, ned 0,61 procent. Ifølge AP trak store tech- og chipselskaber markedet ned, og chipaktierne er under pres før nye amerikanske begrænsninger på eksport af avancerede chips til Kina, som træder i kraft fredag.</p><p>Anthropic lukkede tirsdag i 150,34 dollar, et fald på 2,5 procent. Googles moderselskab Alphabet faldt 1,6 procent til 285,55 dollar efter nyheden om hacket, og Nvidia faldt 1,2 procent til 140,11 dollar. Tesla sluttede i 384,24 dollar, ned 0,4 procent.</p><p>Rentestigninger på amerikanske statsobligationer lagde også et pres på markedet. I København lukkede C25-indekset tirsdag i 2.026,62, en stigning på 0,1 procent.</p></div>
+<p class="src">Kilde: Los Angeles Times / AP · <a href="https://www.latimes.com/business/story/2026-12-29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://finance.yahoo.com/quote/ANT/" rel="noopener">Yahoo Finance: Anthropic (ANT)</a></li><li><a href="https://finance.yahoo.com/quote/%5EOMXC25/" rel="noopener">Yahoo Finance: C25</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-verden">Verden</span></div><h2>Rusland og Ukraine udveksler 1.400 krigsfanger inden nytår</h2><p class="sum">Hver side frigiver 700 krigsfanger onsdag og torsdag, bekræfter repræsentanter fra begge lande.</p>
+<div class="body"><p>Rusland og Ukraine vil onsdag og torsdag udveksle 700 krigsfanger fra hver side, i alt 1.400, i Belarus. Det har Donald Trump skrevet på Truth Social, og både Ruslands chefforhandler, Vladimir Medinskij, og lederen af det ukrainske regeringspartis gruppe i parlamentet, Davyd Arakhamija, har bekræftet det.</p><p>Ifølge Trump er udvekslingen en del af en aftale, som Rusland og Ukraine indgik i november i Abu Dhabi med USA som mægler.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/seneste/trump-1-400-krigsfanger-bliver-udvekslet-inden-nytaar" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.reuters.com/world/europe/russia-ukraine-exchange-1400-prisoners-war-december-30-31-2026-12-29/" rel="noopener">Reuters</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Tre mennesker og 21 AI-agenter: SaaStr øgede omsætningen med 60 procent – men fik ikke tiden tilbage</h2><p class="sum">Jason Lemkin fortæller, hvordan hans lille team arbejder med <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">AI-agenter<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>AI-agenter</strong> AI-programmer, der selv kan udføre flere trin i en opgave, for eksempel at følge op på kunder eller sende fakturaer. Hos SaaStr arbejder 21 sådanne agenter sammen med tre mennesker.</span></span>, og hvor meget tid det kræver at følge op på dem.</p>
+<div class="body"><p>SaaStr havde for få år siden over 20 fuldtidsansatte. Nu driver Jason Lemkin virksomheden med tre mennesker og 21 AI-agenter, og omsætningen er steget omkring 60 procent i år. Ingen blev fyret; når folk stoppede, overtog agenter arbejdet. Lemkin understreger, at en stor del af væksten også skyldes virksomhedens placering midt i AI-salg og AI-assisteret kodning.</p><p>Agenterne har især hjulpet med salg og økonomi. Andelen af forsinkede fakturaer faldt fra 56 til 8 procent, og virksomheden afsluttede regnskabsåret på én dag mod tidligere omkring to måneder. En agent foreslog at sænke billetpriserne til den årlige konference med 15 procent, hvorefter deltagertallet steg omkring 40 procent.</p><p>Arbejdet tog dog ikke mindre tid. For et år siden brugte Lemkin og kollegaen Amelia cirka 30 minutter om dagen på agenter. Nu bruger hun 8 til 10 timer og han omkring fire. Kun omkring seks af agenterne udfører det reelle daglige arbejde.</p></div>
+<p class="src">Kilde: SaaStr · <a href="https://www.saastr.com/we-grew-revenue-60-this-year-with-3-humans-and-21-agents-what-worked-what-didnt-and-what-changed/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Dansk iværksætter byggede selv sin AI-platform efter to mislykkede forsøg med udviklere</h2><p class="sum">Malene Bendtsen lancerer 1. januar BookPilot, som hun har bygget med Replit og Claude Code uden at være udvikler.</p>
+<div class="body"><p>Malene Bendtsen har i ti år hjulpet coaches, konsulenter og undervisere med at udgive bøger gennem sin virksomhed Publishing Rebel. Nu har hun bygget BookPilot, en AI-platform, der skal hjælpe eksperter med at skrive fagbøger.</p><p>Først ansatte hun nogle studerende og derefter et eksternt udviklingsteam, men ingen af delene gav det ønskede resultat. Udviklere, hun talte med, mente, at prototypen skulle bygges forfra for penge fra investorer. I stedet byggede hun selv videre med Replit og Claude Code.</p><p>Hendes råd til andre er at lære, hvordan et system er bygget op, herunder hvordan data er organiseret. BookPilot er endnu ikke lanceret, og testbrugerne har fået tilbudt halv pris. Hun forventer at lancere 1. januar og finde kunder via LinkedIn.</p></div>
+<p class="src">Kilde: Erhverv.dk · <a href="https://www.erhverv.dk/portraet/malene-bendtsen-bookpilot/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-dk">Danmark</span></div><h2>2026 bliver det næstdyreste år nogensinde for strøm i Danmark</h2><p class="sum">Kun under energikrisen i 2022 var den gennemsnitlige elpris højere, viser en opgørelse fra OK.</p>
+<div class="body"><p>Den gennemsnitlige elpris ligger i 2026 på 96,06 øre per kilowatt-time i Vestdanmark og 98,18 øre i Østdanmark, oplyser energiselskabet OK. I rekordåret 2022 var priserne henholdsvis 162,94 og 156,33 øre.</p><p>Ifølge OK har der været få af de helt billige timer og lange perioder med dyr strøm, især sidst på året. Vindmøller og solceller har leveret rekordmeget strøm, men produktionen har været ujævnt fordelt. 3. december nåede elprisen det højeste niveau i 13 år.</p><p>OK vurderer samtidig, at den lavere elafgift betyder, at danskerne samlet får en lavere elregning i år end sidste år.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/indland/2026-ender-som-det-naestdyreste-stroemaar" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>YouTube betaler millionbeløb for at holde på de største creators</h2><p class="sum">YouTube tilbyder eksklusive aftaler, fordi Netflix, Amazon og Disney i stigende grad køber indhold fra internetstjerner.</p>
+<div class="body"><p>YouTube er begyndt at indgå eksklusive aftaler med vigtige creators, og nogle af aftalerne er ifølge anonyme kilder i branchen flere millioner værd. Los Angeles Times beskriver, hvordan traditionelle medieselskaber som Netflix, Amazon, Disney og Fox konkurrerer om de samme indholdsproducenter.</p><p>I sommer indgik Netflix aftaler med blandt andre Good Mythical Morning og Alan Chikin Chow, så deres indhold udkom på Netflix samtidig med YouTube. Nogle af aftalerne var vurderet til over en million dollar. Derefter tilbød YouTube udvalgte creators eksklusivitetsaftaler og i nogle tilfælde garanterede annoncebetalinger mod, at indholdet kun lå på YouTube i seks til tolv måneder.</p><p>Andre creators får tilbud om større produktioner. Mark Robers serie »Schooled!« vises på Netflix, og Amazons aftale med Kai Cenat gør udvalgte streams eksklusive for Twitch og Prime Video i en uge.</p></div>
+<p class="src">Kilde: Los Angeles Times · <a href="https://www.latimes.com/entertainment-arts/business/story/2026-12-29/how-youtube-is-competing-to-keep-its-creators-on-platform" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-godt">Sjovt</span></div><h2>Pave Leo må ikke have kæledyr – alligevel er en hvalp flyttet ind i Vatikanet</h2><p class="sum">Den seks måneder gamle Chow Chow Max bliver passet af to sekretærer og fem nonner, så Vatikanet mener ikke, at reglen er brudt.</p>
+<figure class="fig"><img src="../img/2026-12-30/pave-max.jpg" alt="Den seks måneder gamle Chow Chow-hvalp Max" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Hvalpen Max er flyttet ind i Vatikanet. · Billede: Vatican Media / EPA / Ritzau Scanpix via DR</figcaption></figure>
+<div class="body"><p>Siden 1976 har en regel indført af pave Paul 6. forbudt kæledyr i pavens boliger og andre af Vatikanets ejendomme. Nu er den fluffy hvalp Max alligevel flyttet ind hos pave Leo. Ifølge Vatican News er den en gave fra en giver, der ønsker at være anonym.</p><p>Vatikanet understreger, at Max ikke er pavens personlige hund. To sekretærer og fem nonner skal tage sig af den, og håbet er, at hunden skaber sammenhold blandt de ansatte. Ifølge BBC er navnet Max blandt andet valgt efter pavens latinske titel, Pontifex Maximus.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/udland/pave-leo-maa-ikke-have-kaeledyr-alligevel-er-hvalpen-max-flyttet-ind" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bbc.co.uk/news/articles/cq7778nxlre4o" rel="noopener">BBC</a></li></ul>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> – Essays og samlinger om ældre værker inden for litteratur, kunst og film, som ikke længere er beskyttet af ophavsret.</li>
+<li><a href="https://news.un.org/en/" rel="noopener">UN News</a> – FN&#x27;s egne nyheder om international politik, konflikter og humanitære kriser.</li>
+<li><a href="https://www.eu-startups.com/" rel="noopener">EU-Startups</a> – Nyheder om europæiske startups, nye virksomheder og investeringsrunder.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 64</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var cs=document.querySelectorAll('.car');if(!cs.length)return;
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+function load(sl){if(!sl||sl.dataset.ld)return;sl.dataset.ld='1';sl.querySelectorAll('[data-src]').forEach(function(m){m.setAttribute('src',m.getAttribute('data-src'));m.removeAttribute('data-src');});
+ sl.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager';});}
+function pause(sl){if(!sl)return;
+ sl.querySelectorAll('iframe.yt').forEach(function(f){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*');}catch(_){}});
+ sl.querySelectorAll('video').forEach(function(v){try{v.pause();}catch(_){}});
+ sl.querySelectorAll('.car-frame.x[data-x]').forEach(function(f){if(f.querySelector('iframe')){f.innerHTML=f.getAttribute('data-x');if(window.twttr&&twttr.widgets)twttr.widgets.load(f);}});}
+cs.forEach(function(c){var t=c.querySelector('.car-track'),ss=[].slice.call(t.querySelectorAll('.car-slide')),n=ss.length,cur=-1,raf=0;
+ var cnt=c.querySelector('.car-count'),ds=[].slice.call(c.querySelectorAll('.car-dot')),pv=c.querySelector('.car-prev'),nx=c.querySelector('.car-next');
+ function set(i){i=Math.max(0,Math.min(n-1,i));if(i===cur)return;if(cur>=0)pause(ss[cur]);cur=i;load(ss[i]);load(ss[i+1]);
+  if(cnt)cnt.textContent=(i+1)+'/'+n;ds.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
+  if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===n-1;
+  ss.forEach(function(s,k){var off=k!==i;s.setAttribute('aria-hidden',off?'true':'false');if('inert' in s)s.inert=off;});}
+ function go(i){i=Math.max(0,Math.min(n-1,i));load(ss[i]);t.scrollTo({left:ss[i].offsetLeft,behavior:RM.matches?'auto':'smooth'});set(i);}
+ t.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;set(Math.round(t.scrollLeft/(t.clientWidth||1)));});},{passive:true});
+ if(pv)pv.addEventListener('click',function(){go(cur-1);});if(nx)nx.addEventListener('click',function(){go(cur+1);});
+ ds.forEach(function(d,k){d.addEventListener('click',function(){go(k);});});
+ c.addEventListener('keydown',function(ev){if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur-1);}else if(ev.key==='ArrowRight'){ev.preventDefault();go(cur+1);}
+  else if(ev.key==='Home'&&ev.target===t){ev.preventDefault();go(0);}else if(ev.key==='End'&&ev.target===t){ev.preventDefault();go(n-1);}});
+ addEventListener('resize',function(){if(cur>=0)t.scrollLeft=ss[cur].offsetLeft;});
+ set(0);
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load(ss[1]);io.disconnect();}},{rootMargin:'300px 0px'});io.observe(c);}
+ else load(ss[1]);
+});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cs.forEach(function(c){c.querySelectorAll('.car-slide').forEach(pause);});});
+})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
