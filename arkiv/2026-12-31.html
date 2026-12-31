@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · torsdag 31. december 2026</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">torsdag 31. december 2026</div></header>
+<div class="layout">
+<p class="intro">Trump overvejer ifølge flere amerikanske medier nye store angreb på Iran, og nytårsvåbenhvilen mellem Rusland og Ukraine er trådt i kraft efter en nat med dødelige angreb. Hos Anthropic handler dagen om sikkerhed: SpaceX skal have brugt Claude til at træne Grok, og hackere forsøgte at bryde ind samtidig med tyveriet hos Google. Fed-referatet peger på flere renteforhøjelser, og C25 sluttede året med 11,1 procent i plus. Til sidst: Downing Street får en hund – og katten Larry er ikke spurgt.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 14 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Trump overvejer nye store angreb på Iran – kan ske, inden Demokraterne overtager Kongressen</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Nytårsvåbenhvilen mellem Rusland og Ukraine er trådt i kraft – efter en nat med dødelige angreb</span><span class="t">Verden</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">NYT: SpaceX brugte i over et år Claude til at træne Grok – Tesla-ingeniører mistede adgangen</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Hackere forsøgte også at bryde ind hos Anthropic – samtidig med tyveriet hos Google</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Fed-referat: Næsten alle vil hæve renten igen – Wall Street falder tredje dag i træk</span><span class="t">Investering</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Forsker: Claude Desktop hentede ny skjult fingeraftrykskode sekunder efter, at den første var fjernet</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Lækket lydoptagelse: Metas AI-chef siger, at AI bliver bedre end mennesker til at bygge virksomheder</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Snapchat indfører 90 minutters dagligt loft for teenagere – og Californiens lov mod vanedannende funktioner træder i kraft</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">12 vindere af 30-dages hackathon tjente 394.238 dollar i overskud på helt nye forretninger</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Microsofts AI-chef: AI bliver klogere end mennesker i 2027</span><span class="t">Fremtid</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">C25 sluttede 2026 med et plus på 11,1 procent</span><span class="t">Investering</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">MKBHD har fået sin Tesla Cybercab – men den kører ikke på motorvej, i kraftig regn eller under minus 2 grader</span><span class="t">Fremtid</span></span></a></li>
+<li><a href="#13"><span class="n">13</span><span><span class="h">Sagen Wise Music mod Suno rykker hurtigt frem – der står op mod 550 millioner dollar på spil</span><span class="t">Musik</span></span></a></li>
+<li><a href="#14"><span class="n">14</span><span><span class="h">Premierministerens hund skal flytte ind i Downing Street – nu frygter de ansatte for katten Larry</span><span class="t">Sjovt</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2026-12-31" data-total="14" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Trump overvejer nye store angreb på Iran – kan ske, inden Demokraterne overtager Kongressen</h2><p class="sum">Ifølge New York Times, Axios og Reuters holdt Trump onsdag møde om Iran med sit sikkerhedsteam på Mar-a-Lago.</p>
+<div class="body"><p>Donald Trump overvejer nye militære angreb mod Iran, rapporterer flere amerikanske medier – få dage efter at USA bombede mål i Havana. Ifølge New York Times er embedsfolk i Washington frustrerede over iranske angreb i Hormuzstrædet og over, at Teheran ikke svarer i forhandlingerne om at afslutte den omkring ti måneder lange konflikt.</p><p>En unavngiven amerikansk embedsmand siger til Axios, at præsidenten overvejer angreb for at presse iranerne tilbage til forhandlingsbordet, men at der ikke er truffet nogen beslutning. Israel har ifølge Times fået meldinger om, at USA kan indlede et stort angreb. Dagen før mødtes en amerikansk delegation under vicepræsident JD Vance med israelske sikkerhedsfolk i Ohio, og ifølge Reuters kan også Cuba være på dagsordenen.</p><p>Trump indledte krigen mod Iran i februar. Et nyt angreb vil blive mødt med hård kritik fra Demokraterne, som overtager kontrollen med Kongressen i næste uge.</p></div>
+<p class="src">Kilde: The Guardian · <a href="https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.berlingske.dk/internationalt/medier-usa-overvejer-store-angreb-mod-iran--kan-begynde-om-faa-dage" rel="noopener">Berlingske</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-verden">Verden</span></div><h2>Nytårsvåbenhvilen mellem Rusland og Ukraine er trådt i kraft – efter en nat med dødelige angreb</h2><p class="sum">Den amerikansk-mæglede våbenhvile gælder fra onsdag kl. 22.01 til fredag kl. 22.01 dansk tid.</p>
+<figure class="fig"><img src="../img/2026-12-31/ukraine.jpg" alt="Frigivne ukrainske krigsfanger med ukrainske flag om skuldrene foran busser" loading="lazy" decoding="async" width="800" height="450"><figcaption>Ukrainske krigsfanger efter en af ugens udvekslinger. · Billede: CNN</figcaption></figure>
+<div class="body"><p>Få timer før våbenhvilen begyndte, angreb Rusland Ukraines energi-, varme- og vandforsyning med missiler og droner. Kyiv, Odesa, Kryvyj Rih og Kharkiv stod onsdag uden strøm, og i Kryvyj Rih blev over 300 minearbejdere fanget under jorden, da strømmen gik. Alle er siden kommet op. Ifølge ukrainske myndigheder blev mindst otte civile dræbt.</p><p>Et ukrainsk angreb på byen Lgov i den russiske Kursk-region dræbte ifølge lokale myndigheder mindst 15 mennesker. Begge sider har bekræftet, at våbenhvilen nu overholdes.</p><p>Samtidig fortsatte fangeudvekslingen: Ifølge AP udvekslede landene onsdag 350 krigsfanger hver i Belarus. Kremls rådgiver Jurij Usjakov siger, at de amerikanske forhandlere Steve Witkoff og Jared Kushner arbejder på en ny forhandlingsrunde i Abu Dhabi allerede i januar.</p></div>
+<p class="src">Kilde: CNN · <a href="https://www.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bbc.co.uk/news/articles/cm4gg0113lwwo" rel="noopener">BBC</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-ai">AI &amp; tech</span></div><h2>NYT: SpaceX brugte i over et år Claude til at træne Grok – Tesla-ingeniører mistede adgangen</h2><p class="sum">Anthropic lukkede for SpaceX i november, og Teslas folk blev ramt i flere dage. Musk siger, at striden nu er løst.</p>
+<div class="body"><p>Ifølge New York Times brugte SpaceX-ingeniører i mere end et år Anthropics modeller til at forbedre Grok og fandt nye veje udenom, hver gang Anthropic lukkede for dem – blandt andet via personlige konti og tredjepartstjenester. Metoden kaldes <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">destillation<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>destillation</strong> At træne en AI-model på svarene fra en anden model, så den lærer at efterligne den. Her brugte SpaceX ifølge NYT Claudes svar til at gøre Grok bedre – noget Anthropics vilkår forbyder.</span></span> og er udbredt i branchen, men forbudt i Anthropics vilkår.</p><p>Da Anthropic klagede i november, lukkede SpaceX for adgangen, og Teslas ansatte mistede den også. Tesla fik den tilbage efter få dage, mens de SpaceX-ingeniører, der trænede Grok, er udelukket permanent, og Anthropic har fået ret til at kontrollere SpaceX&#x27; brug af modellerne. Et internt dashboard viser ifølge avisen, at nogle Tesla-ingeniører bruger tusindvis af dollar om ugen på Claude.</p><p>Elon Musk afviser dele af historien og siger, at SpaceX og Anthropic har løst deres uenigheder. Tesla investerede 2 milliarder dollar i Grok-firmaet xAI i januar, som SpaceX købte få uger senere.</p></div>
+<p class="src">Kilde: Electrek (New York Times-afsløring) · <a href="https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt" rel="noopener">Bloomberg: Musk siger, at striden er løst</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Hackere forsøgte også at bryde ind hos Anthropic – samtidig med tyveriet hos Google</h2><p class="sum">Ifølge Reuters blev forsøgene stoppet, og intet blev stjålet. Imens strammer AI-firmaerne grebet om <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">kryptering<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>kryptering</strong> Matematik, der låser data, så kun den rette modtager kan læse dem – fx netbank, beskeder og onlinekøb. Frygten er, at stærke AI-modeller kan finde svagheder i den matematik.</span></span>.</p>
+<div class="body"><p>Anthropic opdagede og stoppede indbrudsforsøg omkring samme tid, som en hacker stjal kode til to Gemini-modeller hos Google 24.–25. december, skriver Reuters med henvisning til en unavngiven kilde. Forsøgene ramte hverken kildekode, kunde- eller medarbejderdata eller modellernes <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-2" aria-describedby="term-4-2">vægte<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-2" role="tooltip"><strong>vægte</strong> De tal, en AI-model har lært under træningen. Den, der har dem, kan køre en kopi af modellen – ifølge kilden blev Anthropics ikke berørt.</span></span>. Reuters kunne ikke fastslå, om det var den samme angriber, og Anthropic har ikke bekræftet oplysningerne offentligt.</p><p>Google skrev selv, at firmaet har set »en række forsøg« på at få fat i kode fra AI-modeller hos Google og andre AI-firmaer. FBI efterforsker tyveriet ifølge Financial Times, og franske Mistral bekræftede søndag, at en ubuden gæst i november fik adgang til nogle kunders kodemiljøer.</p><p>Samtidig begrænser Google nu, hvor meget de nyeste Gemini-modeller må hjælpe med at bryde kryptering – efter lignende forbud fra Anthropic 8. december og OpenAI 17. december. Amerikanske sikkerhedsmyndigheder oplyste 2. december, at AI-firmaer i det skjulte havde rapporteret opdagelser, der svækker noget af den kryptering, der bruges i dag, og Californiens guvernør Gavin Newsom har givet statens myndigheder 72 timer til at udskifte svage krypteringsprotokoller.</p></div>
+<p class="src">Kilde: The Next Web (Reuters) · <a href="https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.latimes.com/business/story/2026-12-30/ai-encryption-fears-grow-as-google-investigates-gemini-code-theft" rel="noopener">Los Angeles Times: Frygten for AI og kryptering vokser</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-inv">Investering</span></div><h2>Fed-referat: Næsten alle vil hæve renten igen – Wall Street falder tredje dag i træk</h2><p class="sum">S&amp;P 500 faldt 0,84 procent onsdag, mens Anthropic gik mod strømmen og steg 2,0 procent.</p>
+<div class="body"><p>Ifølge <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">referatet<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>referatet</strong> Et skriftligt sammendrag af drøftelserne på centralbankens rentemøde, som offentliggøres omkring tre uger efter. Her viste det, at næsten alle Fed-folk venter flere renteforhøjelser.</span></span> fra centralbankens møde 8.–9. december mente »næsten alle« deltagere, at flere renteforhøjelser sandsynligvis bliver nødvendige i 2027, og et par stykker var klar til større skridt end et kvart <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-2" aria-describedby="term-5-2">procentpoint<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-2" role="tooltip"><strong>procentpoint</strong> Forskellen mellem to procentsatser. Et kvart procentpoint betyder fx, at renten går fra 4–4,25 til 4,25–4,5 procent.</span></span>, hvis inflationen ikke bevæger sig mod 2 procent. Fed hævede i december renten til 4–4,25 procent og ser i stigende grad inflationen som et resultat af en stærk økonomi – især de enorme investeringer i AI. Investorerne venter en ny forhøjelse på mødet 26.–27. januar.</p><p>Onsdag lukkede S&amp;P 500 i 7.331,44 (−0,84 procent), Nasdaq i 24.729,82 (−0,83 procent), og Dow Jones endte under 50.000 i 49.962,51 (−0,98 procent). Nvidia faldt 2,46 procent til 136,67 dollar og Meta 2,34 procent til 705,19 dollar.</p><p>Anthropic steg onsdag 2,0 procent til 153,37 dollar, og Tesla 0,86 procent til 387,54 dollar. Torsdag er årets sidste handelsdag på Wall Street.</p></div>
+<p class="src">Kilde: The Guardian (Reuters) · <a href="https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://borsen.dk/nyheder/markedsberetninger/aktieluk-i-usa-rentefrygt-sendte-aktier-ned-micron-fortsatte-nedtur" rel="noopener">Børsen: Aktieluk i USA</a></li><li><a href="https://finance.yahoo.com/quote/ANT/history/" rel="noopener">Yahoo Finance: Anthropic (ANT)</a></li></ul>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-ai">AI &amp; tech</span><span class="unc">Ubekræftet</span></div><h2>Forsker: Claude Desktop hentede ny skjult fingeraftrykskode sekunder efter, at den første var fjernet</h2><p class="sum">Påstanden om »Glistening Summit« er ikke bekræftet – men den kommer midt i en storm af opsigelser og kritik.</p>
+<div class="body"><p>Sikkerhedsforskeren Omer Goldberg skriver på X, at Claude Desktop fire sekunder efter, at Anthropic fjernede det skjulte modul »Umber Finch«, hentede kode, der kan aktivere et andet <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-6-1" aria-describedby="term-6-1">fingeraftryksmodul<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-6-1" role="tooltip"><strong>fingeraftryksmodul</strong> Kode, der samler tekniske kendetegn ved en computer – fx diskkryptering og VPN – så maskinen kan genkendes. Her skulle det ifølge Anthropic afsløre folk, der masseopretter konti.</span></span> kaldet »Glistening Summit«, som bruger samme server-adresse. Påstanden er hverken bekræftet af Anthropic eller uafhængigt efterprøvet.</p><p>Anthropic har oplyst, at testen med Umber Finch kørte 15.–27. december på under 10 procent af Free-, Pro-, Max- og Ultra-konti med Claude Desktop. Den indsamlede bl.a., om disken var krypteret, og om der blev brugt VPN, for at finde folk, der opretter falske konti i stor stil og videresælger adgang. Firmaet siger, at det ikke læste chats, og at dataene slettes.</p><p>Ifølge CNBC er det anden gang på et halvt år, at Anthropic fjerner skjult indsamlingskode, efter at udefrakommende har fundet den. Nogle brugere har opsagt deres abonnement, og Marcel Salathé fra EPFL&#x27;s AI-center er holdt op med at bruge Claude privat.</p></div>
+<p class="src">Kilde: Omer Goldberg på X · <a href="https://x.com/omeragoldberg/status/2138060760173490359" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html" rel="noopener">CNBC: Modreaktionen sætter Anthropics ry på prøve</a></li></ul>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Lækket lydoptagelse: Metas AI-chef siger, at AI bliver bedre end mennesker til at bygge virksomheder</h2><p class="sum">Alexandr Wang har undskyldt sit sprog – men ikke sine forudsigelser.</p>
+<div class="body"><p>New York Times har fået fat i en optagelse fra et lukket arrangement i sommer, hvor Metas AI-chef Alexandr Wang talte i 45 minutter til en gruppe startup-stiftere. »AI kommer helt sikkert til at være bedre til at bygge virksomheder end mennesker,« sagde han ifølge avisen og kaldte mennesker »så dumme« – med et skældsord for mennesker med indlæringsvanskeligheder.</p><p>Wang sagde også, at få AI-firmaer snart vil kontrollere verdensøkonomien, og kaldte kapitalisme »et falsk mål«. Undgår menneskeheden katastrofer som en krig med Kina, vil AI skabe enorm rigdom, som regeringerne fordeler: »Måske ligner verden bare Norge.« Metas egen tidligere model Llama 4 kaldte han »en dårlig model«.</p><p>På X skrev Wang, at sprogbruget var »totalt dumt og forkert«, men han trækker ikke forudsigelserne tilbage og siger, at citaterne er taget ud af sammenhæng. Investeringsfirmaet Greenoaks, der stod bag arrangementet, siger, at samtalen var off the record og blev optaget ulovligt.</p></div>
+<p class="src">Kilde: The Next Web · <a href="https://thenextweb.com/news/alexandr-wang-meta-apology-leaked-audio-humans-so-stupid" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.newsweek.com/what-alexandr-wang-said-at-event-as-meta-ai-chief-issues-apology-12893839" rel="noopener">Newsweek</a></li></ul>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>Snapchat indfører 90 minutters dagligt loft for teenagere – og Californiens lov mod vanedannende funktioner træder i kraft</h2><p class="sum">Snap betaler op til 500 millioner dollar i forlig med amerikanske stater, og en dommer afviser Google, Meta og TikToks forsøg på at stoppe ny lov 1. januar.</p>
+<div class="body"><p>Som del af et forlig med 39 amerikanske stater og territorier indfører Snapchat et dagligt tidsloft på 90 minutter for teenagere, begrænsninger om natten, mere kontrol over det algoritmiske feed og aldersverifikation. Snap betaler 350 millioner dollar, som kan stige til 500 millioner, hvis flere stater tilslutter sig. Meta indgik et lignende forlig i august med et samlet loft på to timer om dagen på Instagram og Facebook.</p><p>Samme dag afviste dommer Edward Davila i en 61 sider lang kendelse Google, Meta og TikToks krav om et <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">foreløbigt forbud<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>foreløbigt forbud</strong> En midlertidig kendelse, der sætter en lov eller handling på pause, mens selve sagen kører. Her fik techgiganterne nej, så loven gælder fra 1. januar.</span></span> mod Californiens nye lov, AB 1709. Loven forbyder »psykologisk udnyttende funktioner« for børn, fx personlige anbefalinger og autoplay, og kræver, at børnekonti med sådanne funktioner slettes.</p><p>Loven træder i kraft 1. januar. Google siger, at firmaet er uenigt og vil anke.</p></div>
+<p class="src">Kilde: The Verge · <a href="https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.theguardian.com/technology/2026/dec/30/california-social-media-law-meta-google-tiktok" rel="noopener">The Guardian: Dommer afviser techgiganterne</a></li></ul>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-ivk">Iværksætteri</span></div><h2>12 vindere af 30-dages hackathon tjente 394.238 dollar i overskud på helt nye forretninger</h2><p class="sum">Marc Lou og Jack Friks&#x27; konkurrence med 150.000 dollar i præmier blev vundet af en sælger af julefilm via Meta-annoncer.</p>
+<div class="body"><p>Deltagerne i hackathonen skulle starte en ny forretning og blev rangeret efter overskud over 30 dage. De 12 vindere tjente tilsammen 394.238 dollar i overskud – før præmiepengene – og alle deltagere omsatte for næsten 1 million dollar, skriver Marc Lou.</p><p>Vinderen @joshiii999 tjente 190.517 dollar i overskud på at sælge julefilm via Meta-annoncer; den <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-9-1" aria-describedby="term-9-1">mediane<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-9-1" role="tooltip"><strong>mediane</strong> Den midterste værdi, når alle målinger stilles op i rækkefølge. Halvdelen af køberne betalte altså inden for 14 minutter efter at have klikket på annoncen.</span></span> tid fra klik på annoncen til betaling var 14 minutter. Fire af top 30 solgte personlige julegaver. @ErnestoSOFTWARE tjente 44.394 dollar på at sælge reaktionsvideoer, @indexsy 23.000 dollar på at hjælpe bureauer med at finde lokale virksomheder uden hjemmeside, og @adrianabelarde 6.000 dollar på animerede ikoner – 95 kunder på 11 dage alene ved at poste det, han byggede, på X.</p><p>Præmiepengene kom fra AI-videofirmaet Higgsfield AI.</p></div>
+<div class="xembed"><blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true"><a href="https://x.com/jackfriks/status/2138310532474024196">Video på X</a></blockquote></div><p class="vcap">Jack Friks præsenterer vinderne af hackathonen. · Video: Jack Friks på X</p>
+<p class="src">Kilde: Marc Lou på X · <a href="https://x.com/marclou/status/2138358663077060847" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.ship-or-die.com/100k-hackathon/leaderboard" rel="noopener">Resultatliste og opsummering</a></li><li><a href="https://x.com/jackfriks/status/2138310532474024196" rel="noopener">Jack Friks&#x27; opslag</a></li></ul>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-frem">Fremtid</span></div><h2>Microsofts AI-chef: AI bliver klogere end mennesker i 2027</h2><p class="sum">Mustafa Suleyman kommer med 15 forudsigelser – fra over 100.000 AI-robotter i fabrikker til AI, der stiller bedre diagnoser end lægen.</p>
+<div class="body"><p>Mustafa Suleyman, der leder Microsofts AI-forretning, skriver på X, at AI næste år bliver mere intelligent end mennesker, fordi AI i stigende grad selv hjælper med at designe, træne og forbedre ny AI. Han kalder udviklingen virkelig farlig og AI den største udfordring, menneskeheden har stået over for, og opfordrer bl.a. USA og Kina til at samarbejde om fælles regler.</p><p>Blandt forudsigelserne: Over 100.000 AI-robotter vil i 2027 tage hårde opgaver i fabrikker og lagre, primært i Kina, og AI vil for alvor begynde at overtage kontorarbejde. AI vil ifølge Suleyman også blive bedre end din læge til at stille diagnoser og designe proteiner, antistoffer og genterapi hurtigere end laboratorier.</p><p>Techjournalist Nikolaj Sonne siger til DR, at der sker »nogle vilde ting lige nu«, men at strøm og regnekraft sætter et loft over udviklingen.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/viden/teknologi/microsofts-ai-chef-er-dybt-rystet-og-kommer-med-spaadomme-ai-naeste-aar" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-inv">Investering</span></div><h2>C25 sluttede 2026 med et plus på 11,1 procent</h2><p class="sum">De danske eliteaktier er handlet for sidste gang i år – bedre end USA, men lidt efter Europa.</p>
+<div class="body"><p>Handlen med danske aktier sluttede onsdag ved 17-tiden, og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-11-1" aria-describedby="term-11-1">C25-indekset<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-11-1" role="tooltip"><strong>C25-indekset</strong> Et indeks over de 25 mest handlede aktier på børsen i København, bl.a. Novo Nordisk, Mærsk og Vestas. Et plus på 11,1 procent betyder, at de samlet steg så meget i værdi i 2026.</span></span> endte året med en stigning på 11,1 procent. Indekset lukkede i 2.027,07 point.</p><p>Ifølge Jacob Pedersen, investeringsstrateg i Middelfart Sparekasse, har de danske aktier hentet lidt af det store efterslæb, de har haft, siden Donald Trump blev præsident. »Vi er stadig et par procent efter Europa i år, men vi har klaret os bedre end USA,« siger han.</p><p>Novos nedtur har ifølge Pedersen smittet af på de andre danske aktier og præger stadig de udenlandske investorer, mens Ørsted og Vestas har klaret sig trods amerikansk modvind. Han vurderer, at det danske aktiemarked ikke er dyrt målt mod de historiske niveauer.</p></div>
+<p class="src">Kilde: DR (Ritzau) · <a href="https://www.dr.dk/nyheder/penge/det-danske-c25-indeks-er-lukket-i-aar-med-et-plus-paa-11-1-procent" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-frem">Fremtid</span></div><h2>MKBHD har fået sin Tesla Cybercab – men den kører ikke på motorvej, i kraftig regn eller under minus 2 grader</h2><p class="sum">Den kendte YouTuber fik bilen to dage før fristen i sit væddemål med Elon Musk.</p>
+<div class="body"><p>Marques Brownlee, bedre kendt som MKBHD med 21,5 millioner abonnenter på YouTube, har fået leveret en Tesla Cybercab i Austin – ifølge ham selv den tredje privatejede. Han har lagt en otte minutter lang gennemgang af bilen på X.</p><p>Tesla har fortalt ham, at den tosædede bil til 29.990 dollar ikke kører på motorvej, ikke kører over 50 miles i timen (cirka 80 km/t) og ikke kører i kraftig regn eller under 28 grader Fahrenheit (cirka −2 grader celsius). Derudover kører den kun selv inden for Teslas <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-12-1" aria-describedby="term-12-1">geofence<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-12-1" role="tooltip"><strong>geofence</strong> Et digitalt afgrænset område på kortet, hvor bilen må køre selv. Uden for Teslas Robotaxi-områder som Austin kører Cybercabben ikke selv.</span></span>. I Austin faldt temperaturen allerede juledag til 27 grader Fahrenheit.</p><p>Brownlee bor i New Jersey, hvor Tesla ikke har nogen Robotaxi-tjeneste, så bilen kører slet ikke selv dér. Han synes dog, at den kører meget godt i Austin.</p></div>
+<div class="xembed"><blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true"><a href="https://x.com/MKBHD/status/2138068379009491227">Video på X</a></blockquote></div><p class="vcap">MKBHD&#x27;s gennemgang af sin Cybercab. · Video: Marques Brownlee (MKBHD) på X</p>
+<p class="src">Kilde: Electrek · <a href="https://electrek.co/2026/12/30/tesla-cybercab-mkbhd-no-highways-28-degrees/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.netinfluencer.com/marques-brownlee-gets-a-tesla-cybercab-after-musk-tied-its-first-sales-to-their-bet/" rel="noopener">Net Influencer: Væddemålet med Musk</a></li></ul>
+</article>
+<article id="13"><div class="kick"><span class="num">13</span><span class="tag t-egne">Musik</span></div><h2>Sagen Wise Music mod Suno rykker hurtigt frem – der står op mod 550 millioner dollar på spil</h2><p class="sum">En dommer er udpeget, og de første frister ligger allerede i marts 2027.</p>
+<div class="body"><p>Musikforlaget Wise Music sagsøgte for omkring to uger siden både AI-musiktjenesten Suno og, i en separat sag, Anthropic for ulovlig træning, flere brud på <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-13-1" aria-describedby="term-13-1">DMCA<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-13-1" role="tooltip"><strong>DMCA</strong> USA&#x27;s ophavsretslov for det digitale område fra 1998. Den forbyder bl.a. at fjerne oplysninger om, hvem der ejer ophavsretten til et værk.</span></span> og krænkende output. Nu er Suno-sagen tildelt dommer Nathanael Cousins, og flere frister er sat til marts.</p><p>Mod Suno kræver Wise næsten 550 millioner dollar i <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-13-2" aria-describedby="term-13-2">lovbestemt erstatning<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-13-2" role="tooltip"><strong>lovbestemt erstatning</strong> Et erstatningsbeløb pr. krænket værk, som loven fastsætter, så sagsøgeren ikke skal bevise sit præcise tab. Her kan det løbe op i næsten 550 millioner dollar mod Suno.</span></span>, og samlet set over 1 milliard dollar på tværs af sagerne. Samme advokat, Richard Busch, fører flere lignende sager mod de to selskaber.</p><p>Ifølge Digital Music News er situationen mere risikabel for Suno end for Anthropic, fordi Suno ikke har en børsnotering i milliardklassen i ryggen, og fordi Sunos omlægning af træning og regler efter forliget med Warner Music ikke har ført til licensaftaler med de andre store pladeselskaber.</p></div>
+<p class="src">Kilde: Digital Music News · <a href="https://www.digitalmusicnews.com/2026/12/29/wise-music-suno-lawsuit-schedule/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="14"><div class="kick"><span class="num">14</span><span class="tag t-godt">Sjovt</span></div><h2>Premierministerens hund skal flytte ind i Downing Street – nu frygter de ansatte for katten Larry</h2><p class="sum">Andy Burnhams nytårsforsæt kan blive en prøvelse for den 19-årige kat, der har overlevet syv premierministre.</p>
+<figure class="fig"><img src="../img/2026-12-31/larry.jpg" alt="Katten Larry sidder på gaden foran Downing Street 10" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Billede: Ritzau Scanpix via DR</figcaption></figure>
+<div class="body"><p>Katten Larry har været et fast holdepunkt i Downing Street 10, mens den ene premierminister efter den anden er flyttet ind og ud. Han kom til i 2011 under David Cameron, og den nuværende premierminister, Andy Burnham, er den syvende, han har delt adresse med.</p><p>Nu har Burnham afsløret, at hans nytårsforsæt er at lade sin hund flytte ind, og det bekymrer de ansatte, skriver The Guardian. »Han har endnu ikke sat sine poter indenfor, og vi er stadig ved at finde ud af, hvilke diplomatiske konsekvenser hans ankomst kan få for katten Larry. Indtil videre går vi ud fra, at de to aldrig bør mødes,« siger Burnham.</p><p>Larry er 19 år, men stadig frisk og ved godt helbred. Han har mødt flere statsledere end de fleste – også Mette Frederiksen, da hun besøgte Liz Truss i 2022.</p></div>
+<p class="src">Kilde: DR · <a href="https://www.dr.dk/nyheder/udland/overlever-katten-larry-med-en-hund-i-huset-ansatte-frygter-det-vaerste" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://www.theneurondaily.com/" rel="noopener">The Neuron</a> – Dagligt, letlæst nyhedsbrev om nye AI-værktøjer og -nyheder.</li>
+<li><a href="https://www.kyivpost.com/" rel="noopener">Kyiv Post</a> – Ukrainsk engelsksproget avis med løbende dækning af krigen og fredsforhandlingerne.</li>
+<li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="noopener">Federal Reserve – FOMC-kalender og referater</a> – Den amerikanske centralbanks egne rentebeslutninger, prognoser og mødereferater.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 65</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
