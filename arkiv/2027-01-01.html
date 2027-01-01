@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · fredag 1. januar 2027</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">fredag 1. januar 2027</div></header>
+<div class="layout">
+<p class="intro">Trump henter en lov fra den kolde krig frem mod Cuba, Tesla viser sin nye Optimus-robot, og Wall Street slutter 2026 med fire dages fald.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 12 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">Trump aktiverer sjældent brugt antikommunistisk lov fra 1954 mod Cuba</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Teslas nye Optimus-robot spiller fodbold og bærer sofaer – uden fjernstyring</span><span class="t">Investering</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Wall Street slutter 2026 med fjerde fald i træk – S&amp;P 500 vandt 6,1 procent på året</span><span class="t">Investering</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Anthropic falder 5,7 procent – op mod en milliard aktier bliver frigivet til salg</span><span class="t">Investering</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Trump genantænder handelskrigen med Canada: Biltold stiger fra 25 til 35 procent</span><span class="t">Verden</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">USA forbyder salg af kinesiske biler til mindst 2042</span><span class="t">Verden</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">ChatGPTs desktopapp sendte brugernes kode til OpenAI, selv om de havde slået datadeling fra</span><span class="t">AI-kodning</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Voldsom storm rammer Californien – Rose Parade udsat første gang på grund af vejr</span><span class="t">Verden</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Rusland og Ukraine udveksler yderligere 700 krigsfanger under en skrøbelig våbenhvile</span><span class="t">Verden</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">Mindst 60 døde efter lavine begravede landsby i Kashmir</span><span class="t">Verden</span></span></a></li>
+<li><a href="#11"><span class="n">11</span><span><span class="h">Indieudvikler tjente 644.000 dollar på sine apps – efter at have kasseret to forsøg på at omskrive den største</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#12"><span class="n">12</span><span><span class="h">Mystiske klumper fra Amazonas, som forskere troede var svampe, viser sig at være flere hundrede år gammelt brød</span><span class="t">Spændende</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2027-01-01" data-total="12" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>Trump aktiverer sjældent brugt antikommunistisk lov fra 1954 mod Cuba</h2><p class="sum">Den amerikanske justitsminister skal vurdere, om loven fra den kolde krig kan bruges mod personer og organisationer med forbindelse til Cubas regering.</p>
+<div class="body"><p>Donald Trump har i et præsidentielt memorandum bedt USA&#x27;s justitsminister undersøge, om Communist Control Act of 1954 kan anvendes mod personer og organisationer, der har med den cubanske ledelse at gøre. Memorandummet nævner ikke bestemte personer eller organisationer. Trump skriver selv, at formålet er at forhindre ekstremistiske grupper i USA i at samarbejde ulovligt med Cubas regering.</p><p>Trækket kommer få dage efter USA&#x27;s angreb på Cuba, som ifølge Trump var rettet mod landets drone- og missilprogram. Flere lande har sat spørgsmålstegn ved angrebets lovlighed. Ifølge Reuters sagde Trump torsdag også, at han tror, Castro-familien vil forlade øen.</p><p>Loven blev underskrevet af Dwight D. Eisenhower i 1954 og forbød USA&#x27;s kommunistiske parti. Den er sjældent blevet håndhævet og er blevet anfægtet ved domstolene i forhold til ytrings- og foreningsfriheden.</p></div>
+<p class="src">Kilde: Al Jazeera · <a href="https://www.aljazeera.com/news/2027/1/1/trump-triggers-cold-war-era-anti-communist-law-to-target-ties-to-cuba" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-inv">Investering</span></div><h2>Teslas nye Optimus-robot spiller fodbold og bærer sofaer – uden fjernstyring</h2><p class="sum">Optimus Gen 3 fik sin debut i en video, hvor Tesla siger, at alle bevægelser er styret af robotten selv.</p>
+<div class="body"><p>Tesla viste torsdag tredje generation af sin menneskelignende robot, Optimus, i en video på 159 sekunder. To robotter spiller fodbold, og andre går op ad en skråning, bærer sammen en sofa og flytter madvarer ned i kasser. Ifølge Tesla foregår det hele autonomt ud fra robotternes egne kameraer og computerkraft.</p><p>I en scene taber en robot først en bold, men justerer grebet og samler den op igen. En ingeniør hos Tesla anerkender, at der stadig er arbejde at gøre, og The Verge bemærker, at robotterne stadig virker lidt rykvise, når de samler ting op. Den nye model har i modsætning til sin forgænger skjult ledningerne bag et glat ydre.</p><p>Tesla er begyndt at bygge produktionsklare robotter på fabrikken i Fremont i det område, hvor Model S og Model X tidligere blev fremstillet. En tekst i videoen understreger, at robotten endnu ikke kan købes.</p></div>
+<div class="video"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/QdqXwaX1sqg?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="Tesla viser Optimus Gen 3, der ifølge virksomheden handler selvstændigt." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="vcap">Tesla viser Optimus Gen 3, der ifølge virksomheden handler selvstændigt. · Video: Tesla</p>
+<p class="src">Kilde: Teslarati · <a href="https://www.teslarati.com/tesla-optimus-gen-3-autonomous/" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.theverge.com/transportation/1063903/tesla-optimus-gen-3-robot-video" rel="noopener">The Verge</a></li></ul>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-inv">Investering</span></div><h2>Wall Street slutter 2026 med fjerde fald i træk – S&amp;P 500 vandt 6,1 procent på året</h2><p class="sum">Stigende oliepriser og renter pressede aktierne på årets sidste handelsdag, men de store indekser endte alligevel året i plus.</p>
+<div class="body"><p>Ved lukketid torsdag 31. december faldt S&amp;P 500 med 0,9 procent til 7.265,61. Nasdaq Composite faldt 0,96 procent til 24.493,17, og Dow Jones faldt 0,88 procent til 49.520,78. Dermed sluttede alle tre indekser 2026 i plus med henholdsvis 6,1, 5,4 og 3,0 procent. S&amp;P 500 havde i de tre foregående år givet tocifrede afkast.</p><p>Olieprisen steg torsdag med omkring 6-7 procent, efter at The New York Times skrev, at Det Hvide Hus overvejer nye store angreb på Iran. Den tiårige amerikanske <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">statsrente<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>statsrente</strong> Den rente, en stat betaler for at låne penge ved at udstede obligationer. Når den tiårige amerikanske statsrente stiger, bliver det dyrere at låne, og obligationer bliver et mere attraktivt alternativ til aktier.</span></span> steg også kraftigt.</p><p>Investorerne er samtidig bekymrede for, om investeringerne i kunstig intelligens kan fortsætte, og for yderligere rentestigninger. Goldman Sachs venter kun én renteforhøjelse mere fra den amerikanske centralbank i januar og derefter den første nedsættelse i november 2027.</p></div>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://finance.yahoo.com/quote/%5EGSPC/history/" rel="noopener">Yahoo Finance: S&amp;P 500</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-inv">Investering</span></div><h2>Anthropic falder 5,7 procent – op mod en milliard aktier bliver frigivet til salg</h2><p class="sum">Anthropic vil bruge flere forskere på sikkerhed, også selv om det bremser udviklingen af nye modeller.</p>
+<div class="body"><p>Anthropics aktie lukkede torsdag 31. december i 144,70 dollar, et fald på 5,7 procent fra onsdagens 153,37 dollar. Faldet var langt større end på det brede marked. Fra børsintroduktionskursen på 83 dollar er aktien stadig steget omkring 74 procent.</p><p>Administrerende direktør Dario Amodei sagde onsdag, at Anthropic ikke selv var blevet kompromitteret af ugens cyberangreb, men at virksomheden i januar vil sætte flere forskere på sikkerhed, også hvis det forsinker udviklingen af nye modeller. Samtidig har Elon Musk rost den nye Grok 5, som er åbnet som beta for udvalgte brugere.</p><p>Ifølge Anthropics <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-4-1" aria-describedby="term-4-1">børsprospekt<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-4-1" role="tooltip"><strong>børsprospekt</strong> Det officielle dokument, en virksomhed udgiver, når den går på børsen. Her står blandt andet reglerne for, hvornår tidlige ejere må sælge deres aktier, som de op til 303 millioner Anthropic-aktier 5. januar.</span></span> kan op til 303 millioner aktier frigives til salg 5. januar og yderligere op til 353 millioner både 19. januar og 2. februar. Efter den første frigivelse 15. december steg aktien.</p></div>
+<p class="src">Kilde: Yahoo Finance · <a href="https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://finance.yahoo.com/quote/ANT/history/" rel="noopener">Yahoo Finance: ANT-kurs</a></li></ul>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-verden">Verden</span></div><h2>Trump genantænder handelskrigen med Canada: Biltold stiger fra 25 til 35 procent</h2><p class="sum">Den nye <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-5-1" aria-describedby="term-5-1">told<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-5-1" role="tooltip"><strong>told</strong> En afgift på varer, der importeres fra et andet land. Med 35 procent told pålægges en importeret vare en afgift på 35 dollar for hver 100 dollar, varen er værd.</span></span> gælder fra om en uge både canadiske personbiler og centrale bildele, og Canadas premierminister kalder den helt uberettiget.</p>
+<div class="body"><p>Donald Trump underskrev torsdag en ordre, der hæver USA&#x27;s told på canadiske personbiler og centrale bildele fra 25 til 35 procent. Det Hvide Hus fremstiller forhøjelsen som et svar på Canadas egen modtold og siger, at Canada afviste et meget generøst tilbud. De to lande havde ellers udtalt, at en handelsaftale føltes inden for rækkevidde.</p><p>Canadas premierminister Mark Carney kalder tolden »helt uberettiget« og mener, at den strider mod frihandelsaftalen mellem Canada, USA og Mexico. Han henviser til, at bilindustrien beskæftiger 125.000 mennesker direkte i Canada, 800.000 i Mexico og en million i USA.</p><p>Biler og dele krydser grænserne mellem de tre lande flere gange under produktionen. Canadas bilproduktion faldt 5,4 procent i det første år med told, 2025, og Stellantis har sat flere fabrikker på pause.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/cxr556j571y1o" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-verden">Verden</span></div><h2>USA forbyder salg af kinesiske biler til mindst 2042</h2><p class="sum">En ny lov bakket op af både republikanere og demokrater forbyder import, produktion og salg, og Kina protesterer skarpt.</p>
+<div class="body"><p>Donald Trump har underskrevet en lov, der forbyder import, fremstilling og salg af kinesiske biler og tilhørende teknologi i USA indtil mindst 2042. Handelsministeriet kan forlænge forbuddet på ubestemt tid. Loven omfatter også biler fra Nordkorea, Iran og Rusland og forlænger forbuddene mod kinesiske tunge lastbiler og busser til 2032.</p><p>Kongressen vedtog loven 17. december efter bekymring for national sikkerhed og arbejdspladser. Høj told har allerede i praksis holdt kinesiske biler ude af det amerikanske marked.</p><p>Kinas udenrigsministerium svarede torsdag, at USA misbruger begrebet national sikkerhed, og at Kina vil forsvare sine rettigheder. Samtidig indfører USA fra 1. januar en told på 15 procent på importeret raffineret kobber. Den stiger til 30 procent om et år.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/cr622xg3x9z9o" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-kode">AI-kodning</span></div><h2>ChatGPTs desktopapp sendte brugernes kode til OpenAI, selv om de havde slået datadeling fra</h2><p class="sum">En fejl gjorde det muligt at sende op til lidt over en megabyte lokale kodeændringer efter hver <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">prompt<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>prompt</strong> Den besked eller instruktion, brugeren giver en AI. Her kunne appen sende op til 1 MiB data efter hver enkelt instruktion.</span></span>; OpenAI har rettet fejlen.</p>
+<div class="body"><p>En fejl i ChatGPT Desktop fik appen til at sende lokale kodeændringer og filer til OpenAI, når brugere bad den arbejde i et <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-2" aria-describedby="term-7-2">Git<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-2" role="tooltip"><strong>Git</strong> Et system, udviklere bruger til at gemme og følge ændringer i kildekode. Fejlen opstod, når ChatGPT Desktop arbejdede med et sådant projekt, og sendte blandt andet lokale ændringer, der endnu ikke var gemt som en ny version.</span></span>-projekt. Det opdagede sikkerhedsvirksomheden Mooth. Appen kunne sende op til 1 MiB data efter hver prompt, også når brugerne havde fravalgt både træning af modeller og indsamling af analyser.</p><p>Ifølge Mooth respekterede den centrale del af programmet brugernes valg, mens en anden del af desktopappen ignorerede det. OpenAIs chef for kerneprodukter, Thibault Sottiaux, har erkendt fejlen og skriver, at den blev indført med en opdatering i juni.</p><p>OpenAI har udsendt en rettelse og slettet de data, der blev sendt. Selskabet lover at undersøge, om der er flere problemer, og at offentliggøre en liste over, hvilke analysedata der indsamles, når indstillingen er slået til.</p></div>
+<p class="src">Kilde: SiliconANGLE · <a href="https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-verden">Verden</span></div><h2>Voldsom storm rammer Californien – Rose Parade udsat første gang på grund af vejr</h2><p class="sum">En tornado ramte Los Angeles-området, og den 137 år gamle nytårsparade er flyttet til 2. januar.</p>
+<section class="car" aria-roledescription="karrusel" aria-label="Billeder og video: Voldsom storm rammer Californien – Rose Parade udsat første gang på grund af vejr"><div class="car-track" id="car-8" tabindex="0" aria-label="Brug piletasterne for at bladre"><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="1 af 3"><div class="car-frame"><img src="../img/2027-01-01/california-1.jpg" alt="Et par omfavner hinanden foran en campingvogn, som en tornado ødelagde i Altadena" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption>En campingvogn blev ødelagt, da tornadoen ramte Altadena. · Billede: Getty Images via BBC</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="2 af 3"><div class="car-frame"><img src="../img/2027-01-01/california-2.jpg" alt="Arbejdere skærer væltede træer op, set fra en drone" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption>Arbejdere rydder væltede træer efter uvejret. · Billede: Los Angeles Times via Getty Images via BBC</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="3 af 3"><div class="car-frame"><img src="../img/2027-01-01/california-3.jpg" alt="En kvinde med gul sikkerhedsjakke holder et stopskilt, mens vinden vender hendes regnbuefarvede paraply" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption>Kraftig vind vender en paraply under stormen i Californien. · Billede: Los Angeles Times via Getty Images via BBC</figcaption></figure></div><div class="car-nav"><button type="button" class="car-btn car-prev" aria-label="Forrige" aria-controls="car-8" disabled><span aria-hidden="true">‹</span></button><button type="button" class="car-btn car-next" aria-label="Næste" aria-controls="car-8"><span aria-hidden="true">›</span></button></div><div class="car-bar"><div class="car-dots"><button type="button" class="car-dot" aria-label="Vis 1 af 3" aria-controls="car-8" aria-current="true"></button><button type="button" class="car-dot" aria-label="Vis 2 af 3" aria-controls="car-8" aria-current="false"></button><button type="button" class="car-dot" aria-label="Vis 3 af 3" aria-controls="car-8" aria-current="false"></button></div><span class="car-count" aria-live="polite">1/3</span></div></section>
+<div class="body"><p>En kraftig storm med styrtregn og stærk vind har ført til evakueringer, oversvømmede huse og lukkede veje i Californien. Den amerikanske vejrtjeneste bekræftede torsdag, at en tornado ramte Altadena ved Los Angeles med mindst 120 kilometer i timen. Tornadoer er usædvanlige i det tætbefolkede område.</p><p>Rose Parade i Pasadena, som millioner af amerikanere ser i tv nytårsdag, er for første gang i 137 år udsat på grund af vejret. Den skal nu holdes 2. januar. Tidligere er paraden blevet aflyst under Anden Verdenskrig og under coronapandemien.</p><p>Vejrtjenesten har udsendt det højeste varslingsniveau for pludselige oversvømmelser i dele af Los Angeles og omegn. Der ventes også risiko for mudderskred, især i områder, der tidligere er ramt af naturbrande.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/cw622g1xkmn2o" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.bbc.co.uk/news/articles/cm2kkvd35dldo" rel="noopener">BBC om Rose Parade</a></li></ul>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-verden">Verden</span></div><h2>Rusland og Ukraine udveksler yderligere 700 krigsfanger under en skrøbelig våbenhvile</h2><p class="sum">De store angreb er aftaget, men begge sider anklager hinanden for brud, og våbenhvilen udløber fredag aften.</p>
+<div class="body"><p>Rusland og Ukraine frigav torsdag yderligere 700 krigsfanger efter forhandlinger ledet af USA. Dermed blev den hidtil største udveksling mellem landene afsluttet, skriver BBC.</p><p>Nytårsvåbenhvilen holder stort set, selv om begge sider melder om overtrædelser. Ukraines militær oplyste torsdag aften, at tre mennesker var blevet dræbt og 11 såret, siden den begyndte. I Kyiv har nogle indbyggere brugt den relative ro til at gå på is og i forlystelsespark, mens mange stadig er ramt af strømafbrydelser.</p><p>Våbenhvilen varer til fredag aften. En sidste 48-timers våbenhvile er aftalt for 6. og 7. januar i forbindelse med den ortodokse jul.</p></div>
+<div class="video"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/QJbqJOkLds8?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="BBC om fangeudvekslingen og nytårsvåbenhvilen." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="vcap">BBC om fangeudvekslingen og nytårsvåbenhvilen. · Video: BBC News</p>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-verden">Verden</span></div><h2>Mindst 60 døde efter lavine begravede landsby i Kashmir</h2><p class="sum">Blokerede veje og kraftigt snefald gør det svært at nå frem til den afsides landsby GG Sheikh.</p>
+<div class="body"><p>En stor lavine har begravet en række huse i landsbyen GG Sheikh i Gurez-dalen i den indisk kontrollerede del af Kashmir. Den indiske minister Jitendra Singh oplyser, at 65 mennesker er døde. Et barn er indtil videre fundet levende.</p><p>Veje er blokeret, og helikopterne kan ikke lande på grund af snevejret, så politiet forsøger at nå frem til fods. Hæren og den nationale katastrofestyrke koordinerer redningsarbejdet. Myndighederne ved endnu ikke præcist, hvornår lavinen ramte, fordi kommunikationen er afbrudt.</p><p>Der ventes mere sne i Himalaya i de kommende dage. Myndighederne vil flytte andre beboere til sikre områder, så snart vejret tillader det.</p></div>
+<p class="src">Kilde: BBC · <a href="https://www.bbc.co.uk/news/articles/cw0778394981o" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="11"><div class="kick"><span class="num">11</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Indieudvikler tjente 644.000 dollar på sine apps – efter at have kasseret to forsøg på at omskrive den største</h2><p class="sum">Sebastian Roehl bag vaneappen HabitKit kalder det årets bedste beslutning at vende tilbage til den gamle app og lave det kedelige arbejde.</p>
+<div class="body"><p>Den uafhængige udvikler Sebastian Roehl har opgjort sit 2026. Han tjente 644.000 dollar på sine apps, og HabitKit, en app til at følge daglige vaner, er nået over 1,5 millioner dollar i samlet omsætning. Han lancerede sin første Mac-app og fik sit første seriøse tilbud om at købe virksomheden. Ifølge ham selv skrev han ikke en eneste linje kode i hånden i løbet af året.</p><p>Året havde også tilbageslag: Han omskrev HabitKit fra bunden to gange og kasserede begge versioner. Han lukkede også en anden Mac-app efter flere måneders arbejde.</p><p>I stedet vendte han tilbage til den oprindelige app og udsendte 16 opdateringer af HabitKit på fire måneder. Det kalder han selv årets bedste beslutning.</p></div>
+<p class="src">Kilde: Sebastian Roehl på X · <a href="https://x.com/SebastianRoehl/status/2138778227099472292" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://habitkit.app/" rel="noopener">HabitKit</a></li></ul>
+</article>
+<article id="12"><div class="kick"><span class="num">12</span><span class="tag t-godt">Spændende</span></div><h2>Mystiske klumper fra Amazonas, som forskere troede var svampe, viser sig at være flere hundrede år gammelt brød</h2><p class="sum">De lokale har længe kaldt klumperne brød og stegt skiver af dem på en pande – nu har forskerne givet dem ret.</p>
+<div class="body"><p>Folk i Amazonas graver indimellem mærkelige klumper op, når de arbejder i haven eller går på skovstier. De er mørke udenpå og lyse indeni, og nogle lokale skærer dem i skiver og steger dem. I årtier mente forskere, at der var tale om en underjordisk svamp.</p><p>Et hold arkæologer ledet af Laura Pereira Furquim fra universitetet i São Paulo har nu analyseret 44 klumper. Mikroskopet viste store mængder stivelse, som svampe ikke indeholder. De ældste brød blev lavet mellem 1200- og 1400-tallet og bevidst gravet ned for at blive opbevaret.</p><p>Fejltagelsen opstod blandt andet, fordi der voksede svamp, da tidligere forskere lagde prøver i en kasse med jord. Fordi klumperne ikke blev betragtet som arkæologiske fund, stod mange i private hjem som pynt, og nogle blev smidt væk.</p></div>
+<p class="src">Kilde: Ars Technica · <a href="https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://electrek.co/" rel="noopener">Electrek</a> – Nyheder om elbiler, robotter, batterier og vedvarende energi.</li>
+<li><a href="https://spectrum.ieee.org/" rel="noopener">IEEE Spectrum</a> – Teknologijournalistik om robotter, elektronik og nye ingeniørmæssige fremskridt.</li>
+<li><a href="https://www.livescience.com/" rel="noopener">Live Science</a> – Populærvidenskabelige nyheder om arkæologi, natur, rum og historie.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 66</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var cs=document.querySelectorAll('.car');if(!cs.length)return;
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+function load(sl){if(!sl||sl.dataset.ld)return;sl.dataset.ld='1';sl.querySelectorAll('[data-src]').forEach(function(m){m.setAttribute('src',m.getAttribute('data-src'));m.removeAttribute('data-src');});
+ sl.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager';});}
+function pause(sl){if(!sl)return;
+ sl.querySelectorAll('iframe.yt').forEach(function(f){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*');}catch(_){}});
+ sl.querySelectorAll('video').forEach(function(v){try{v.pause();}catch(_){}});
+ sl.querySelectorAll('.car-frame.x[data-x]').forEach(function(f){if(f.querySelector('iframe')){f.innerHTML=f.getAttribute('data-x');if(window.twttr&&twttr.widgets)twttr.widgets.load(f);}});}
+cs.forEach(function(c){var t=c.querySelector('.car-track'),ss=[].slice.call(t.querySelectorAll('.car-slide')),n=ss.length,cur=-1,raf=0;
+ var cnt=c.querySelector('.car-count'),ds=[].slice.call(c.querySelectorAll('.car-dot')),pv=c.querySelector('.car-prev'),nx=c.querySelector('.car-next');
+ function set(i){i=Math.max(0,Math.min(n-1,i));if(i===cur)return;if(cur>=0)pause(ss[cur]);cur=i;load(ss[i]);load(ss[i+1]);
+  if(cnt)cnt.textContent=(i+1)+'/'+n;ds.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
+  if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===n-1;
+  ss.forEach(function(s,k){var off=k!==i;s.setAttribute('aria-hidden',off?'true':'false');if('inert' in s)s.inert=off;});}
+ function go(i){i=Math.max(0,Math.min(n-1,i));load(ss[i]);t.scrollTo({left:ss[i].offsetLeft,behavior:RM.matches?'auto':'smooth'});set(i);}
+ t.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;set(Math.round(t.scrollLeft/(t.clientWidth||1)));});},{passive:true});
+ if(pv)pv.addEventListener('click',function(){go(cur-1);});if(nx)nx.addEventListener('click',function(){go(cur+1);});
+ ds.forEach(function(d,k){d.addEventListener('click',function(){go(k);});});
+ c.addEventListener('keydown',function(ev){if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur-1);}else if(ev.key==='ArrowRight'){ev.preventDefault();go(cur+1);}
+  else if(ev.key==='Home'&&ev.target===t){ev.preventDefault();go(0);}else if(ev.key==='End'&&ev.target===t){ev.preventDefault();go(n-1);}});
+ addEventListener('resize',function(){if(cur>=0)t.scrollLeft=ss[cur].offsetLeft;});
+ set(0);
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load(ss[1]);io.disconnect();}},{rootMargin:'300px 0px'});io.observe(c);}
+ else load(ss[1]);
+});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cs.forEach(function(c){c.querySelectorAll('.car-slide').forEach(pause);});});
+})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
