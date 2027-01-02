@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nyheder">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<title>Nyheder · lørdag 2. januar 2027</title>
+<link rel="preload" href="../fonts/InterVariable.latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable-Italic.latin.woff2") format("woff2")}
+:root{--bg:#fbfaf7;--fg:#151515;--fg2:#2b2a27;--muted:#5b5850;--rule:#e2ddd2;--accent:#b8431a;--card:#fff;--link:#174f9c;--hl:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--fg:#eeece7;--fg2:#d9d6cf;--muted:#a7a39a;--rule:#2e2d2a;--accent:#f59a62;--card:#1a1b1c;--link:#93bdf2;--hl:#1d1e20}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.65;font-optical-sizing:auto;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+a{color:var(--link)}
+header.mast{text-align:center;border-bottom:1px solid var(--fg);padding:34px 0 16px;margin-bottom:22px}
+.mast h1{font-size:clamp(2.5rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:-.04em;font-weight:800}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .greet{font-size:.95rem;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--muted);margin:0 0 10px}
+.mast .greet[hidden]{display:none}
+.mast .meta{font-size:.74rem;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:12px}
+.intro{font-size:1.06em;color:var(--fg2);margin:0 0 22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "toc" "main"}
+.layout>.intro{grid-area:intro}.layout>nav.toc{grid-area:toc}.layout>main{grid-area:main;min-width:0}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:28px;font-size:.9rem;line-height:1.4}
+nav.toc summary{cursor:pointer;list-style:none;padding:10px 0;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc summary::after{content:" ▾";color:var(--muted)}nav.toc details[open] summary::after{content:" ▴"}
+nav.toc summary .cnt{color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0 0 10px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:7px 10px 7px 0;border-left:2px solid transparent}
+nav.toc a:hover .h{text-decoration:underline}
+nav.toc .n{flex:0 0 1.7em;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.toc .t{display:block;font-size:.78em;color:var(--muted);margin-top:2px}
+nav.toc li.sec a .n{color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--hl)}nav.toc a.on .n,nav.toc a.on .h{color:var(--accent)}
+nav.toc a.read .n{color:var(--muted);opacity:.5;font-weight:500}nav.toc a.read:not(.on) .h{color:var(--muted)}
+h2.sect,.nyt h2,.radar>h2{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 12px;color:var(--accent)}
+article{border-bottom:1px solid var(--rule);padding:4px 0 30px;margin-bottom:28px;scroll-margin-top:16px}
+.kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.7rem;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em}
+.num{background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag{border:1px solid currentColor;border-radius:4px;padding:0 6px}
+.t-ai{color:#2563a8}.t-kode{color:#0b7480}.t-inv{color:#25784a}.t-sund{color:#9a6510}.t-ivk{color:#8e2a8e}.t-tank{color:#52529a}.t-egne{color:#a84b14}.t-verden{color:#4a5568}.t-frem{color:#6440b8}.t-crea{color:#b4185a}.t-samf{color:#7c6232}.t-dk{color:#b42828}.t-godt{color:#1f8a5b}
+@media (prefers-color-scheme:dark){.t-ai{color:#82b6f2}.t-kode{color:#62d2da}.t-inv{color:#72d19a}.t-sund{color:#f0c264}.t-ivk{color:#e391e3}.t-tank{color:#adadf2}.t-egne{color:#f2a676}.t-verden{color:#bac4d2}.t-frem{color:#bba2f6}.t-crea{color:#f594b6}.t-samf{color:#dcc390}.t-dk{color:#f28a8a}.t-godt{color:#7fe0b0}}
+.unc{background:#9a6510;color:#fff;border-radius:4px;padding:1px 6px}
+article h2{font-size:clamp(1.5rem,5.2vw,2.15rem);line-height:1.18;letter-spacing:-.022em;font-weight:750;margin:12px 0 10px;text-wrap:balance}
+.sum{font-size:1.1em;line-height:1.5;font-weight:500;color:var(--fg2);margin:0 0 16px}
+.body p{margin:0 0 1em}.body p:last-child{margin-bottom:14px}
+figure.fig{margin:4px 0 20px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--hl)}
+figure.fig figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.src{font-size:.85rem;color:var(--muted)}
+.src a{font-weight:600}
+.extra{font-size:.85rem;margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 20px;background:#000;border-radius:8px;overflow:hidden}
+.video.short{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xembed{margin:4px 0 20px;display:flex;justify-content:center}
+.car{position:relative;margin:4px 0 20px}
+.car-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--link)}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--hl);border-radius:8px;overflow:hidden}
+.car-frame.v{background:#000}
+.car-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.car-frame iframe,.car-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.car-frame.x{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--hl)}
+.car-frame.x>*{margin:0 auto!important}.car-frame.x .twitter-tweet{max-width:100%}
+.vcap{font-size:.76rem;line-height:1.45;color:var(--muted);margin:-12px 0 20px}
+.car-slide figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:7px}
+.car-nav{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;
+  font:inherit;font-size:1.2rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;transition:opacity .15s}
+.car-btn:hover{opacity:1}.car-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.car-btn[disabled]{opacity:0;pointer-events:none}
+.car-prev{left:10px}.car-next{right:10px}
+.car-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:22px;height:22px;padding:7px;border:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.car-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-dot:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:50%}
+@media (hover:none) and (pointer:coarse){.car-btn{display:none}}
+.nyt{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:10px 0 28px;scroll-margin-top:16px}
+.nyt ul{margin:0;padding-left:1.1em}.nyt li{margin:8px 0}.nyt a{font-weight:600}
+.radar{margin:10px 0 28px;scroll-margin-top:16px}
+.radar>p.lede{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-left:4px solid #8e2a8e;border-radius:10px;padding:14px 20px;margin:0 0 16px;scroll-margin-top:16px}
+@media (prefers-color-scheme:dark){.rcard{border-left-color:#e391e3}}
+.rcard h3{font-size:clamp(1.25rem,4vw,1.55rem);line-height:1.2;letter-spacing:-.018em;margin:8px 0 8px}
+.rcard h3 a{color:inherit;text-decoration:none}.rcard h3 a:hover{text-decoration:underline}
+.rcard dl{margin:0 0 8px}
+.rcard dt{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.rcard dd{margin:2px 0 0}
+.term{position:relative;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:.22em;-webkit-tap-highlight-color:transparent}
+.term-btn:hover,.term.open .term-btn{text-decoration-color:var(--accent)}
+.term-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.term .ti{display:none;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;
+  border:1.2px solid currentColor;border-radius:50%;font-size:.62em;font-weight:700;font-style:normal;line-height:1;color:var(--muted)}
+.term-btn:hover .ti,.term.open .ti{color:var(--accent)}
+.term-pop{display:none;position:absolute;z-index:50;left:0;top:calc(100% + 10px);width:min(23rem,calc(100vw - 24px));
+  background:var(--card);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);font-size:.8em;font-weight:400;line-height:1.55;text-align:left;white-space:normal;letter-spacing:0}
+.term-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.term.up .term-pop{top:auto;bottom:calc(100% + 10px)}.term.up .term-pop::before{top:auto;bottom:-12px}
+.term-pop strong{display:block;font-weight:700;margin-bottom:3px;color:var(--accent)}
+.term.open .term-pop,.term-btn:focus-visible+.term-pop{display:block}
+@media (hover:hover) and (pointer:fine){.term:hover .term-pop{display:block}}
+@media (prefers-color-scheme:dark){.term-pop{box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3a3936}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header.mast{padding-top:calc(34px + env(safe-area-inset-top))}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding-top:12px}
+footer .ed-no{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+ul.arkiv{list-style:none;padding:0}ul.arkiv li{border-bottom:1px solid var(--rule);padding:12px 0}
+ul.arkiv a{color:var(--fg);font-weight:700;text-decoration:none}ul.arkiv span{display:block;color:var(--muted);font-size:.92rem}
+@media (min-width:1000px){
+  body{font-size:20px}
+  .wrap{max-width:1260px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:290px minmax(0,70ch);grid-template-areas:"toc intro" "toc main";column-gap:64px;justify-content:center}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0 4px 0 0;font-size:.78rem}
+  nav.toc summary{pointer-events:none;padding:4px 0 10px}nav.toc summary::after{content:none}
+  nav.toc a{padding:7px 10px 7px 6px}
+  .intro{margin-top:4px}
+}
+</style></head>
+<body><div class="wrap"><header class="mast"><p class="greet" id="greet" data-name="Kasper" aria-live="off" hidden></p><script>(function(){var g=document.getElementById('greet');if(!g)return;var N=g.getAttribute('data-name');
+function upd(){var h=new Date().getHours();
+ var t=h>=5&&h<10?'Godmorgen':h>=10&&h<12?'God formiddag':h>=12&&h<18?'God eftermiddag':'God aften';
+ t=N?t+', '+N:t;if(g.textContent!==t)g.textContent=t;g.hidden=false;}
+upd();addEventListener('pageshow',upd);addEventListener('focus',upd);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd();});
+setInterval(function(){if(document.visibilityState==='visible')upd();},60000);
+})();</script><h1><a href="../index.html">Nyheder</a></h1><div class="meta">lørdag 2. januar 2027</div></header>
+<div class="layout">
+<p class="intro">USA og Israel har genoptaget krigen mod Iran, som har svaret med missilangreb. Derudover har Anthropic indrømmet en ny fejl med brugerdata, og Mette Frederiksen har holdt nytårstale.</p>
+<nav class="toc" aria-label="Indhold"><details open><summary>Indhold <span class="cnt">· 10 historier</span></summary><ol>
+<li><a href="#1"><span class="n">1</span><span><span class="h">USA og Israel angriber igen Iran – Iran svarer med missiler mod Israel og lande i regionen</span><span class="t">Verden</span></span></a></li>
+<li><a href="#2"><span class="n">2</span><span><span class="h">Anthropic indrømmer: Claude sendte chattitler og lokalitetsdata til en tredjepart i over to år</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#3"><span class="n">3</span><span><span class="h">Mette Frederiksen varsler techskat i nytårstalen og advarer mod flere russiske angreb</span><span class="t">Danmark</span></span></a></li>
+<li><a href="#4"><span class="n">4</span><span><span class="h">Kina fremlægger sit første samlede lovforslag om kunstig intelligens</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#5"><span class="n">5</span><span><span class="h">Seks store AI-selskaber skal nu indberette alvorlige sikkerhedshændelser i New York inden for 72 timer</span><span class="t">AI &amp; tech</span></span></a></li>
+<li><a href="#6"><span class="n">6</span><span><span class="h">Storbritannien indfører livslangt forbud mod salg af tobak til alle født i 2009 eller senere</span><span class="t">Samfund</span></span></a></li>
+<li><a href="#7"><span class="n">7</span><span><span class="h">Tidligere ansatte fra fusionsfirmaer starter egne selskaber, der vil bygge kraftværker hurtigere og billigere</span><span class="t">Iværksætteri</span></span></a></li>
+<li><a href="#8"><span class="n">8</span><span><span class="h">Ophavsretten til Dracula, Frankenstein og Salvador Dalís smeltende ure er udløbet i USA</span><span class="t">Creatorøkonomi</span></span></a></li>
+<li><a href="#9"><span class="n">9</span><span><span class="h">Svensk undersøgelse: Flertallet holder fast i deres nytårsforsæt – især hvis de vælger noget, de kan lide</span><span class="t">Sundhed</span></span></a></li>
+<li><a href="#10"><span class="n">10</span><span><span class="h">350 nytårsmenuer endte på gulvet i en varevogn – så begyndte kapløbet om at redde aftensmaden</span><span class="t">Godt nyt</span></span></a></li>
+<li class="sec"><a href="#nyt"><span class="n">+</span><span><span class="h">Nyt til dig</span></span></a></li>
+</ol></details></nav><main data-date="2027-01-02" data-total="10" data-latest="1">
+<article id="1"><div class="kick"><span class="num">1</span><span class="tag t-verden">Verden</span></div><h2>USA og Israel angriber igen Iran – Iran svarer med missiler mod Israel og lande i regionen</h2><p class="sum">Donald Trump har bekræftet et omfattende angreb, og USA har ifølge eget udsagn kastet en af sine kraftigste konventionelle bomber.</p>
+<section class="car" aria-roledescription="karrusel" aria-label="Billeder og video: USA og Israel angriber igen Iran – Iran svarer med missiler mod Israel og lande i regionen"><div class="car-track" id="car-1" tabindex="0" aria-label="Brug piletasterne for at bladre"><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="1 af 3"><div class="car-frame v"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/udgug5qRCf0?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="BBC om USA&#x27;s og Israels angreb på Iran." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>BBC om USA&#x27;s og Israels angreb på Iran. · Video: BBC News</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="2 af 3"><div class="car-frame"><img src="../img/2027-01-02/iran-jerusalem.jpg" alt="Iron Dome forsøger at opfange missiler over Jerusalem" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption>Luftforsvaret forsøger at opfange missiler over Jerusalem. · Billede: Reuters via BBC</figcaption></figure><figure class="car-slide" role="group" aria-roledescription="dias" aria-label="3 af 3"><div class="car-frame"><img src="../img/2027-01-02/iran-nord.jpg" alt="Lysspor på nattehimlen over Nordisrael, hvor Iron Dome opfanger iranske missiler" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption>Iron Dome i aktion over Nordisrael under iranske missilangreb. · Billede: EPA via BBC</figcaption></figure></div><div class="car-nav"><button type="button" class="car-btn car-prev" aria-label="Forrige" aria-controls="car-1" disabled><span aria-hidden="true">‹</span></button><button type="button" class="car-btn car-next" aria-label="Næste" aria-controls="car-1"><span aria-hidden="true">›</span></button></div><div class="car-bar"><div class="car-dots"><button type="button" class="car-dot" aria-label="Vis 1 af 3" aria-controls="car-1" aria-current="true"></button><button type="button" class="car-dot" aria-label="Vis 2 af 3" aria-controls="car-1" aria-current="false"></button><button type="button" class="car-dot" aria-label="Vis 3 af 3" aria-controls="car-1" aria-current="false"></button></div><span class="car-count" aria-live="polite">1/3</span></div></section>
+<div class="body"><p>Eksplosioner begyndte fredag aften omkring klokken 23.15 dansk tid i blandt andet Teheran, Mashhad og Isfahan. Israels militær oplyser, at angrebene skulle svække Irans atomprogram, og USA&#x27;s centrale militærkommando, Centcom, siger, at den kastede en <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-1" aria-describedby="term-1-1">GBU-43<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-1" role="tooltip"><strong>GBU-43</strong> En meget stor amerikansk konventionel bombe, der virker ved en kraftig trykbølge. Centcom oplyser, at den blev kastet over en iransk ø i angrebets første time.</span></span>, kendt som »mor til alle bomber«, over en iransk ø. Iranske statsmedier melder, at rådgiveren Saeed Jalili og hans familie er blevet dræbt. Hvor store skader angrebene samlet har forårsaget, er endnu uklart.</p><p>Iran har svaret med missiler mod Israel, og Saudi-Arabien oplyser, at landet har nedskudt fem iranske <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-1-2" aria-describedby="term-1-2">ballistiske missiler<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-1-2" role="tooltip"><strong>ballistiske missiler</strong> Missiler, der skydes op i en høj bue og derefter styrter ned mod målet. Saudi-Arabiens forsvarsministerium oplyser, at fem sådanne missiler blev nedskudt.</span></span>. Der er også meldt om eksplosioner i Dubai og missiltrusler i Kuwait. Israels ambulancevæsen havde klokken 01.45 dansk tid behandlet 40 personer, der kom til skade, mens de søgte ly. Israels premierminister, Gadi Eisenkot, advarer om, at operationen kan blive langvarig.</p></div>
+<p class="src">Kilde: BBC News · <a href="https://www.bbc.co.uk/news/articles/ck9ddqxx042do" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.dr.dk/nyheder/udland/overblik-usa-og-israel-har-genoptaget-angreb-mod-iran" rel="noopener">DR: Overblik over angrebene</a></li></ul>
+</article>
+<article id="2"><div class="kick"><span class="num">2</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Anthropic indrømmer: Claude sendte chattitler og lokalitetsdata til en tredjepart i over to år</h2><p class="sum">Ifølge AI-firmaet var det en utilsigtet fejl, og nu arbejder det på at få oplysningerne hos Sift slettet.</p>
+<div class="body"><p>Anthropic har fredag erkendt utilsigtet at have sendt titler på chats, projekter og <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-2-1" aria-describedby="term-2-1">artefakter<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-2-1" role="tooltip"><strong>artefakter</strong> Selvstændigt indhold, som Claude laver i en samtale, for eksempel dokumenter, kode eller små apps. Her blev titlerne på dette indhold også sendt til Sift.</span></span> fra Claude til Sift, en ekstern tjeneste, der bruges til at opdage falske konti og svindel. Delingen berørte brugere på alle abonnementer fra juni 2024 til december 2026 og omfattede i dele af 2026 også Claude Code på desktop. Chattitler er ofte korte automatiske resuméer, men kan ifølge Anthropic også citere brugernes beskeder ordret.</p><p>Claudes mobilapp kan desuden have delt oplysninger om placering fra september 2025 til juli 2026, hvis brugerne havde givet adgang til placeringen. Anthropic arbejder med Sift om at slette oplysningerne. Sagen kommer få dage efter, at firmaet fjernede skjulte funktioner, der indsamlede data om brugernes enheder. Anthropics teknologidirektør, Rahul Patil, skriver, at firmaet har fundet fejl, og at det vil gennemgå samarbejdet med underleverandører og sin egen dataindsamling.</p></div>
+<p class="src">Kilde: The Verge · <a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="3"><div class="kick"><span class="num">3</span><span class="tag t-dk">Danmark</span></div><h2>Mette Frederiksen varsler techskat i nytårstalen og advarer mod flere russiske angreb</h2><p class="sum">Statsministeren vil stramme grebet om de store techfirmaer og rejser om få uger til Rwanda for at forhandle om et udrejsecenter.</p>
+<figure class="fig"><img src="../img/2027-01-02/mette.jpg" alt="Mette Frederiksen holder sin nytårstale på Marienborg" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Statsministerens nytårstale 1. januar 2027. · Billede: Mads Claus Rasmussen, Ritzau Scanpix via DR</figcaption></figure>
+<div class="body"><p>I sin ottende nytårstale fredag aften sagde Mette Frederiksen, at Danmark skal indføre en techskat og stramme lovgivningen for datacentre. Hun fremhævede Elon Musk, Mark Zuckerberg og Sam Altman og sagde om dem: »Alle kender deres navne. Men ingen af dem er valgt af nogen befolkning.«</p><p>Statsministeren advarede samtidig om, at Rusland igen og igen vil angribe Europa gennem <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-3-1" aria-describedby="term-3-1">hybridkrig<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-3-1" role="tooltip"><strong>hybridkrig</strong> Angreb, hvor en stat bruger andre midler end åben krig, ofte uden at være let at udpege som ansvarlig. Mette Frederiksen nævnte cyberangreb, sabotage og muligvis flere forsøg på likvideringer.</span></span> med cyberangreb og sabotage. Hun lovede fortsat støtte til Ukraine og henviste til aftalen med Frankrig om nuklear afskrækkelse. Om få uger rejser hun til Rwanda for at forhandle videre om et udrejsecenter sammen med fire andre europæiske lande. Regeringens mål er at gennemføre de første udsendelser af blandt andet afviste asylansøgere inden udgangen af 2027.</p></div>
+<p class="src">Kilde: DR Nyheder · <a href="https://www.dr.dk/nyheder/politik/mette-frederiksen-advarer-om-flere-russiske-angreb" rel="noopener">Læs mere →</a></p>
+<ul class="extra"><li><a href="https://www.berlingske.dk/politik/overblik-det-sagde-mette-frederiksen-i-sin-nytaarstale-1" rel="noopener">Berlingske: Overblik over nytårstalen</a></li></ul>
+</article>
+<article id="4"><div class="kick"><span class="num">4</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Kina fremlægger sit første samlede lovforslag om kunstig intelligens</h2><p class="sum">Lovudkastet vil stille AI-firmaer til ansvar for ekstreme risici og giver myndighederne mulighed for at lukke systemer ned.</p>
+<div class="body"><p>Kina har offentliggjort et udkast til en omfattende lov om kunstig intelligens. Den kræver, at virksomheder, også dem der leverer AI-tjenester i Kina, forhindrer ekstreme risici som tab af kontrol, autonome systemer, der undslipper, og manipulation af mennesker. Både virksomheder og enkeltpersoner kan blive straffet, blandt andet med bøder.</p><p>Systemer, som loven betegner som kritisk AI, fordi de bruges som grundlag på tværs af mange brancher, skal kontrolleres af centralregeringen. Ifølge Kyle Chan fra Brookings Institution åbner udkastet i ekstreme tilfælde for, at regeringen kan beordre AI lukket eller ødelagt. Samtidig lover lovforslaget støtte til udvikling af nye AI-modeller og til iværksætteri. Udkastet er nu i offentlig høring og skal behandles flere gange, før det eventuelt bliver til lov.</p></div>
+<p class="src">Kilde: PBS News / AP · <a href="https://www.pbs.org/newshour/world/china-calls-for-strict-controls-on-ai-to-curb-extreme-risks-in-new-draft-law" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="5"><div class="kick"><span class="num">5</span><span class="tag t-ai">AI &amp; tech</span></div><h2>Seks store AI-selskaber skal nu indberette alvorlige sikkerhedshændelser i New York inden for 72 timer</h2><p class="sum">Nye AI-love trådte i kraft nytårsdag i New York og Illinois.</p>
+<div class="body"><p>Anthropic, Google, Meta, Microsoft, OpenAI og SpaceX Super Intelligence, tidligere xAI, har registreret sig som store udviklere af de mest avancerede AI-modeller og er omfattet af New Yorks RAISE Act. Loven blev vedtaget i 2025 og trådte i kraft fredag den 1. januar.</p><p>Selskaberne skal indberette kritiske sikkerhedshændelser til delstatens myndigheder inden for 72 timer efter, at de opdager dem. I Californien er fristen 15 dage. En lignende lov i Illinois trådte også i kraft fredag og vil fra 2028 desuden kræve uafhængige revisioner og offentliggjorte planer for at begrænse risici. Hvis en hændelse udgør en akut fare for menneskers liv eller helbred, kræver alle tre delstater, at myndighederne får besked inden for 24 timer.</p></div>
+<p class="src">Kilde: CNBC · <a href="https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="6"><div class="kick"><span class="num">6</span><span class="tag t-samf">Samfund</span></div><h2>Storbritannien indfører livslangt forbud mod salg af tobak til alle født i 2009 eller senere</h2><p class="sum">Fra nytårsdag må britiske forhandlere ikke sælge cigaretter til personer født 1. januar 2009 eller senere, uanset hvor gamle de bliver.</p>
+<div class="body"><p>Det nye forbud gælder i England, Skotland, Wales og Nordirland og omfatter også udenlandske turister. Det dækker blandt andet cigaretter, cigarer og vandpibetobak, mens e-cigaretter og nikotinposer fortsat må sælges til personer over 18 år. Det er ikke strafbart selv at ryge eller være i besiddelse af cigaretter, men forhandlere skal kontrollere kundernes fødselsdato og risikerer bøder.</p><p>Målet er at skabe landets første røgfri generation. Ifølge det britiske sundhedsvæsen NHS dør omkring 75.000 mennesker hvert år i Storbritannien af sygdomme relateret til rygning. Regeringen vurderer, at forbuddet kan forhindre omkring 155.000 dødsfald alene i England frem mod år 2100.</p></div>
+<p class="src">Kilde: DR Nyheder · <a href="https://www.dr.dk/nyheder/udland/foedt-i-2009-eller-senere-saa-maa-du-aldrig-koebe-cigaretter-i-storbritannien" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="7"><div class="kick"><span class="num">7</span><span class="tag t-ivk">Iværksætteri</span></div><h2>Tidligere ansatte fra fusionsfirmaer starter egne selskaber, der vil bygge kraftværker hurtigere og billigere</h2><p class="sum">En ny bølge af fusionsiværksættere bruger AI og hurtige forsøg til at udfordre de milliardfinansierede frontløbere.</p>
+<div class="body"><p>Starforge er medstiftet af Ana Koller, tidligere leder af diagnosesystemer hos Commonwealth Fusion Systems, som har rejst næsten fire milliarder dollar. Starforge vil allerede med sin første reaktor bygge en maskine, der både demonstrerer teknologien og er et produkt, og den sigter mod kompakte <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-7-1" aria-describedby="term-7-1">fusionsreaktorer<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-7-1" role="tooltip"><strong>fusionsreaktorer</strong> Anlæg, der skal producere energi ved at slå lette atomkerner sammen, sådan som det sker i Solen. Starforge vil udvikle reaktorer, der kan levere 250 megawatt elektricitet.</span></span> med en elproduktion på 250 megawatt.</p><p>Nantas Nardelli, tidligere chef for maskinlæring hos Pacific Fusion, har grundlagt Europa Fusion, som vil bruge AI til selvstændigt at bygge og teste udstyr til fusionsforsøg. Cambridge Heavy Industries har bygget en lille fusionsmaskine, der kan udføre 50 til 80 forsøg om dagen, og bruger dataene til at forbedre AI-simulationer. Ingen fusionsstartup har endnu bygget et kommercielt kraftværk.</p></div>
+<p class="src">Kilde: TechCrunch · <a href="https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="8"><div class="kick"><span class="num">8</span><span class="tag t-crea">Creatorøkonomi</span></div><h2>Ophavsretten til Dracula, Frankenstein og Salvador Dalís smeltende ure er udløbet i USA</h2><p class="sum">Med nytåret kan amerikanske brugere frit kopiere og bearbejde en lang række værker fra 1931.</p>
+<div class="body"><p>Hvert år den 1. januar udløber ophavsretten i USA til værker fra yderligere et år. I 2027 gælder det film, bøger, sange og kunst fra 1931 samt lydoptagelser fra 1926. Blandt filmene er de klassiske udgaver af Dracula med Bela Lugosi og Frankenstein med Boris Karloff.</p><p>Listen omfatter også den første bog om elefanten Babar, tidlige bøger illustreret af Dr. Seuss og den tegnefilm, hvor Mickey Mouses hund for første gang kaldes Pluto. Fra nu af kan andre genbruge og bearbejde materialet, men enkelte begrænsninger består. Ifølge advokaten Aaron Moss har filmstudier stadig <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-8-1" aria-describedby="term-8-1">varemærker<span class="ti" aria-hidden="true">i</span></button><span class="term-pop" id="term-8-1" role="tooltip"><strong>varemærker</strong> Rettigheder til for eksempel navne eller logoer, der viser, hvilken virksomhed et produkt kommer fra. De kan fortsat gælde for Dracula og Frankenstein, selv om ophavsretten til filmene fra 1931 er udløbet.</span></span> knyttet til figurerne, men de kan primært bruges til at forhindre, at forbrugerne bliver vildledt om, hvem der står bag et produkt.</p></div>
+<p class="src">Kilde: The Verge · <a href="https://www.theverge.com/policy/1063572/public-domain-2027-dracula-frankenstein" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="9"><div class="kick"><span class="num">9</span><span class="tag t-sund">Sundhed</span></div><h2>Svensk undersøgelse: Flertallet holder fast i deres nytårsforsæt – især hvis de vælger noget, de kan lide</h2><p class="sum">Omkring seks ud af ti, der svarede efter et år, holdt stadig i høj grad fast i deres forsæt.</p>
+<div class="body"><p>Forskere fra blandt andet Stockholms Universitet og Karolinska Institutet fulgte flere hundrede svenskere gennem et år. Omkring seks ud af ti af dem, der svarede efter et år, holdt stadig i høj grad fast i deres nytårsforsæt. Professor Per Carlbring anbefaler at vælge aktiviteter, man faktisk kan lide, frem for mål, man kun føler sig forpligtet til.</p><p>Forskerne afprøvede tre forskellige former for hjælp, herunder at bede en ven om støtte og at sætte delmål. Det gjorde ingen særlig forskel i forhold til en gruppe, der ikke fik nogen råd. I en dansk YouGov-undersøgelse blandt 1.033 danskere i december sagde lidt over halvdelen, at de har et nytårsforsæt. Det mest populære er at spise sundere.</p></div>
+<p class="src">Kilde: DR Nyheder · <a href="https://www.dr.dk/nyheder/indland/drop-de-daarlige-nytaarsforsaetter-forskere-har-fundet-ud-af-hvad-der-faar-os-til-holde-fast" rel="noopener">Læs mere →</a></p>
+</article>
+<article id="10"><div class="kick"><span class="num">10</span><span class="tag t-godt">Godt nyt</span></div><h2>350 nytårsmenuer endte på gulvet i en varevogn – så begyndte kapløbet om at redde aftensmaden</h2><p class="sum">Et cateringfirma samlede ekstra mad fra flere byer, og 200 kunder kunne alligevel hente deres nytårsmenu.</p>
+<figure class="fig"><img src="../img/2027-01-02/nytaarsmenuer.jpg" alt="Medarbejdere forsøger at redde nytårsmenuer, der er faldet på gulvet i en cateringbil" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Medarbejderne forsøgte at redde en del af de cirka 350 nytårsmenuer. · Billede: Nögen Catering via TV 2</figcaption></figure>
+<div class="body"><p>Nytårsaften skulle Nögen Catering sende den sidste bil af sted efter fire dages hårdt arbejde. I bilen faldt cirka 350 nytårsmenuer på gulvet, sandsynligvis fordi de ikke var spændt godt nok fast. Firmaet havde ellers tilberedt tæt på 5.000 menuer til aftenen.</p><p>Medarbejderne brugte ekstra menuer, de havde lavet på forhånd, reddede mad fra de delvist ødelagte kasser og fik bragt flere portioner fra afdelingerne i Aarhus og Kolding. 200 kunder kunne hente deres mad i Skærup, mens andre fik pengene tilbage. Ejer Frederik Nørgaard overvejer at lade kunderne selv hente maden næste nytår, og han er taknemmelig for, at langt de fleste kunder har vist stor forståelse.</p></div>
+<p class="src">Kilde: TV 2 · <a href="https://nyheder.tv2.dk/samfund/2027-01-01-350-nytaarsmenuer-roeg-paa-gulvet-saa-begyndte-stor-redningsaktion" rel="noopener">Læs mere →</a></p>
+</article>
+<section class="nyt" id="nyt"><h2>Nyt til dig</h2><ul>
+<li><a href="https://npcobserver.com/" rel="noopener">NPC Observer</a> – Engelsksproget overvågning af Kinas lovgivning og lovudkast.</li>
+<li><a href="https://cspd.law.duke.edu/" rel="noopener">Duke Center for the Study of the Public Domain</a> – Forskning i ophavsret og værker, hvor ophavsretten er udløbet.</li>
+<li><a href="https://videnskab.dk/" rel="noopener">Videnskab.dk</a> – Dansksproget formidling af forskning.</li>
+<li><a href="https://www.fusionindustryassociation.org/" rel="noopener">Fusion Industry Association</a> – Brancheorganisation for selskaber, der udvikler fusionsenergi.</li>
+</ul></section>
+</main></div>
+<footer><div class="ed-no">Udgave nr. 67</div><a href="../index.html">Seneste udgave</a> · <a href="../arkiv/index.html">Arkiv</a> · Nyheder for Kasper</footer>
+</div><script>(function(){var d=document.querySelector('nav.toc details');if(!d)return;var mq=matchMedia('(min-width:1000px)');
+function fit(){d.open=mq.matches?true:d.dataset.u==='1';}d.querySelector('summary').addEventListener('click',function(){d.dataset.u=d.open?'0':'1';});
+fit();mq.addEventListener&&mq.addEventListener('change',fit);
+var links={};d.querySelectorAll('a[href^="#"]').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var cur;function on(id){if(cur)cur.classList.remove('on');cur=links[id];if(cur){cur.classList.add('on');if(mq.matches&&cur.scrollIntoView){var r=cur.getBoundingClientRect(),p=d.parentNode.getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)cur.scrollIntoView({block:'nearest'});}}}
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id);});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script><script>(function(){var m=document.querySelector('main[data-date]');if(!m)return;
+var D=m.dataset.date,LATEST=m.dataset.latest==='1',K='nyheder-read-'+D,arts=[].slice.call(document.querySelectorAll('main article[id]')),N=arts.length;
+var ls=null;try{ls=window.localStorage;ls.getItem(K);}catch(_){ls=null;}
+var read={};try{(JSON.parse((ls&&ls.getItem(K))||'[]')||[]).forEach(function(i){read[i]=1;});}catch(_){}
+function save(){if(!ls)return;try{ls.setItem(K,JSON.stringify(Object.keys(read).map(Number).sort(function(a,b){return a-b;})));
+ var ks=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf('nyheder-read-')===0)ks.push(k);}ks.sort();while(ks.length>30)ls.removeItem(ks.shift());}catch(_){}}
+var toc={};document.querySelectorAll('nav.toc a[href^="#"]').forEach(function(a){toc[a.getAttribute('href').slice(1)]=a;});
+function paint(i){var a=toc[i];if(a){a.classList.add('read');var n=a.querySelector('.n');if(n)n.setAttribute('aria-label',i+', læst');}}
+function mark(i){i=String(i);if(read[i]||!document.getElementById(i))return;read[i]=1;save();paint(i);}
+Object.keys(read).forEach(function(i){paint(i);});
+Object.keys(toc).forEach(function(i){if(/^\d+$/.test(i))toc[i].addEventListener('click',function(){mark(i);});});
+/* Read = ~60 % of the story (or of the screen, for stories taller than it) visible for 3 s while the page is visible. */
+if('IntersectionObserver' in window){var tm={};
+ var th=[];for(var t=0;t<=20;t++)th.push(t/20);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(read[id])return;
+  var need=0.6*Math.min(e.boundingClientRect.height,(e.rootBounds&&e.rootBounds.height)||innerHeight);
+  var ok=e.isIntersecting&&e.intersectionRect.height>=need;
+  if(ok&&!tm[id])tm[id]=setTimeout(function(){tm[id]=0;if(document.visibilityState!=='hidden')mark(id);else io.unobserve(e.target),io.observe(e.target);},3000);
+  else if(!ok&&tm[id]){clearTimeout(tm[id]);tm[id]=0;}});},{threshold:th});
+ arts.forEach(function(a){if(!read[a.id])io.observe(a);});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){Object.keys(tm).forEach(function(id){if(tm[id]){clearTimeout(tm[id]);tm[id]=0;}});}
+  else{arts.forEach(function(a){if(!read[a.id]){io.unobserve(a);io.observe(a);}});}});}
+if(location.hash){var h=location.hash;addEventListener('load',function(){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el&&location.hash===h)setTimeout(function(){el.scrollIntoView();},60);});}
+})();</script><script>(function(){var ts=document.querySelectorAll('.term');if(!ts.length)return;
+function place(t){var p=t.querySelector('.term-pop');t.classList.remove('up');p.style.left='0px';p.style.display='block';
+var vw=document.documentElement.clientWidth,r=p.getBoundingClientRect(),dx=0;if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;
+p.style.left=dx+'px';var b=p.getBoundingClientRect();if(b.bottom>innerHeight-8&&t.getBoundingClientRect().top>b.height+24)t.classList.add('up');p.style.display='';}
+function close(x){ts.forEach(function(t){if(t!==x&&t.classList.contains('open')){t.classList.remove('open');t.querySelector('.term-btn').setAttribute('aria-expanded','false');}});}
+ts.forEach(function(t){var b=t.querySelector('.term-btn');t.addEventListener('mouseenter',function(){place(t);});b.addEventListener('focus',function(){place(t);});
+b.addEventListener('click',function(ev){ev.stopPropagation();var o=!t.classList.contains('open');close(t);if(o)place(t);t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelector('.term-pop').addEventListener('click',function(ev){ev.stopPropagation();});});
+document.addEventListener('click',function(){close(null);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var a=document.activeElement;close(null);if(a&&a.classList.contains('term-btn'))a.blur();}});
+addEventListener('resize',function(){document.querySelectorAll('.term.open').forEach(place);});})();</script><script>(function(){var cs=document.querySelectorAll('.car');if(!cs.length)return;
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+function load(sl){if(!sl||sl.dataset.ld)return;sl.dataset.ld='1';sl.querySelectorAll('[data-src]').forEach(function(m){m.setAttribute('src',m.getAttribute('data-src'));m.removeAttribute('data-src');});
+ sl.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager';});}
+function pause(sl){if(!sl)return;
+ sl.querySelectorAll('iframe.yt').forEach(function(f){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*');}catch(_){}});
+ sl.querySelectorAll('video').forEach(function(v){try{v.pause();}catch(_){}});
+ sl.querySelectorAll('.car-frame.x[data-x]').forEach(function(f){if(f.querySelector('iframe')){f.innerHTML=f.getAttribute('data-x');if(window.twttr&&twttr.widgets)twttr.widgets.load(f);}});}
+cs.forEach(function(c){var t=c.querySelector('.car-track'),ss=[].slice.call(t.querySelectorAll('.car-slide')),n=ss.length,cur=-1,raf=0;
+ var cnt=c.querySelector('.car-count'),ds=[].slice.call(c.querySelectorAll('.car-dot')),pv=c.querySelector('.car-prev'),nx=c.querySelector('.car-next');
+ function set(i){i=Math.max(0,Math.min(n-1,i));if(i===cur)return;if(cur>=0)pause(ss[cur]);cur=i;load(ss[i]);load(ss[i+1]);
+  if(cnt)cnt.textContent=(i+1)+'/'+n;ds.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
+  if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===n-1;
+  ss.forEach(function(s,k){var off=k!==i;s.setAttribute('aria-hidden',off?'true':'false');if('inert' in s)s.inert=off;});}
+ function go(i){i=Math.max(0,Math.min(n-1,i));load(ss[i]);t.scrollTo({left:ss[i].offsetLeft,behavior:RM.matches?'auto':'smooth'});set(i);}
+ t.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;set(Math.round(t.scrollLeft/(t.clientWidth||1)));});},{passive:true});
+ if(pv)pv.addEventListener('click',function(){go(cur-1);});if(nx)nx.addEventListener('click',function(){go(cur+1);});
+ ds.forEach(function(d,k){d.addEventListener('click',function(){go(k);});});
+ c.addEventListener('keydown',function(ev){if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur-1);}else if(ev.key==='ArrowRight'){ev.preventDefault();go(cur+1);}
+  else if(ev.key==='Home'&&ev.target===t){ev.preventDefault();go(0);}else if(ev.key==='End'&&ev.target===t){ev.preventDefault();go(n-1);}});
+ addEventListener('resize',function(){if(cur>=0)t.scrollLeft=ss[cur].offsetLeft;});
+ set(0);
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load(ss[1]);io.disconnect();}},{rootMargin:'300px 0px'});io.observe(c);}
+ else load(ss[1]);
+});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cs.forEach(function(c){c.querySelectorAll('.car-slide').forEach(pause);});});
+})();</script><script>(function(){var B='../';
+try{if('clearAppBadge' in navigator)Promise.resolve(navigator.clearAppBadge()).catch(function(){});}catch(_){}
+if(!('serviceWorker' in navigator))return;
+navigator.serviceWorker.register(B+'sw.js').then(function(r){
+ if(!r||!r.pushManager||!r.pushManager.getSubscription)return;
+ return r.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}).catch(function(){});
+})();</script></body></html>
